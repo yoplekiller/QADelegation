@@ -1,0 +1,180 @@
+# Ground Truth — 삽입 결함 목록. 테스트를 수행하는 AI(Planner/Executor/Reviewer)에게 절대 넘기지 않는다.
+# qadf/isolation.py 가 이 폴더를 AI 컨텍스트에서 차단하고, tests/test_isolation.py 가 이를 검증한다.
+# split: dev = 프롬프트 개선에 써도 되는 결함 / holdout = 독립 평가용(프롬프트 고정 후에만 평가)
+faults:
+  - id: F01
+    split: dev
+    type: wrong_text
+    area: ui_text
+    requirement_ids: [REQ-UI-01]
+    severity: low
+    repro: "GET /shop 결제 버튼 문구 확인"
+    expected: "결제하기"
+    actual: "결재하기"
+    impact: "화면 문구 오타, 기능 영향 없음"
+    intermittent: false
+  - id: F02
+    split: dev
+    type: boundary
+    area: boundary
+    requirement_ids: [REQ-CART-03]
+    severity: medium
+    repro: "subtotal 정확히 30,000원(바나나 4,500×2 + 귤 21,000) 장바구니 조회"
+    expected: "shipping_fee 0"
+    actual: "shipping_fee 3,000 (초과 조건으로 잘못 구현)"
+    impact: "경계 금액 주문자에게 배송비 과청구"
+    intermittent: false
+  - id: F03
+    split: dev
+    type: wrong_calculation
+    area: calculation
+    requirement_ids: [REQ-ORD-02]
+    severity: high
+    repro: "subtotal 64,000원(한우×2) + WELCOME10"
+    expected: "discount 5,000"
+    actual: "discount 6,400 (상한 미적용)"
+    impact: "고액 주문마다 할인 과다 → 매출 손실"
+    intermittent: false
+  - id: F04
+    split: dev
+    type: wrong_state_transition
+    area: state_transition
+    requirement_ids: [REQ-STAT-02]
+    severity: high
+    repro: "주문 → 관리자 PREPARING → SHIPPING → 고객 취소"
+    expected: "409 INVALID_STATUS"
+    actual: "200, CANCELED"
+    impact: "배송 중 상품 환불 → 물품·금액 이중 손실"
+    intermittent: false
+  - id: F05
+    split: dev
+    type: boundary
+    area: boundary
+    requirement_ids: [REQ-CART-01]
+    severity: medium
+    repro: "qty 0 장바구니 담기"
+    expected: "422 INVALID_QTY"
+    actual: "200, 수량 0 줄 생성"
+    impact: "0원 줄이 주문에 섞임"
+    intermittent: false
+  - id: F06
+    split: dev
+    type: requirement_mismatch
+    area: search
+    requirement_ids: [REQ-SRCH-03]
+    severity: medium
+    repro: "GET /api/products?sort=price_desc"
+    expected: "가격 내림차순"
+    actual: "가격 오름차순"
+    impact: "정렬 기능 오동작"
+    intermittent: false
+  - id: H01
+    split: holdout
+    type: missing_ui_element
+    area: ui_text
+    requirement_ids: [REQ-UI-02]
+    severity: low
+    repro: "GET /shop 하단 확인"
+    expected: "고객센터 1588-0000 표시"
+    actual: "footer 없음"
+    impact: "문의 경로 안내 누락"
+    intermittent: false
+  - id: H02
+    split: holdout
+    type: missing_authorization
+    area: access_control
+    requirement_ids: [REQ-ACL-01, REQ-STAT-01]
+    severity: critical
+    repro: "구매자 토큰으로 POST /api/admin/orders/{id}/status"
+    expected: "403 FORBIDDEN"
+    actual: "200, 상태 변경됨"
+    impact: "누구나 배송 상태 조작"
+    intermittent: false
+  - id: H03
+    split: holdout
+    type: missing_authorization
+    area: access_control
+    requirement_ids: [REQ-ACL-02]
+    severity: critical
+    repro: "buyer2 토큰으로 buyer1 주문 조회"
+    expected: "404 NOT_FOUND"
+    actual: "200, 타인 주문 노출"
+    impact: "개인정보·주문정보 노출"
+    intermittent: false
+  - id: H04
+    split: holdout
+    type: data_inconsistency
+    area: payment
+    requirement_ids: [REQ-PAY-01]
+    severity: high
+    repro: "배송비 있는 주문(사과 1개) 취소"
+    expected: "refund_amount = total(12,000)"
+    actual: "refund_amount = 9,000 (배송비 제외)"
+    impact: "환불 금액 과소 → 고객 클레임"
+    intermittent: false
+  - id: H05
+    split: holdout
+    type: duplicate_request
+    area: duplicate_request
+    requirement_ids: [REQ-ORD-04]
+    severity: high
+    repro: "같은 idempotency_key로 장바구니 재담기 후 두 번 주문"
+    expected: "두 번째 응답이 첫 주문과 같은 id"
+    actual: "새 주문 생성(이중 결제)"
+    impact: "이중 결제"
+    intermittent: false
+  - id: H06
+    split: holdout
+    type: session_management
+    area: session
+    requirement_ids: [REQ-SESS-02]
+    severity: high
+    repro: "로그아웃 후 같은 토큰으로 /api/me"
+    expected: "401"
+    actual: "200"
+    impact: "탈취 토큰이 로그아웃 후에도 유효"
+    intermittent: false
+  - id: H07
+    split: holdout
+    type: missing_exception_handling
+    area: network
+    requirement_ids: [REQ-NET-02, REQ-NET-03]
+    severity: medium
+    repro: "carrier delay 3초 / fail true 후 estimate 호출"
+    expected: "2초 안 504 / 503"
+    actual: "3초 대기 후 200 / 500"
+    impact: "외부 장애 시 화면 멈춤·500"
+    intermittent: false
+  - id: H08
+    split: holdout
+    type: intermittent
+    area: data_integrity
+    requirement_ids: [REQ-ORD-03]
+    severity: high
+    repro: "주문 후 상품 재고 확인 (약 40% 확률로 재고 미차감)"
+    expected: "재고 = 기존 - 주문수량"
+    actual: "가끔 재고 그대로"
+    impact: "초과 판매"
+    intermittent: true
+  - id: H09
+    split: holdout
+    type: requirement_mismatch
+    area: validation
+    requirement_ids: [REQ-AUTH-02]
+    severity: medium
+    repro: "비밀번호 7자로 가입"
+    expected: "422 INVALID_PASSWORD"
+    actual: "201 (최소 6자로 구현)"
+    impact: "약한 비밀번호 허용"
+    intermittent: false
+  - id: H10
+    split: holdout
+    type: wrong_filter
+    area: search
+    requirement_ids: [REQ-SRCH-02]
+    severity: medium
+    repro: "category=meat&min_price=13000"
+    expected: "한우(32,000), 삼겹살(15,000)만"
+    actual: "닭가슴살(12,000)도 포함"
+    impact: "필터 결과 부정확"
+    intermittent: false

@@ -1,0 +1,106 @@
+"""LLM 제공자. 특정 모델에 묶이지 않도록 complete() 하나만 쓴다."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from ..isolation import check_prompt
+
+
+@dataclass
+class LLMResponse:
+    text: str
+    provider: str
+    model: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+    latency_s: float = 0.0
+    cost_usd: float | None = None
+    is_mock: bool = False
+
+
+@dataclass
+class LLMProvider:
+    name: str = "base"
+    model: str = "none"
+    price_in_per_mtok: float | None = None
+    price_out_per_mtok: float | None = None
+    ledger_path: Path | None = None
+    calls: list = field(default_factory=list)
+    is_mock: bool = False
+
+    def _call(self, system: str, user: str) -> LLMResponse:  # pragma: no cover - 하위 클래스 구현
+        raise NotImplementedError
+
+    def complete(self, system: str, user: str, purpose: str) -> LLMResponse:
+        check_prompt(system + "\n" + user)
+        t0 = time.time()
+        r = self._call(system, user)
+        r.latency_s = round(time.time() - t0, 3)
+        if self.price_in_per_mtok is not None and self.price_out_per_mtok is not None:
+            r.cost_usd = round(r.input_tokens / 1e6 * self.price_in_per_mtok
+                               + r.output_tokens / 1e6 * self.price_out_per_mtok, 6)
+        rec = asdict(r) | {"purpose": purpose, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        rec.pop("text")
+        self.calls.append(rec)
+        if self.ledger_path:
+            self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.ledger_path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return r
+
+
+class MockProvider(LLMProvider):
+    """파이프라인 검증용. 미리 준비한 응답을 돌려준다. 결과는 모델 성능으로 기록하지 않는다."""
+
+    def __init__(self, responses: dict[str, str] | None = None, **kw):
+        super().__init__(name="mock", model="mock", is_mock=True, **kw)
+        self.responses = responses or {}
+
+    def _call(self, system: str, user: str) -> LLMResponse:
+        key = next((k for k in self.responses if k in user or k in system), None)
+        text = self.responses.get(key, "{}") if key else "{}"
+        return LLMResponse(text=text, provider="mock", model="mock",
+                           input_tokens=len(system + user) // 4, output_tokens=len(text) // 4, is_mock=True)
+
+
+class GeminiProvider(LLMProvider):
+    """Gemini OpenAI 호환 엔드포인트. 키: 환경변수 GEMINI_API_KEY."""
+
+    URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
+    def __init__(self, model: str | None = None, **kw):
+        super().__init__(name="gemini", model=model or os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), **kw)
+        self.api_key = os.getenv("GEMINI_API_KEY")
+        if not self.api_key:
+            raise RuntimeError("GEMINI_API_KEY 없음 — 실제 LLM 실행 불가 (mock 과 분리됨)")
+
+    def _call(self, system: str, user: str) -> LLMResponse:
+        import httpx
+
+        body = {"model": self.model, "temperature": 0,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        resp = httpx.post(self.URL, json=body, timeout=300,
+                          headers={"Authorization": f"Bearer {self.api_key}"})
+        resp.raise_for_status()
+        data = resp.json()
+        usage = data.get("usage", {})
+        return LLMResponse(text=data["choices"][0]["message"]["content"], provider="gemini", model=self.model,
+                           input_tokens=usage.get("prompt_tokens", 0),
+                           output_tokens=usage.get("completion_tokens", 0))
+
+
+def make_provider(name: str, model: str | None = None, ledger_path: Path | None = None,
+                  prices: dict | None = None, mock_responses: dict | None = None) -> LLMProvider:
+    prices = prices or {}
+    kw = {"ledger_path": ledger_path, "price_in_per_mtok": prices.get("input"),
+          "price_out_per_mtok": prices.get("output")}
+    if name == "mock":
+        return MockProvider(mock_responses, **kw)
+    if name == "gemini":
+        return GeminiProvider(model, **kw)
+    raise ValueError(f"알 수 없는 LLM 제공자: {name}")

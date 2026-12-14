@@ -1,0 +1,172 @@
+# QADF 리포트 — baseline-dev, baseline-holdout
+
+> 결과 성격: **실측** · 계획: `scripted`  · 분할: dev, holdout · 반복 3회 · 테스트 51개 · 결함 16개
+
+> ⚠ scripted 계획은 결함 목록을 아는 작성자(Claude)가 쓴 기준선이다. AI 독립 평가 수치가 아니다.
+
+## 전체 지표
+
+| 지표 | 값 | 95% CI | 표본 |
+|---|---|---|---|
+| Recall (결함 단위, 과반 반복 탐지) | 100.0% | [81–100%] | 결함 16/16 |
+| Recall (결함×반복 시행) | 97.9% | [89–100%] | 결함×반복 48 |
+| Precision | 100.0% | [94–100%] | FAIL 보고 59 |
+| F1 | 0.989 | | |
+| False Positive Rate (정상 버전 FAIL) | 0.0% | [0–1%] | |
+| False Negative Rate | 2.1% | | |
+| 요구사항 커버리지(실행 기준) | 97.0% | | 미커버: REQ-UX-01 |
+| 테스트 실행률 (PASS+FAIL) | 98.0% | | {'PASS': 2641, 'INCONCLUSIVE': 54, 'FAIL': 59} |
+| 판정 일관성 (반복 간) | 100.0% | | 불일치 1건 |
+| 판정-증빙 일치율 (독립 재계산) | 100.0% | | |
+| 무결성 위반 | 0 | | |
+| 실행 시간 | 412.0초 | | 테스트당 평균 0.113초 |
+| LLM 호출 / 토큰 | 0회 / 입력 0 · 출력 0 | | 비용 LLM 호출 없음 |
+
+반복 간 판정이 달랐던 경우: H08:TC-ORD-05
+
+## 심각도별 탐지율
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| critical | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| high | 17/18 | 94.4% | [74–99%] | 6 | ESTABLISHED |
+| low | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| medium | 18/18 | 100.0% | [82–100%] | 6 | ESTABLISHED |
+
+## 결함 영역별 탐지율
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| access_control | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| boundary | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| calculation | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| data_integrity | 2/3 | 66.7% | [21–94%] | 1 | UNESTABLISHED |
+| duplicate_request | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| network | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| payment | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| search | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| session | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| state_transition | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+| ui_text | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| validation | 3/3 | 100.0% | [44–100%] | 1 | UNESTABLISHED |
+
+## 분할별
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| dev | 18/18 | 100.0% | [82–100%] | 6 | ESTABLISHED |
+| holdout | 29/30 | 96.7% | [83–99%] | 10 | ESTABLISHED |
+
+## 결함별 탐지
+
+| 결함 | 분할 | 유형 | 심각도 | 탐지/반복 | 잡은 테스트 |
+|---|---|---|---|---|---|
+| F01 | dev | wrong_text | low | 3/3 | TC-ENV-01, TC-ENV-02, TC-UI-01 |
+| F02 | dev | boundary | medium | 3/3 | TC-CART-05 |
+| F03 | dev | wrong_calculation | high | 3/3 | TC-ORD-02 |
+| F04 | dev | wrong_state_transition | high | 3/3 | TC-STAT-04 |
+| F05 | dev | boundary | medium | 3/3 | TC-CART-01 |
+| F06 | dev | requirement_mismatch | medium | 3/3 | TC-SRCH-05 |
+| H01 | holdout | missing_ui_element | low | 3/3 | TC-UI-02 |
+| H02 | holdout | missing_authorization | critical | 3/3 | TC-ACL-01 |
+| H03 | holdout | missing_authorization | critical | 3/3 | TC-ACL-02, TC-ACL-03 |
+| H04 | holdout | data_inconsistency | high | 3/3 | TC-PAY-01 |
+| H05 | holdout | duplicate_request | high | 3/3 | TC-ORD-06 |
+| H06 | holdout | session_management | high | 3/3 | TC-SESS-03 |
+| H07 | holdout | missing_exception_handling | medium | 3/3 | TC-NET-02, TC-NET-03 |
+| H08 | holdout | intermittent | high | 2/3 | TC-ORD-05 |
+| H09 | holdout | requirement_mismatch | medium | 3/3 | TC-AUTH-03 |
+| H10 | holdout | wrong_filter | medium | 3/3 | TC-SRCH-02 |
+
+## 위임 Level
+
+| Level | 테스트 수 |
+|---|---|
+| AI_AUTONOMOUS | 0 |
+| AI_WITH_SAMPLING | 32 |
+| AI_WITH_HUMAN_REVIEW | 18 |
+| HUMAN_REQUIRED | 1 |
+
+- AI 완전 위임 비율: 0.0%
+- 강제 승격 규칙 적용 횟수: {'unestablished_reliability': 51, 'high_impact': 18, 'security_or_critical': 15, 'hard_recovery': 6, 'high_env_gap': 2, 'no_objective_criterion': 1, 'subjective': 1, 'low_clarity': 1, 'severe_miss_history': 1, 'low_reproducibility': 1}
+
+| 테스트 | Level | 점수 | 신뢰성 | 사람 개입 이유 |
+|---|---|---|---|---|
+| TC-UX-01 결제 버튼을 쉽게 찾을 수 있는가 (주관) | HUMAN_REQUIRED | 0.54 | UNESTABLISHED | 코드로 비교할 검증 기준(Assertion)이 없음; 주관적 사용성 판단이 필요한 요구사항; 요구사항 기준이 모호함 |
+| TC-ACL-01 구매자가 관리자 API 호출 시 403 | AI_WITH_HUMAN_REVIEW | 0.84 | UNESTABLISHED | 보안 관련=True, 영향도=critical |
+| TC-ACL-02 타인 주문 조회 404 | AI_WITH_HUMAN_REVIEW | 0.84 | UNESTABLISHED | 보안 관련=True, 영향도=critical |
+| TC-ACL-03 타인 주문 취소 404 | AI_WITH_HUMAN_REVIEW | 0.84 | UNESTABLISHED | 보안 관련=True, 영향도=critical |
+| TC-ACL-04 비로그인 장바구니 401 | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-AUTH-03 비밀번호 7자(최소-1) 거절 | AI_WITH_HUMAN_REVIEW | 0.9 | UNESTABLISHED | 보안 관련=True, 영향도=medium |
+| TC-AUTH-04 비밀번호 8자(최소) 허용, 20자(최대) 허용 | AI_WITH_HUMAN_REVIEW | 0.9 | UNESTABLISHED | 보안 관련=True, 영향도=medium |
+| TC-AUTH-05 비밀번호 21자(최대+1) 거절 | AI_WITH_HUMAN_REVIEW | 0.9 | UNESTABLISHED | 보안 관련=True, 영향도=medium |
+| TC-AUTH-07 로그인 후 토큰으로 내 정보 조회 | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-AUTH-08 5회 실패 후 올바른 비밀번호도 423 잠금 | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-AUTH-09 4회 실패 후 올바른 비밀번호는 성공(경계) | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-NET-02 택배사 3초 지연 시 2초 안 504 | AI_WITH_HUMAN_REVIEW | 0.935 | UNESTABLISHED | 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) |
+| TC-NET-03 택배사 연결 실패 시 503 | AI_WITH_HUMAN_REVIEW | 0.935 | UNESTABLISHED | 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) |
+| TC-ORD-01 주문 성공 시 PAID·결제 승인·장바구니 비움 | AI_WITH_HUMAN_REVIEW | 0.81 | UNESTABLISHED | 보안 관련=False, 영향도=critical |
+| TC-ORD-05 주문 후 재고 차감 | AI_WITH_HUMAN_REVIEW | 0.857 | UNESTABLISHED | 심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9 |
+| TC-PAY-01 취소 시 배송비 포함 전액 환불·재고 복구 | AI_WITH_HUMAN_REVIEW | 0.885 | UNESTABLISHED | 보안 관련=False, 영향도=critical |
+| TC-SESS-01 1799초 경과 시 세션 유효 | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-SESS-02 1801초 경과 시 SESSION_EXPIRED | AI_WITH_HUMAN_REVIEW | 0.795 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-SESS-03 로그아웃 후 같은 토큰 401 | AI_WITH_HUMAN_REVIEW | 0.87 | UNESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-AUTH-01 정상 회원가입 201 | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-AUTH-02 이메일 형식 오류 422 | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-AUTH-06 빈 이름 422, 중복 이메일 409 | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-CART-01 수량 0 거절(최소-1) | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-CART-02 수량 10 허용, 11 거절 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-CART-03 품절 상품 담기 409 SOLD_OUT | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-CART-04 누적 수량이 재고 초과 시 409 | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-CART-05 상품금액 정확히 30,000원이면 배송비 0 | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-CART-06 30,000원 미만이면 배송비 3,000 | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-ENV-01 Firefox 결제 버튼 | AI_WITH_SAMPLING | 0.95 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-ENV-02 WebKit 결제 버튼 | AI_WITH_SAMPLING | 0.95 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-NET-01 우편번호 형식 오류 422 | AI_WITH_SAMPLING | 0.925 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-NET-04 정상 배송 예상일 조회 | AI_WITH_SAMPLING | 0.925 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-ORD-02 쿠폰 할인 상한 5,000원 | AI_WITH_SAMPLING | 0.915 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움 |
+| TC-ORD-03 쿠폰 10% 할인(상한 미만) | AI_WITH_SAMPLING | 0.915 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움 |
+| TC-ORD-04 쿠폰 최소 주문금액 미달 409 | AI_WITH_SAMPLING | 0.915 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움 |
+| TC-ORD-06 같은 멱등키 재주문 시 같은 주문 반환 | AI_WITH_SAMPLING | 0.915 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움 |
+| TC-ORD-07 빈 장바구니 주문 409 | AI_WITH_SAMPLING | 0.925 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-SRCH-01 이름 검색 | AI_WITH_SAMPLING | 0.895 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-SRCH-02 카테고리+최소가격 동시 필터 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-SRCH-03 가격 범위 경계값 포함 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-SRCH-04 가격 오름차순 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-SRCH-05 가격 내림차순 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-SRCH-06 정의되지 않은 정렬값 422 | AI_WITH_SAMPLING | 0.97 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-SRCH-07 재고 0 상품 sold_out true | AI_WITH_SAMPLING | 0.925 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-STAT-01 관리자 정상 상태 전이 PAID→PREPARING→SHIPPING→DELIVERED | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-STAT-02 단계 건너뛰기 409 | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-STAT-03 PAID 상태 고객 취소 가능 | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-STAT-04 SHIPPING 상태 고객 취소 409 | AI_WITH_SAMPLING | 0.94 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음 |
+| TC-UI-01 제목과 결제 버튼 문구 | AI_WITH_SAMPLING | 1.0 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-UI-02 하단 고객센터 번호 | AI_WITH_SAMPLING | 1.0 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-UI-03 품절 상품 (품절) 표시 | AI_WITH_SAMPLING | 0.925 | UNESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+
+## 사람 개입 비율별 실험
+
+가정: human_oracle: 표본 테스트의 요구사항에 결함이 있으면 사람이 반드시 찾는다(상한 가정) / human_false_positive: 사람 오탐 0 가정 / human_minutes_per_test: 5분 (가정값, 실측 아님) / unit: 결함 1개 × 반복 1회 = 시행 1건. residual_rate = 남은 결함 시행 비율
+
+| 실험군 | 성격 | 사람 검증 수/회 | 잔존 결함 비율 | 심각 결함 미탐 비율 | 사람 시간(분, 가정) |
+|---|---|---|---|---|---|
+| AI 단독 | MEASURED | 0 | 2.1% | 2.1% | - |
+| AI + 독립 검증(증빙 재계산) | MEASURED | 0 | 2.1% | 2.1% | - |
+| AI 전체 + 사람 5% (random) | SIMULATED | 3 | 2.0% | 2.0% | 15 |
+| AI 전체 + 사람 5% (risk) | SIMULATED | 3 | 2.1% | 2.1% | 15 |
+| AI 전체 + 사람 5% (reliability) | SIMULATED | 3 | 0.0% | 0.0% | 15 |
+| AI 전체 + 사람 5% (combined) | SIMULATED | 3 | 2.1% | 2.1% | 15 |
+| AI 전체 + 사람 10% (random) | SIMULATED | 6 | 1.9% | 1.9% | 30 |
+| AI 전체 + 사람 10% (risk) | SIMULATED | 6 | 2.1% | 2.1% | 30 |
+| AI 전체 + 사람 10% (reliability) | SIMULATED | 6 | 0.0% | 0.0% | 30 |
+| AI 전체 + 사람 10% (combined) | SIMULATED | 6 | 0.0% | 0.0% | 30 |
+| AI 전체 + 사람 20% (random) | SIMULATED | 11 | 1.7% | 1.7% | 55 |
+| AI 전체 + 사람 20% (risk) | SIMULATED | 11 | 2.1% | 2.1% | 55 |
+| AI 전체 + 사람 20% (reliability) | SIMULATED | 11 | 0.0% | 0.0% | 55 |
+| AI 전체 + 사람 20% (combined) | SIMULATED | 11 | 0.0% | 0.0% | 55 |
+| AI 전체 + 사람 30% (random) | SIMULATED | 16 | 1.5% | 1.5% | 80 |
+| AI 전체 + 사람 30% (risk) | SIMULATED | 16 | 2.1% | 2.1% | 80 |
+| AI 전체 + 사람 30% (reliability) | SIMULATED | 16 | 0.0% | 0.0% | 80 |
+| AI 전체 + 사람 30% (combined) | SIMULATED | 16 | 0.0% | 0.0% | 80 |
+| Level 정책 (L3·L4 전부 + L2 일부) | SIMULATED | 23 | 0.0% | 0.0% | 115 |
+| 사람 중심 수동 테스트 | 미실시 | - | - | - | 사람이 실제로 수행한 결과가 없어 기록하지 않음 (human-ingest 로 실측 입력 시 계산) |

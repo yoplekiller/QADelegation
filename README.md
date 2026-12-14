@@ -1,0 +1,94 @@
+# QA Delegation Framework (QADF)
+
+AI가 수행한 테스트 결과를 **얼마나 믿을 수 있는지 측정**하고, 테스트마다 **AI에게 맡겨도 되는지, 사람이 봐야 하는지**를 근거와 함께 정하는 프레임워크입니다.
+
+이 프로젝트가 답하려는 질문은 다음과 같습니다.
+
+- AI 테스트 결과는 얼마나 믿을 수 있는가?
+- AI가 못 찾는 결함은 무엇인가?
+- 어떤 테스트를 완전히 맡길 수 있는가?
+- 사람이 5~10%만 봐도 되는가?
+
+5~10%는 **검증할 가설**입니다. 달성한 성과가 아닙니다.
+
+> 실측 결과는 [RESULTS.md](RESULTS.md)에 있습니다. 숫자는 실제 실행한 것만 적었습니다. 시뮬레이션과 가정값은 표시를 붙여 구분했습니다.
+
+## 구성
+
+| 구성 | 위치 |
+|---|---|
+| 테스트 대상 미니샵 (FastAPI, 메모리 DB, 결함 스위치 16개) | `sut/` |
+| 요구사항 33개 + 위험 메타 / 결함 Ground Truth 16개 (dev 6 · holdout 10) | `datasets/` |
+| Planner · Executor · Independent Reviewer | `qadf/agents/` |
+| 무결성 검사 / AI 컨텍스트 격리 | `qadf/guard.py`, `qadf/isolation.py` |
+| 신뢰성 평가 / 위임 분류 / 사람 개입 실험 / 리포트 | `qadf/evaluate`, `qadf/delegation`, `qadf/experiments`, `qadf/report` |
+| 분류 기준·임계값 설정 | `config/qadf.yaml` |
+| 기준선 테스트 계획 (51개) | `plans/scripted_baseline.yaml` |
+
+구조는 [ARCHITECTURE.md](ARCHITECTURE.md), 지표 정의는 [EVALUATION.md](EVALUATION.md)에 정리했습니다.
+
+## 설치
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium firefox webkit
+```
+
+## 실행
+
+```bash
+# 1) 계획 실행: clean + 결함 변형마다 서버를 새로 띄워 같은 계획을 반복 실행
+python -m qadf run --plan plans/scripted_baseline.yaml --split dev --repeats 3 --run-id baseline-dev
+python -m qadf run --plan plans/scripted_baseline.yaml --split holdout --repeats 3 --run-id baseline-holdout
+
+# 2) 평가 + 위임 분류 + 사람 개입 실험 + 리포트(JSON/CSV/MD/HTML)
+python -m qadf report --runs runs/baseline-dev runs/baseline-holdout --out reports/baseline
+
+# 3) LLM이 계획 생성 (mock: 파이프라인 확인용 / gemini: 실측, GEMINI_API_KEY 필요·유료)
+python -m qadf plan --provider mock --out plans/generated/mock.json
+python -m qadf plan --provider gemini --prompt-version v1 --out plans/generated/gemini_v1.json
+python -m qadf run --plan plans/generated/gemini_v1.json --split dev --repeats 3
+
+# 4) 사람 실측 검증: 시트 생성 → 사람이 human_status/minutes 입력 → 리포트에 실측으로 반영
+python -m qadf human-sheet --runs runs/baseline-dev --ratio 0.1 --strategy combined --out human.csv
+python -m qadf report --runs runs/baseline-dev --out reports/with-human --human human.csv
+
+# 5) 모델/프롬프트 변경 비교 (holdout 없으면 Level 하향 추천 보류)
+python -m qadf compare reports/a/report.json reports/b/report.json
+
+# 테스트
+python -m pytest
+```
+
+## 판정 상태
+
+판정은 `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `INCONCLUSIVE` 다섯 가지입니다. 실행하지 못했거나 검증 기준이 없는 테스트는 PASS가 되지 않습니다.
+
+## 평가 지표
+
+- 결함 탐지: Precision, Recall(결함 단위 / 결함×반복), F1, FPR, FNR
+- 세부 탐지율: 심각도별, 영역별, dev/holdout별
+- 실행 품질: 요구사항 커버리지, 실행률, 반복 판정 일관성, 판정-증빙 일치율, 무결성 위반 수
+- 비용: 실행 시간, LLM 토큰·비용
+- 신뢰도 표시: 모든 비율에 Wilson 95% CI를 붙이고, 표본이 기준 미달이면 `UNESTABLISHED`로 표시합니다.
+
+## 위임 분류 기준
+
+| Level | 의미 |
+|---|---|
+| L1 `AI_AUTONOMOUS` | 객관 기준 있음, 신뢰성 확립, 위험 허용 범위 |
+| L2 `AI_WITH_SAMPLING` | AI 전체 수행 + 사람 표본 검증 |
+| L3 `AI_WITH_HUMAN_REVIEW` | 사람 독립 재검증 필수 |
+| L4 `HUMAN_REQUIRED` | 기준 모호·주관 판단·검증 기준 없음 |
+
+- 종합 점수(가중치·임계값은 설정 파일)보다 **강제 승격 규칙이 우선**합니다.
+- 강제 승격 대상: 보안, critical 영향, 심각 결함 미탐 이력, 증빙 불일치, 신뢰성 미확립 등.
+- 테스트마다 판단 근거와 사람 개입 이유가 함께 출력됩니다.
+
+## 제약 사항
+
+- 결함이 16개라 영역별 표본이 작습니다. 그래서 대부분 영역이 `UNESTABLISHED`이고, 지금 데이터로는 L1이 나오지 않는 것이 정상입니다.
+- `plans/scripted_baseline.yaml`은 결함 목록을 아는 작성자(Claude)가 썼습니다. 이 기준선 수치는 AI 독립 평가가 아닙니다. AI 성능은 LLM Planner 실측으로만 기록합니다.
+- 사람 개입 비율 실험은 사람 실측이 없어 **시뮬레이션(완벽한 사람 가정 = 상한)**입니다. 사람 시간도 가정값입니다.
+- 실제 LLM 실행에는 `GEMINI_API_KEY`가 필요합니다(유료). mock 결과는 모델 성능으로 기록하지 않습니다.
+- 운영 서비스가 아닌 로컬 격리 서버만 대상으로 합니다.

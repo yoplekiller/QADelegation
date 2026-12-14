@@ -1,0 +1,59 @@
+# QADF 설정. 분류 기준·임계값은 여기서만 바꾼다(코드 수정 불필요).
+
+evaluation:
+  # 신뢰성 확립 최소 조건: 관련 결함 서로 다른 개수 / 반복 횟수
+  min_distinct_faults: 2
+  min_repeats: 3
+  ci_z: 1.96            # 95% 신뢰구간 (Wilson)
+
+delegation:
+  weights:              # 0~1 요인별 가중치 (합이 1일 필요 없음, 정규화함)
+    clarity: 1.0
+    objective: 1.5
+    observability: 1.0
+    reproducibility: 1.0
+    measured_recall: 1.5
+    impact: 1.0
+    security: 1.0
+    subjective: 1.0
+    env_gap: 0.5
+    recoverability: 0.5
+  factor_values:
+    clarity: {high: 1.0, medium: 0.6, low: 0.2}
+    impact: {low: 1.0, medium: 0.7, high: 0.4, critical: 0.1}
+    env_gap: {low: 1.0, medium: 0.6, high: 0.3}
+    recoverability: {easy: 1.0, hard: 0.5}
+  thresholds:           # 종합 점수 → Level (강제 승격 규칙이 우선)
+    L1: 0.85
+    L2: 0.70
+    L3: 0.50
+  reproducibility_min: 0.9
+  # 강제 승격 규칙. 값 = 최소 Level. 끄려면 null
+  force_rules:
+    no_objective_criterion: 4
+    subjective: 4
+    low_clarity: 4
+    unestablished_reliability: 2
+    security_or_critical: 3
+    high_impact: 2
+    hard_recovery: 2
+    severe_miss_history: 3
+    evidence_mismatch: 3
+    blocked_in_clean: 3
+    low_reproducibility: 3
+    high_env_gap: 3
+    false_positive_in_clean: 3
+
+experiment:
+  human_ratios: [0.05, 0.10, 0.20, 0.30]
+  strategies: [random, risk, reliability, combined]
+  random_trials: 200
+  seed: 20261214
+  # 사람 1건 검증 시간(분) — 실측 전 가정값. 리포트에 "가정"으로 표시
+  assumed_human_minutes_per_test: 5
+  policy_l2_sample_ratio: 0.10   # Level 정책 실험군: L3·L4 전부 + L2 중 이 비율
+
+llm:
+  # 가격(USD / 100만 토큰). 모르면 null → 토큰 수만 기록, 비용은 '미산정'
+  prices:
+    gemini: {input: null, output: null}

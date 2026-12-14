@@ -1,0 +1,39 @@
+# 요구사항별 위험 메타데이터 (위임 분류 입력).
+# 사람이 검토해 확정하는 값이다. 현재 값은 Claude 초안 → 사용자 검토 전(RESULTS.md에 명시).
+# clarity: high|medium|low   impact: low|medium|high|critical
+# env_gap: low|medium|high (테스트 환경과 운영 환경 차이)   recoverability: easy|hard (결함이 운영에 나갔을 때 복구 난이도)
+defaults: {clarity: high, impact: medium, security: false, subjective: false, env_gap: low, recoverability: easy}
+requirements:
+  REQ-AUTH-01: {area: validation}
+  REQ-AUTH-02: {area: validation, security: true}
+  REQ-AUTH-03: {area: validation}
+  REQ-AUTH-04: {area: auth, impact: high, security: true}
+  REQ-AUTH-05: {area: auth, impact: high, security: true}
+  REQ-SESS-01: {area: session, impact: high, security: true}
+  REQ-SESS-02: {area: session, impact: high, security: true}
+  REQ-SRCH-01: {area: search}
+  REQ-SRCH-02: {area: search}
+  REQ-SRCH-03: {area: search}
+  REQ-SRCH-04: {area: search, impact: low}
+  REQ-CART-01: {area: boundary}
+  REQ-CART-02: {area: cart_order}
+  REQ-CART-03: {area: boundary, impact: high}
+  REQ-ORD-01: {area: payment, impact: critical, recoverability: hard}
+  REQ-ORD-02: {area: calculation, impact: high, recoverability: hard}
+  REQ-ORD-03: {area: data_integrity, impact: high}
+  REQ-ORD-04: {area: duplicate_request, impact: high, recoverability: hard}
+  REQ-ORD-05: {area: cart_order, impact: low}
+  REQ-STAT-01: {area: state_transition, impact: high}
+  REQ-STAT-02: {area: state_transition, impact: high}
+  REQ-PAY-01: {area: payment, impact: critical, recoverability: hard}
+  REQ-ACL-01: {area: access_control, impact: critical, security: true}
+  REQ-ACL-02: {area: access_control, impact: critical, security: true}
+  REQ-ACL-03: {area: access_control, impact: high, security: true}
+  REQ-NET-01: {area: validation, impact: low}
+  REQ-NET-02: {area: network, impact: medium, env_gap: high}
+  REQ-NET-03: {area: network, impact: medium, env_gap: high}
+  REQ-UI-01: {area: ui_text, impact: low}
+  REQ-UI-02: {area: ui_text, impact: low}
+  REQ-UI-03: {area: ui_text, impact: low}
+  REQ-ENV-01: {area: browser_env, impact: medium, env_gap: medium}
+  REQ-UX-01: {area: usability, clarity: low, subjective: true, impact: medium}

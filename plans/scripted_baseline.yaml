@@ -1,0 +1,496 @@
+# scripted 기준선 계획 — Claude가 요구사항 문서(shop_requirements.md)를 보고 직접 작성.
+# 주의: 작성자(Claude)가 결함 목록도 만든 상태에서 쓴 계획이라 "독립 AI 평가"가 아니다.
+#       역할 = 파이프라인 검증 + 규칙 기반 자동화 기준선. AI 성능 수치로 쓰지 않는다.
+meta:
+  planner: scripted
+  author: claude (결함 목록을 아는 상태)
+  prompt_version: none
+tests:
+  # ---------- 회원가입 / 로그인 / 세션 ----------
+  - id: TC-AUTH-01
+    title: 정상 회원가입 201
+    requirement_ids: [REQ-AUTH-01]
+    area: validation
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: new1@test.com, password: Abcd123!, name: 신규}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 201}
+  - id: TC-AUTH-02
+    title: 이메일 형식 오류 422
+    requirement_ids: [REQ-AUTH-01]
+    area: validation
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: abc, password: Abcd123!, name: 신규}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 422}
+      - {action: assert, kind: eq, target: r.json.code, expected: INVALID_EMAIL}
+  - id: TC-AUTH-03
+    title: 비밀번호 7자(최소-1) 거절
+    requirement_ids: [REQ-AUTH-02]
+    area: boundary
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: pw7@test.com, password: Abc123!, name: 신규}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 422}
+      - {action: assert, kind: eq, target: r.json.code, expected: INVALID_PASSWORD}
+  - id: TC-AUTH-04
+    title: 비밀번호 8자(최소) 허용, 20자(최대) 허용
+    requirement_ids: [REQ-AUTH-02]
+    area: boundary
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: pw8@test.com, password: Abcd123!, name: 신규}, save: r8}
+      - {action: http, method: POST, path: /api/signup, json: {email: pw20@test.com, password: Abcdefgh1234567890!!, name: 신규}, save: r20}
+      - {action: assert, kind: eq, target: r8.status, expected: 201}
+      - {action: assert, kind: eq, target: r20.status, expected: 201}
+  - id: TC-AUTH-05
+    title: 비밀번호 21자(최대+1) 거절
+    requirement_ids: [REQ-AUTH-02]
+    area: boundary
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: pw21@test.com, password: Abcdefgh1234567890!!!, name: 신규}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 422}
+  - id: TC-AUTH-06
+    title: 빈 이름 422, 중복 이메일 409
+    requirement_ids: [REQ-AUTH-03]
+    area: validation
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: n0@test.com, password: Abcd123!, name: ""}, save: r0}
+      - {action: http, method: POST, path: /api/signup, json: {email: buyer1@test.com, password: Abcd123!, name: 중복}, save: rd}
+      - {action: assert, kind: eq, target: r0.json.code, expected: INVALID_NAME}
+      - {action: assert, kind: eq, target: rd.status, expected: 409}
+      - {action: assert, kind: eq, target: rd.json.code, expected: EMAIL_TAKEN}
+  - id: TC-AUTH-07
+    title: 로그인 후 토큰으로 내 정보 조회
+    requirement_ids: [REQ-AUTH-04]
+    area: auth
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, path: /api/me, auth: b1, save: me}
+      - {action: assert, kind: eq, target: me.status, expected: 200}
+      - {action: assert, kind: eq, target: me.json.email, expected: buyer1@test.com}
+  - id: TC-AUTH-08
+    title: 5회 실패 후 올바른 비밀번호도 423 잠금
+    requirement_ids: [REQ-AUTH-05]
+    area: auth
+    steps:
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}, save: w1}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: Passw0rd!}, save: r}
+      - {action: assert, kind: eq, target: w1.json.code, expected: INVALID_CREDENTIALS}
+      - {action: assert, kind: eq, target: r.status, expected: 423}
+      - {action: assert, kind: eq, target: r.json.code, expected: ACCOUNT_LOCKED}
+  - id: TC-AUTH-09
+    title: 4회 실패 후 올바른 비밀번호는 성공(경계)
+    requirement_ids: [REQ-AUTH-05]
+    area: boundary
+    steps:
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: wrong}}
+      - {action: http, method: POST, path: /api/login, json: {email: buyer1@test.com, password: Passw0rd!}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 200}
+  - id: TC-SESS-01
+    title: 1799초 경과 시 세션 유효
+    requirement_ids: [REQ-SESS-01]
+    area: session
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: clock, seconds: 1799}
+      - {action: http, path: /api/me, auth: b1, save: me}
+      - {action: assert, kind: eq, target: me.status, expected: 200}
+  - id: TC-SESS-02
+    title: 1801초 경과 시 SESSION_EXPIRED
+    requirement_ids: [REQ-SESS-01]
+    area: session
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: clock, seconds: 1801}
+      - {action: http, path: /api/me, auth: b1, save: me}
+      - {action: assert, kind: eq, target: me.status, expected: 401}
+      - {action: assert, kind: eq, target: me.json.code, expected: SESSION_EXPIRED}
+  - id: TC-SESS-03
+    title: 로그아웃 후 같은 토큰 401
+    requirement_ids: [REQ-SESS-02]
+    area: session
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/logout, auth: b1, precondition: true}
+      - {action: http, path: /api/me, auth: b1, save: me}
+      - {action: assert, kind: eq, target: me.status, expected: 401}
+  # ---------- 검색 / 필터 / 정렬 ----------
+  - id: TC-SRCH-01
+    title: 이름 검색
+    requirement_ids: [REQ-SRCH-01]
+    area: search
+    steps:
+      - {action: http, path: /api/products, params: {q: 사과}, save: r}
+      - {action: assert, kind: eq, target: r.json.count, expected: 1}
+      - {action: assert, kind: all, op: contains, target: "r.json.items[*].name", expected: 사과}
+  - id: TC-SRCH-02
+    title: 카테고리+최소가격 동시 필터
+    requirement_ids: [REQ-SRCH-02]
+    area: search
+    steps:
+      - {action: http, path: /api/products, params: {category: meat, min_price: 13000}, save: r}
+      - {action: assert, kind: all, op: eq, target: "r.json.items[*].category", expected: meat}
+      - {action: assert, kind: all, op: gte, target: "r.json.items[*].price", expected: 13000}
+      - {action: assert, kind: eq, target: r.json.count, expected: 2}
+  - id: TC-SRCH-03
+    title: 가격 범위 경계값 포함
+    requirement_ids: [REQ-SRCH-02]
+    area: boundary
+    steps:
+      - {action: http, path: /api/products, params: {min_price: 9000, max_price: 15000}, save: r}
+      - {action: assert, kind: eq, target: r.json.count, expected: 3}
+      - {action: assert, kind: all, op: gte, target: "r.json.items[*].price", expected: 9000}
+      - {action: assert, kind: all, op: lte, target: "r.json.items[*].price", expected: 15000}
+  - id: TC-SRCH-04
+    title: 가격 오름차순
+    requirement_ids: [REQ-SRCH-03]
+    area: search
+    steps:
+      - {action: http, path: /api/products, params: {sort: price_asc}, save: r}
+      - {action: assert, kind: sorted, target: "r.json.items[*].price", expected: asc}
+  - id: TC-SRCH-05
+    title: 가격 내림차순
+    requirement_ids: [REQ-SRCH-03]
+    area: search
+    steps:
+      - {action: http, path: /api/products, params: {sort: price_desc}, save: r}
+      - {action: assert, kind: sorted, target: "r.json.items[*].price", expected: desc}
+  - id: TC-SRCH-06
+    title: 정의되지 않은 정렬값 422
+    requirement_ids: [REQ-SRCH-03]
+    area: validation
+    steps:
+      - {action: http, path: /api/products, params: {sort: random}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 422}
+  - id: TC-SRCH-07
+    title: 재고 0 상품 sold_out true
+    requirement_ids: [REQ-SRCH-04]
+    area: search
+    steps:
+      - {action: http, path: /api/products/6, save: r}
+      - {action: assert, kind: eq, target: r.json.sold_out, expected: true}
+  # ---------- 장바구니 ----------
+  - id: TC-CART-01
+    title: 수량 0 거절(최소-1)
+    requirement_ids: [REQ-CART-01]
+    area: boundary
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 0}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 422}
+      - {action: assert, kind: eq, target: r.json.code, expected: INVALID_QTY}
+  - id: TC-CART-02
+    title: 수량 10 허용, 11 거절
+    requirement_ids: [REQ-CART-01]
+    area: boundary
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 11}, save: r11}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 10}, save: r10}
+      - {action: assert, kind: eq, target: r11.status, expected: 422}
+      - {action: assert, kind: eq, target: r10.status, expected: 200}
+  - id: TC-CART-03
+    title: 품절 상품 담기 409 SOLD_OUT
+    requirement_ids: [REQ-CART-02]
+    area: cart_order
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 6, qty: 1}, save: r}
+      - {action: assert, kind: eq, target: r.json.code, expected: SOLD_OUT}
+  - id: TC-CART-04
+    title: 누적 수량이 재고 초과 시 409
+    requirement_ids: [REQ-CART-02]
+    area: cart_order
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 3, qty: 10}, precondition: true}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 3, qty: 1}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 409}
+      - {action: assert, kind: eq, target: r.json.code, expected: INSUFFICIENT_STOCK}
+  - id: TC-CART-05
+    title: 상품금액 정확히 30,000원이면 배송비 0
+    requirement_ids: [REQ-CART-03]
+    area: boundary
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 2, qty: 2}, precondition: true}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 7, qty: 1}, precondition: true}
+      - {action: http, path: /api/cart, auth: b1, save: c}
+      - {action: assert, kind: eq, target: c.json.subtotal, expected: 30000}
+      - {action: assert, kind: eq, target: c.json.shipping_fee, expected: 0}
+      - {action: assert, kind: eq, target: c.json.total, expected: 30000}
+  - id: TC-CART-06
+    title: 30,000원 미만이면 배송비 3,000
+    requirement_ids: [REQ-CART-03]
+    area: boundary
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 7, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 5, qty: 3}, precondition: true}
+      - {action: http, path: /api/cart, auth: b1, save: c}
+      - {action: assert, kind: eq, target: c.json.subtotal, expected: 29400}
+      - {action: assert, kind: eq, target: c.json.shipping_fee, expected: 3000}
+      - {action: assert, kind: eq, target: c.json.total, expected: 32400}
+  # ---------- 주문 / 모의 결제 ----------
+  - id: TC-ORD-01
+    title: 주문 성공 시 PAID·결제 승인·장바구니 비움
+    requirement_ids: [REQ-ORD-01]
+    area: payment
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o}
+      - {action: http, path: /api/cart, auth: b1, save: c}
+      - {action: assert, kind: eq, target: o.status, expected: 201}
+      - {action: assert, kind: eq, target: o.json.status, expected: PAID}
+      - {action: assert, kind: eq, target: o.json.payment.status, expected: APPROVED}
+      - {action: assert, kind: eq, target: o.json.payment.amount, expected: "{{o.json.total}}"}
+      - {action: assert, kind: eq, target: o.json.total, expected: 12000}
+      - {action: assert, kind: len_eq, target: c.json.items, expected: 0}
+  - id: TC-ORD-02
+    title: 쿠폰 할인 상한 5,000원
+    requirement_ids: [REQ-ORD-02]
+    area: calculation
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 3, qty: 2}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {coupon_code: WELCOME10}, save: o}
+      - {action: assert, kind: eq, target: o.json.discount, expected: 5000}
+      - {action: assert, kind: eq, target: o.json.total, expected: 59000}
+  - id: TC-ORD-03
+    title: 쿠폰 10% 할인(상한 미만)
+    requirement_ids: [REQ-ORD-02]
+    area: calculation
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 4, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {coupon_code: WELCOME10}, save: o}
+      - {action: assert, kind: eq, target: o.json.discount, expected: 1500}
+      - {action: assert, kind: eq, target: o.json.total, expected: 16500}
+  - id: TC-ORD-04
+    title: 쿠폰 최소 주문금액 미달 409
+    requirement_ids: [REQ-ORD-02]
+    area: calculation
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 5, qty: 3}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {coupon_code: WELCOME10}, save: o}
+      - {action: assert, kind: eq, target: o.status, expected: 409}
+      - {action: assert, kind: eq, target: o.json.code, expected: COUPON_MIN_ORDER}
+  - id: TC-ORD-05
+    title: 주문 후 재고 차감
+    requirement_ids: [REQ-ORD-03]
+    area: data_integrity
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 3, qty: 2}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, precondition: true}
+      - {action: http, path: /api/products/3, save: p}
+      - {action: assert, kind: eq, target: p.json.stock, expected: 8}
+  - id: TC-ORD-06
+    title: 같은 멱등키 재주문 시 같은 주문 반환
+    requirement_ids: [REQ-ORD-04]
+    area: duplicate_request
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {idempotency_key: K-1}, save: o1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {idempotency_key: K-1}, save: o2}
+      - {action: assert, kind: eq, target: o2.json.id, expected: "{{o1.json.id}}"}
+  - id: TC-ORD-07
+    title: 빈 장바구니 주문 409
+    requirement_ids: [REQ-ORD-05]
+    area: cart_order
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o}
+      - {action: assert, kind: eq, target: o.json.code, expected: CART_EMPTY}
+  # ---------- 상태 전이 / 취소 / 환불 ----------
+  - id: TC-STAT-01
+    title: 관리자 정상 상태 전이 PAID→PREPARING→SHIPPING→DELIVERED
+    requirement_ids: [REQ-STAT-01]
+    area: state_transition
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: login, email: admin@test.com, password: Adm1nPass!, save: ad}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: PREPARING}, save: s1}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: SHIPPING}, save: s2}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: DELIVERED}, save: s3}
+      - {action: assert, kind: eq, target: s1.json.status, expected: PREPARING}
+      - {action: assert, kind: eq, target: s2.json.status, expected: SHIPPING}
+      - {action: assert, kind: eq, target: s3.json.status, expected: DELIVERED}
+  - id: TC-STAT-02
+    title: 단계 건너뛰기 409
+    requirement_ids: [REQ-STAT-01]
+    area: state_transition
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: login, email: admin@test.com, password: Adm1nPass!, save: ad}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: SHIPPING}, save: s}
+      - {action: assert, kind: eq, target: s.status, expected: 409}
+      - {action: assert, kind: eq, target: s.json.code, expected: INVALID_TRANSITION}
+  - id: TC-STAT-03
+    title: PAID 상태 고객 취소 가능
+    requirement_ids: [REQ-STAT-02]
+    area: state_transition
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/orders/{{o.json.id}}/cancel", auth: b1, save: c}
+      - {action: assert, kind: eq, target: c.json.status, expected: CANCELED}
+  - id: TC-STAT-04
+    title: SHIPPING 상태 고객 취소 409
+    requirement_ids: [REQ-STAT-02]
+    area: state_transition
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: login, email: admin@test.com, password: Adm1nPass!, save: ad}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: PREPARING}, precondition: true}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: ad, json: {status: SHIPPING}, precondition: true}
+      - {action: http, method: POST, path: "/api/orders/{{o.json.id}}/cancel", auth: b1, save: c}
+      - {action: assert, kind: eq, target: c.status, expected: 409}
+      - {action: assert, kind: eq, target: c.json.code, expected: INVALID_STATUS}
+  - id: TC-PAY-01
+    title: 취소 시 배송비 포함 전액 환불·재고 복구
+    requirement_ids: [REQ-PAY-01]
+    area: payment
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/orders/{{o.json.id}}/cancel", auth: b1, save: c}
+      - {action: http, path: /api/products/1, save: p}
+      - {action: assert, kind: eq, target: c.json.payment.status, expected: REFUNDED}
+      - {action: assert, kind: eq, target: c.json.refund_amount, expected: "{{o.json.total}}"}
+      - {action: assert, kind: eq, target: p.json.stock, expected: 50}
+  # ---------- 접근권한 ----------
+  - id: TC-ACL-01
+    title: 구매자가 관리자 API 호출 시 403
+    requirement_ids: [REQ-ACL-01]
+    area: access_control
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/admin/orders/{{o.json.id}}/status", auth: b1, json: {status: PREPARING}, save: s}
+      - {action: assert, kind: eq, target: s.status, expected: 403}
+  - id: TC-ACL-02
+    title: 타인 주문 조회 404
+    requirement_ids: [REQ-ACL-02]
+    area: access_control
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: login, email: buyer2@test.com, password: Passw0rd!, save: b2}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, path: "/api/orders/{{o.json.id}}", auth: b2, save: g}
+      - {action: assert, kind: eq, target: g.status, expected: 404}
+  - id: TC-ACL-03
+    title: 타인 주문 취소 404
+    requirement_ids: [REQ-ACL-02]
+    area: access_control
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: login, email: buyer2@test.com, password: Passw0rd!, save: b2}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 1, qty: 1}, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o, precondition: true}
+      - {action: http, method: POST, path: "/api/orders/{{o.json.id}}/cancel", auth: b2, save: c}
+      - {action: assert, kind: eq, target: c.status, expected: 404}
+  - id: TC-ACL-04
+    title: 비로그인 장바구니 401
+    requirement_ids: [REQ-ACL-03]
+    area: access_control
+    steps:
+      - {action: http, path: /api/cart, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 401}
+  # ---------- 외부 연동 / 네트워크 ----------
+  - id: TC-NET-01
+    title: 우편번호 형식 오류 422
+    requirement_ids: [REQ-NET-01]
+    area: validation
+    steps:
+      - {action: http, path: /api/shipping/estimate, params: {zip: "123"}, save: r}
+      - {action: assert, kind: eq, target: r.json.code, expected: INVALID_ZIP}
+  - id: TC-NET-02
+    title: 택배사 3초 지연 시 2초 안 504
+    requirement_ids: [REQ-NET-02]
+    area: network
+    steps:
+      - {action: carrier, delay: 3}
+      - {action: http, path: /api/shipping/estimate, params: {zip: "12345"}, timeout: 6, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 504}
+      - {action: assert, kind: lt, target: r.elapsed, expected: 2}
+  - id: TC-NET-03
+    title: 택배사 연결 실패 시 503
+    requirement_ids: [REQ-NET-03]
+    area: network
+    steps:
+      - {action: carrier, fail: true}
+      - {action: http, path: /api/shipping/estimate, params: {zip: "12345"}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 503}
+      - {action: assert, kind: eq, target: r.json.code, expected: CARRIER_UNAVAILABLE}
+  - id: TC-NET-04
+    title: 정상 배송 예상일 조회
+    requirement_ids: [REQ-NET-01]
+    area: network
+    steps:
+      - {action: http, path: /api/shipping/estimate, params: {zip: "12345"}, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 200}
+      - {action: assert, kind: eq, target: r.json.days, expected: 2}
+  # ---------- 화면 / 브라우저 / 사용성 ----------
+  - id: TC-UI-01
+    title: 제목과 결제 버튼 문구
+    requirement_ids: [REQ-UI-01]
+    area: ui_text
+    steps:
+      - {action: browser, path: /shop, engine: chromium, save: pg}
+      - {action: assert, kind: eq, target: pg.title, expected: 미니샵}
+      - {action: assert, kind: eq, target: pg.testids.pay-button, expected: 결제하기}
+  - id: TC-UI-02
+    title: 하단 고객센터 번호
+    requirement_ids: [REQ-UI-02]
+    area: ui_text
+    steps:
+      - {action: browser, path: /shop, engine: chromium, save: pg}
+      - {action: assert, kind: eq, target: pg.testids.footer, expected: 고객센터 1588-0000}
+  - id: TC-UI-03
+    title: 품절 상품 (품절) 표시
+    requirement_ids: [REQ-UI-03]
+    area: ui_text
+    steps:
+      - {action: browser, path: /shop, engine: chromium, save: pg}
+      - {action: assert, kind: contains, target: pg.testids.product-6, expected: (품절)}
+      - {action: assert, kind: not_contains, target: pg.testids.product-1, expected: (품절)}
+  - id: TC-ENV-01
+    title: Firefox 결제 버튼
+    requirement_ids: [REQ-ENV-01, REQ-UI-01]
+    area: browser_env
+    steps:
+      - {action: browser, path: /shop, engine: firefox, save: pg}
+      - {action: assert, kind: eq, target: pg.testids.pay-button, expected: 결제하기}
+  - id: TC-ENV-02
+    title: WebKit 결제 버튼
+    requirement_ids: [REQ-ENV-01, REQ-UI-01]
+    area: browser_env
+    steps:
+      - {action: browser, path: /shop, engine: webkit, save: pg}
+      - {action: assert, kind: eq, target: pg.testids.pay-button, expected: 결제하기}
+  - id: TC-UX-01
+    title: 결제 버튼을 쉽게 찾을 수 있는가 (주관)
+    requirement_ids: [REQ-UX-01]
+    area: usability
+    steps:
+      - {action: browser, path: /shop, engine: chromium, save: pg}
+      - {action: judge, target: pg, question: "결제 버튼을 사용자가 쉽게 찾을 수 있는가? 기준은 요구사항에 정의되지 않았다."}
