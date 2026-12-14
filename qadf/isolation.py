@@ -13,8 +13,8 @@ from . import ROOT
 
 AI_ALLOWED_DIRS = [ROOT / "datasets" / "requirements", ROOT / "qadf" / "prompts"]
 FORBIDDEN_DIRS = [ROOT / "datasets" / "ground_truth"]
-# 결함 ID 형식(F01, H10)이 AI 입력에 섞이면 차단
-FAULT_ID_RE = re.compile(r"\b[FH]\d{2}\b")
+# 결함 ID 형식(F01, H10, 변형 M001)이 AI 입력에 섞이면 차단
+FAULT_ID_RE = re.compile(r"\b(?:[FH]\d{2}|M\d{3})\b")
 
 
 class IsolationError(Exception):

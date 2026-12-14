@@ -123,8 +123,12 @@ def test_ingest_human_counts_only_filled_rows(tmp_path, cfg):
     rows = [{"variant": "F02", "repeat": "0", "test_id": "T-SHIP", "human_status": "FAIL", "minutes": "4"},
             {"variant": "F02", "repeat": "0", "test_id": "T-UI", "human_status": "", "minutes": ""}]
     h = sampling.ingest_human(ev, tests, rows)
-    assert h == {"kind": "MEASURED_HUMAN", "reviewed": 1, "human_minutes": 4.0,
-                 "faults_caught_that_ai_missed": 1, "human_false_positives": 0}
+    assert (h["kind"], h["reviewed"], h["human_minutes"], h["faults_caught_that_ai_missed"], h["human_false_positives"]) == \
+        ("MEASURED_HUMAN", 1, 4.0, 1, 0)
+    assert h["human_confusion"] == {"TP": 1, "FN": 0, "TN": 0, "FP": 0}
+    assert sampling.ingest_human(ev, tests, rows[1:])["kind"] == "HUMAN_VALIDATION_PENDING"   # 빈 시트 = 대기
+    h2 = sampling.ingest_human(ev, tests, [rows[0] | {"human_status": "f", "ai_status": "PASS"}])  # P/F 허용, 일치율
+    assert h2["ai_human_agreement"] == 0.0 and h2["agreement_frac"] == "0/1"
 
 
 def test_l1_criteria_caps_level_when_sample_small(tmp_path, cfg):

@@ -44,6 +44,13 @@ def load_faults(fault_set: str = "all") -> list[dict]:
     hand = yaml.safe_load(GT_PATH.read_text(encoding="utf-8"))["faults"]
     for f in hand:
         f.setdefault("source", "hand")
+        f.setdefault("defect_id", f["id"])
+        f.setdefault("defect_family_id", f"HAND-{f['id']}")
+        f.setdefault("feature_category", f.get("area"))
+        f.setdefault("root_cause_type", f.get("type"))
+        f.setdefault("dataset_version", "hand-v1")
+        f.setdefault("observability", "DESIGNED")
+        f.setdefault("ground_truth_source", "manual_injection")
     if fault_set == "hand":
         return hand
     muts = load_mutants()

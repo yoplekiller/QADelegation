@@ -1,0 +1,219 @@
+{
+ "source": "요구사항 문서 + 계획 (Ground Truth 미사용, LLM 미사용)",
+ "n_tests": 33,
+ "issues": [
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-AUTH-02",
+   "req_id": "REQ-AUTH-02",
+   "message": "r_min.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-AUTH-02",
+   "req_id": "REQ-AUTH-02",
+   "message": "r_max.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-AUTH-04",
+   "req_id": "REQ-AUTH-04",
+   "message": "login_res.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-AUTH-04",
+   "req_id": "REQ-AUTH-04",
+   "message": "cart_res.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SESS-02",
+   "req_id": "REQ-SESS-02",
+   "message": "r_logout.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SRCH-01",
+   "req_id": "REQ-SRCH-01",
+   "message": "r.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SRCH-02",
+   "req_id": "REQ-SRCH-02",
+   "message": "r.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SRCH-03",
+   "req_id": "REQ-SRCH-03",
+   "message": "r_asc.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SRCH-03",
+   "req_id": "REQ-SRCH-03",
+   "message": "r_desc.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-SRCH-04",
+   "req_id": "REQ-SRCH-04",
+   "message": "r.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-CART-01",
+   "req_id": "REQ-CART-01",
+   "message": "r_ten.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-CART-02",
+   "req_id": "REQ-CART-02",
+   "message": "r_first_add.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-01",
+   "req_id": "REQ-ORD-01",
+   "message": "order_res.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-02",
+   "req_id": "REQ-ORD-02",
+   "message": "order1.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-02",
+   "req_id": "REQ-ORD-02",
+   "message": "order2.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-04",
+   "req_id": "REQ-ORD-04",
+   "message": "o1.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-04",
+   "req_id": "REQ-ORD-04",
+   "message": "o2.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-ORD-04",
+   "req_id": "REQ-ORD-04",
+   "message": "o2.status == 201 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-STAT-01",
+   "req_id": "REQ-STAT-01",
+   "message": "r_prep.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-STAT-01",
+   "req_id": "REQ-STAT-01",
+   "message": "r_ship.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-STAT-01",
+   "req_id": "REQ-STAT-01",
+   "message": "r_deliv.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-PAY-01",
+   "req_id": "REQ-PAY-01",
+   "message": "cancel_res.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "UNSPECIFIED_SUCCESS_CODE",
+   "severity": "info",
+   "test_id": "TC-NET-01",
+   "req_id": "REQ-NET-01",
+   "message": "r_valid.status == 200 (요구사항에 성공 코드 명시 없음)"
+  },
+  {
+   "kind": "BOUNDARY_MISSING",
+   "severity": "warn",
+   "test_id": null,
+   "req_id": "REQ-AUTH-03",
+   "message": "1~20자 → PARTIAL (on []/[1, 20], off [0, 21]/[0, 21])"
+  },
+  {
+   "kind": "BOUNDARY_MISSING",
+   "severity": "warn",
+   "test_id": null,
+   "req_id": "REQ-CART-03",
+   "message": "subtotal이 30,000원 이상 → NOT_EXERCISED (on []/[30000], off []/[29999])"
+  }
+ ],
+ "counts": {
+  "UNSPECIFIED_SUCCESS_CODE": 23,
+  "BOUNDARY_MISSING": 2
+ },
+ "errors": 0,
+ "warnings": 2,
+ "infos": 23,
+ "coverage": {
+  "requirement": {
+   "covered": 33,
+   "total": 33,
+   "rate": 1.0
+  },
+  "boundary": {
+   "covered": 4,
+   "total": 6,
+   "rate": 0.667
+  },
+  "exception_code": {
+   "covered": 37,
+   "total": 37,
+   "rate": 1.0
+  },
+  "permission": {
+   "covered": 5,
+   "total": 5,
+   "rate": 1.0
+  },
+  "state_transition": {
+   "rate": null,
+   "note": "미측정 — 상태 전이표 추출 미구현"
+  }
+ },
+ "not_checked": [
+  "상태 전이 누락(전이표 추출 미구현)",
+  "잘못된 기대결과 중 명세에 수치가 있는 경우의 값 오류(부분: 상태 코드만)"
+ ],
+ "note": "정적 검증 결과는 결함 탐지 능력과 별도 지표"
+}

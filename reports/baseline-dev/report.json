@@ -1426,7 +1426,7 @@
    "partially_missed_faults": [],
    "repeated_miss_count": 0,
    "fault_miss_rate": 0.0,
-   "fault_miss_upper95_one_sided": 0.393,
+   "fault_miss_upper95_one_sided": 0.393038,
    "fault_miss_upper_note": "미탐 0건 → 1-0.05^(1/n) · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)",
    "detection_views": {
     "strict": {
@@ -1453,6 +1453,292 @@
    "intermittent_false_pass": [],
    "miss_causes": [],
    "miss_cause_counts": {}
+  },
+  "units": {
+   "execution": {
+    "unit": "테스트 실행 1회 (변형×반복×테스트)",
+    "n": 1071,
+    "counts": {
+     "PASS": 1026,
+     "INCONCLUSIVE": 21,
+     "FAIL": 24
+    },
+    "evaluable_rate": 0.980392,
+    "blocked_rate": 0.0,
+    "execution_error_rate": 0.0,
+    "not_executed_rate": 0.0,
+    "inconclusive_rate": 0.019608
+   },
+   "repeat_requirement": {
+    "TP": 18,
+    "FN": 0,
+    "TN": 96,
+    "FP": 0,
+    "precision": 1.0,
+    "precision_frac": "18/18",
+    "recall": 1.0,
+    "recall_frac": "18/18",
+    "FNR": 0.0,
+    "FNR_frac": "0/18",
+    "FPR": 0.0,
+    "FPR_frac": "0/96",
+    "false_pass_rate_FOR": 0.0,
+    "FOR_frac": "0/96",
+    "unit": "(변형, 요구사항, 반복)",
+    "positive_outcomes": {
+     "TP": 18
+    },
+    "note": "NO_VERDICT·NOT_COVERED 는 혼동행렬 밖(False PASS 아님, 미탐). 반복은 독립 표본 아님"
+   },
+   "fault_requirement": {
+    "TP": 6,
+    "FN": 0,
+    "TN": 32,
+    "FP": 0,
+    "precision": 1.0,
+    "precision_frac": "6/6",
+    "recall": 1.0,
+    "recall_frac": "6/6",
+    "FNR": 0.0,
+    "FNR_frac": "0/6",
+    "FPR": 0.0,
+    "FPR_frac": "0/32",
+    "false_pass_rate_FOR": 0.0,
+    "FOR_frac": "0/32",
+    "unit": "(결함, 요구사항) 쌍 — 반복 묶음",
+    "counts": {
+     "TP": 6
+    },
+    "note": "MIXED(반복마다 다름)·NO_VERDICT 는 혼동행렬 밖. Negative 쌍 = clean 의 요구사항"
+   },
+   "test_case": {
+    "TP": 8,
+    "FN": 7,
+    "TN": 50,
+    "FP": 0,
+    "precision": 1.0,
+    "precision_frac": "8/8",
+    "recall": 0.533333,
+    "recall_frac": "8/15",
+    "FNR": 0.466667,
+    "FNR_frac": "7/15",
+    "FPR": 0.0,
+    "FPR_frac": "0/50",
+    "false_pass_rate_FOR": 0.122807,
+    "FOR_frac": "7/57",
+    "unit": "(변형, 테스트) — 반복 과반 판정",
+    "no_verdict": 0,
+    "note": "Positive = 결함 요구사항에 연결된 테스트. 한 결함을 여러 테스트가 보면 여러 번 셈 → 결함 탐지율과 다름. FN 은 '이 테스트가 이 결함을 못 봄'이지 결함 미탐이 아님"
+   },
+   "fault": {
+    "unit": "결함 (어느 반복에서든 관련 요구사항 FAIL = 탐지)",
+    "n": 6,
+    "detected": 6,
+    "missed": 0,
+    "outcomes": {
+     "DETECTED": 6
+    },
+    "detection_rate": 1.0,
+    "detection_frac": "6/6",
+    "detection_cp95_two_sided": [
+     0.5407,
+     1.0
+    ],
+    "FNR": 0.0,
+    "FNR_frac": "0/6",
+    "miss_upper95_one_sided": 0.393,
+    "FPR": null,
+    "false_pass_rate_FOR": null,
+    "note": "결함 단위엔 Negative(결함 없는 표본)가 없어 FPR·FOR 은 N/A. 신뢰구간은 결함이 독립·대표 표본이라는 가정의 참고값(같은 코드 위치 변형은 독립 아님)",
+    "per_fault": {
+     "F01": "DETECTED",
+     "F02": "DETECTED",
+     "F03": "DETECTED",
+     "F04": "DETECTED",
+     "F05": "DETECTED",
+     "F06": "DETECTED"
+    },
+    "by_group": {
+     "area": {
+      "boundary": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "calculation": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "search": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "state_transition": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "ui_text": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      }
+     },
+     "op": {
+      "-": {
+       "detected": 6,
+       "faults": 6,
+       "frac": "6/6",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.5407,
+        1.0
+       ]
+      }
+     },
+     "type": {
+      "boundary": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "requirement_mismatch": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "wrong_calculation": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "wrong_state_transition": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "wrong_text": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      }
+     },
+     "severity": {
+      "high": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "low": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "medium": {
+       "detected": 3,
+       "faults": 3,
+       "frac": "3/3",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.2924,
+        1.0
+       ]
+      }
+     },
+     "split": {
+      "dev": {
+       "detected": 6,
+       "faults": 6,
+       "frac": "6/6",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.5407,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "trial": {
+    "unit": "(결함, 반복)",
+    "n": 18,
+    "detected": 18,
+    "rate": 1.0,
+    "frac": "18/18",
+    "note": "반복은 독립 표본이 아님 — 신뢰구간을 내지 않는다(결함 단위 구간 사용)"
+   },
+   "samples": {
+    "faults": 6,
+    "unique_code_locations": 6,
+    "defect_families": 6,
+    "families_all_missed": 0,
+    "families_partially_missed": 0,
+    "requirements": 6,
+    "repeats": 3,
+    "note": "결함군(=코드 위치) 수도 통계적 독립 표본 수로 자동 간주하지 않는다"
+   }
   },
   "release": {
    "recommendation": "REVIEW_REQUIRED",

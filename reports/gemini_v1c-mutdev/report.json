@@ -5557,7 +5557,7 @@
    "partially_missed_faults": [],
    "repeated_miss_count": 48,
    "fault_miss_rate": 0.281,
-   "fault_miss_upper95_one_sided": 0.3946,
+   "fault_miss_upper95_one_sided": 0.394612,
    "fault_miss_upper_note": "Clopper-Pearson 단측 95% 상한 · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)",
    "detection_views": {
     "strict": {
@@ -6452,6 +6452,478 @@
     "검증 항목 누락": 6,
     "경계값 검증 부족": 6,
     "실행 결과 해석 오류": 4
+   }
+  },
+  "units": {
+   "execution": {
+    "unit": "테스트 실행 1회 (변형×반복×테스트)",
+    "n": 5568,
+    "counts": {
+     "PASS": 4890,
+     "FAIL": 378,
+     "BLOCKED": 300
+    },
+    "evaluable_rate": 0.946121,
+    "blocked_rate": 0.053879,
+    "execution_error_rate": 0.0,
+    "not_executed_rate": 0.0,
+    "inconclusive_rate": 0.0
+   },
+   "repeat_requirement": {
+    "TP": 195,
+    "FN": 93,
+    "TN": 93,
+    "FP": 3,
+    "precision": 0.984848,
+    "precision_frac": "195/198",
+    "recall": 0.677083,
+    "recall_frac": "195/288",
+    "FNR": 0.322917,
+    "FNR_frac": "93/288",
+    "FPR": 0.03125,
+    "FPR_frac": "3/96",
+    "false_pass_rate_FOR": 0.5,
+    "FOR_frac": "93/186",
+    "unit": "(변형, 요구사항, 반복)",
+    "positive_outcomes": {
+     "FALSE_PASS": 93,
+     "TP": 195,
+     "NO_VERDICT": 33
+    },
+    "note": "NO_VERDICT·NOT_COVERED 는 혼동행렬 밖(False PASS 아님, 미탐). 반복은 독립 표본 아님"
+   },
+   "fault_requirement": {
+    "TP": 65,
+    "FN": 31,
+    "TN": 31,
+    "FP": 1,
+    "precision": 0.984848,
+    "precision_frac": "65/66",
+    "recall": 0.677083,
+    "recall_frac": "65/96",
+    "FNR": 0.322917,
+    "FNR_frac": "31/96",
+    "FPR": 0.03125,
+    "FPR_frac": "1/32",
+    "false_pass_rate_FOR": 0.5,
+    "FOR_frac": "31/62",
+    "unit": "(결함, 요구사항) 쌍 — 반복 묶음",
+    "counts": {
+     "FN_systematic": 31,
+     "TP": 65,
+     "NO_VERDICT": 11
+    },
+    "note": "MIXED(반복마다 다름)·NO_VERDICT 는 혼동행렬 밖. Negative 쌍 = clean 의 요구사항"
+   },
+   "test_case": {
+    "TP": 65,
+    "FN": 30,
+    "TN": 31,
+    "FP": 1,
+    "precision": 0.984848,
+    "precision_frac": "65/66",
+    "recall": 0.684211,
+    "recall_frac": "65/95",
+    "FNR": 0.315789,
+    "FNR_frac": "30/95",
+    "FPR": 0.03125,
+    "FPR_frac": "1/32",
+    "false_pass_rate_FOR": 0.491803,
+    "FOR_frac": "30/61",
+    "unit": "(변형, 테스트) — 반복 과반 판정",
+    "no_verdict": 11,
+    "note": "Positive = 결함 요구사항에 연결된 테스트. 한 결함을 여러 테스트가 보면 여러 번 셈 → 결함 탐지율과 다름. FN 은 '이 테스트가 이 결함을 못 봄'이지 결함 미탐이 아님"
+   },
+   "fault": {
+    "unit": "결함 (어느 반복에서든 관련 요구사항 FAIL = 탐지)",
+    "n": 57,
+    "detected": 41,
+    "missed": 16,
+    "outcomes": {
+     "MISSED_FALSE_PASS": 16,
+     "DETECTED": 41
+    },
+    "detection_rate": 0.719298,
+    "detection_frac": "41/57",
+    "detection_cp95_two_sided": [
+     0.5846,
+     0.8303
+    ],
+    "FNR": 0.280702,
+    "FNR_frac": "16/57",
+    "miss_upper95_one_sided": 0.3946,
+    "FPR": null,
+    "false_pass_rate_FOR": null,
+    "note": "결함 단위엔 Negative(결함 없는 표본)가 없어 FPR·FOR 은 N/A. 신뢰구간은 결함이 독립·대표 표본이라는 가정의 참고값(같은 코드 위치 변형은 독립 아님)",
+    "per_fault": {
+     "M001": "MISSED_FALSE_PASS",
+     "M002": "MISSED_FALSE_PASS",
+     "M004": "DETECTED",
+     "M007": "DETECTED",
+     "M008": "DETECTED",
+     "M009": "MISSED_FALSE_PASS",
+     "M011": "DETECTED",
+     "M012": "DETECTED",
+     "M013": "DETECTED",
+     "M014": "DETECTED",
+     "M015": "DETECTED",
+     "M017": "DETECTED",
+     "M018": "DETECTED",
+     "M019": "MISSED_FALSE_PASS",
+     "M020": "MISSED_FALSE_PASS",
+     "M022": "DETECTED",
+     "M023": "DETECTED",
+     "M024": "DETECTED",
+     "M025": "MISSED_FALSE_PASS",
+     "M026": "MISSED_FALSE_PASS",
+     "M027": "MISSED_FALSE_PASS",
+     "M029": "DETECTED",
+     "M031": "MISSED_FALSE_PASS",
+     "M032": "DETECTED",
+     "M033": "DETECTED",
+     "M036": "DETECTED",
+     "M037": "DETECTED",
+     "M040": "DETECTED",
+     "M041": "DETECTED",
+     "M042": "DETECTED",
+     "M043": "MISSED_FALSE_PASS",
+     "M044": "MISSED_FALSE_PASS",
+     "M046": "MISSED_FALSE_PASS",
+     "M048": "DETECTED",
+     "M050": "DETECTED",
+     "M052": "DETECTED",
+     "M055": "DETECTED",
+     "M056": "MISSED_FALSE_PASS",
+     "M058": "MISSED_FALSE_PASS",
+     "M059": "DETECTED",
+     "M060": "DETECTED",
+     "M062": "MISSED_FALSE_PASS",
+     "M063": "DETECTED",
+     "M064": "DETECTED",
+     "M066": "MISSED_FALSE_PASS",
+     "M069": "DETECTED",
+     "M070": "DETECTED",
+     "M071": "DETECTED",
+     "M072": "DETECTED",
+     "M073": "DETECTED",
+     "M074": "DETECTED",
+     "M075": "DETECTED",
+     "M076": "DETECTED",
+     "M077": "DETECTED",
+     "M078": "DETECTED",
+     "M079": "DETECTED",
+     "M080": "DETECTED"
+    },
+    "by_group": {
+     "area": {
+      "access_control": {
+       "detected": 5,
+       "faults": 5,
+       "frac": "5/5",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.4782,
+        1.0
+       ]
+      },
+      "auth": {
+       "detected": 6,
+       "faults": 7,
+       "frac": "6/7",
+       "rate": 0.857143,
+       "cp95_two_sided": [
+        0.4213,
+        0.9964
+       ]
+      },
+      "boundary": {
+       "detected": 6,
+       "faults": 9,
+       "frac": "6/9",
+       "rate": 0.666667,
+       "cp95_two_sided": [
+        0.2993,
+        0.9251
+       ]
+      },
+      "calculation": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "cart_order": {
+       "detected": 3,
+       "faults": 5,
+       "frac": "3/5",
+       "rate": 0.6,
+       "cp95_two_sided": [
+        0.1466,
+        0.9473
+       ]
+      },
+      "data_integrity": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "network": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "payment": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "search": {
+       "detected": 5,
+       "faults": 6,
+       "frac": "5/6",
+       "rate": 0.833333,
+       "cp95_two_sided": [
+        0.3588,
+        0.9958
+       ]
+      },
+      "session": {
+       "detected": 0,
+       "faults": 2,
+       "frac": "0/2",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.8419
+       ]
+      },
+      "state_transition": {
+       "detected": 3,
+       "faults": 3,
+       "frac": "3/3",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.2924,
+        1.0
+       ]
+      },
+      "ui_text": {
+       "detected": 3,
+       "faults": 3,
+       "frac": "3/3",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.2924,
+        1.0
+       ]
+      },
+      "validation": {
+       "detected": 7,
+       "faults": 12,
+       "frac": "7/12",
+       "rate": 0.583333,
+       "cp95_two_sided": [
+        0.2767,
+        0.8483
+       ]
+      }
+     },
+     "op": {
+      "AOR": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "CRP": {
+       "detected": 14,
+       "faults": 19,
+       "frac": "14/19",
+       "rate": 0.736842,
+       "cp95_two_sided": [
+        0.488,
+        0.9085
+       ]
+      },
+      "LCR": {
+       "detected": 4,
+       "faults": 4,
+       "frac": "4/4",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.3976,
+        1.0
+       ]
+      },
+      "ROR": {
+       "detected": 9,
+       "faults": 18,
+       "frac": "9/18",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.2602,
+        0.7398
+       ]
+      },
+      "UOI": {
+       "detected": 12,
+       "faults": 14,
+       "frac": "12/14",
+       "rate": 0.857143,
+       "cp95_two_sided": [
+        0.5719,
+        0.9822
+       ]
+      }
+     },
+     "type": {
+      "boundary": {
+       "detected": 14,
+       "faults": 19,
+       "frac": "14/19",
+       "rate": 0.736842,
+       "cp95_two_sided": [
+        0.488,
+        0.9085
+       ]
+      },
+      "inverted_condition": {
+       "detected": 12,
+       "faults": 14,
+       "frac": "12/14",
+       "rate": 0.857143,
+       "cp95_two_sided": [
+        0.5719,
+        0.9822
+       ]
+      },
+      "wrong_calculation": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "wrong_condition": {
+       "detected": 9,
+       "faults": 18,
+       "frac": "9/18",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.2602,
+        0.7398
+       ]
+      },
+      "wrong_logic": {
+       "detected": 4,
+       "faults": 4,
+       "frac": "4/4",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.3976,
+        1.0
+       ]
+      }
+     },
+     "severity": {
+      "critical": {
+       "detected": 7,
+       "faults": 10,
+       "frac": "7/10",
+       "rate": 0.7,
+       "cp95_two_sided": [
+        0.3475,
+        0.9333
+       ]
+      },
+      "high": {
+       "detected": 15,
+       "faults": 19,
+       "frac": "15/19",
+       "rate": 0.789474,
+       "cp95_two_sided": [
+        0.5443,
+        0.9395
+       ]
+      },
+      "low": {
+       "detected": 5,
+       "faults": 5,
+       "frac": "5/5",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.4782,
+        1.0
+       ]
+      },
+      "medium": {
+       "detected": 14,
+       "faults": 23,
+       "frac": "14/23",
+       "rate": 0.608696,
+       "cp95_two_sided": [
+        0.3854,
+        0.8029
+       ]
+      }
+     },
+     "split": {
+      "dev": {
+       "detected": 41,
+       "faults": 57,
+       "frac": "41/57",
+       "rate": 0.719298,
+       "cp95_two_sided": [
+        0.5846,
+        0.8303
+       ]
+      }
+     }
+    }
+   },
+   "trial": {
+    "unit": "(결함, 반복)",
+    "n": 171,
+    "detected": 123,
+    "rate": 0.719298,
+    "frac": "123/171",
+    "note": "반복은 독립 표본이 아님 — 신뢰구간을 내지 않는다(결함 단위 구간 사용)"
+   },
+   "samples": {
+    "faults": 57,
+    "unique_code_locations": 33,
+    "defect_families": 33,
+    "families_all_missed": 7,
+    "families_partially_missed": 5,
+    "requirements": 27,
+    "repeats": 3,
+    "note": "결함군(=코드 위치) 수도 통계적 독립 표본 수로 자동 간주하지 않는다"
    }
   },
   "release": {

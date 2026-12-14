@@ -26,7 +26,7 @@ EXECUTED = ("PASS", "FAIL")
 
 def zero_miss_upper(n: int, alpha: float = 0.05) -> float | None:
     """독립 결함 n 개에서 미탐 0건일 때 미탐률 단측 (1-alpha) 신뢰상한 = 1 - alpha^(1/n)."""
-    return round(1 - alpha ** (1 / n), 4) if n > 0 else None
+    return round(1 - alpha ** (1 / n), 6) if n > 0 else None  # 4자리 반올림이면 n=298 이 0.0100 으로 L1(≤.01) 통과
 
 
 def clopper_pearson_upper(k: int, n: int, alpha: float = 0.05) -> float | None:
@@ -44,7 +44,7 @@ def clopper_pearson_upper(k: int, n: int, alpha: float = 0.05) -> float | None:
             lo = mid
         else:
             hi = mid
-    return round(hi, 4)
+    return round(hi, 6)
 
 
 def requirement_verdicts(rows: list[dict], clean_bad: set[str]) -> dict:

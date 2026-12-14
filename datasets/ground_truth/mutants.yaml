@@ -34,6 +34,16 @@ mutants:
   area: session
   expected: clean 과 같은 동작(요구사항대로)
   actual: SESSION_TTL = 1800 에서 '1800'→'1799'
+  defect_id: M001
+  defect_family_id: LOC-SESSION_TTL-L30
+  mutation_location: sut/app.py:30 (SESSION_TTL)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: session
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M002
   op: CRP
   func: SESSION_TTL
@@ -57,6 +67,16 @@ mutants:
   area: session
   expected: clean 과 같은 동작(요구사항대로)
   actual: SESSION_TTL = 1800 에서 '1800'→'1801'
+  defect_id: M002
+  defect_family_id: LOC-SESSION_TTL-L30
+  mutation_location: sut/app.py:30 (SESSION_TTL)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: session
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M003
   op: CRP
   func: LOCK_AFTER
@@ -80,6 +100,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: LOCK_AFTER = 5 에서 '5'→'4'
+  defect_id: M003
+  defect_family_id: LOC-LOCK_AFTER-L31
+  mutation_location: sut/app.py:31 (LOCK_AFTER)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M004
   op: CRP
   func: LOCK_AFTER
@@ -103,6 +133,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: LOCK_AFTER = 5 에서 '5'→'6'
+  defect_id: M004
+  defect_family_id: LOC-LOCK_AFTER-L31
+  mutation_location: sut/app.py:31 (LOCK_AFTER)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M005
   op: CRP
   func: FREE_SHIP_MIN
@@ -121,6 +161,17 @@ mutants:
   oracle_other_changed_tests: []
   requirement_ids: []
   exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+  defect_id: M005
+  defect_family_id: LOC-FREE_SHIP_MIN-L32
+  mutation_location: sut/app.py:32 (FREE_SHIP_MIN)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: unknown
+  dataset_version: mut-v1
+  observability: NOT_OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
+  exclusion_analysis: 무료배송 기준 30000→29999. 상품 가격이 100원 단위라 소계 29,999원을 만들 수 없음 → 사실상 동등 변형(추정) [작성자 분석, 미확정]
 - id: M006
   op: CRP
   func: FREE_SHIP_MIN
@@ -144,6 +195,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: FREE_SHIP_MIN = 30000 에서 '30000'→'30001'
+  defect_id: M006
+  defect_family_id: LOC-FREE_SHIP_MIN-L32
+  mutation_location: sut/app.py:32 (FREE_SHIP_MIN)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M007
   op: CRP
   func: SHIP_FEE
@@ -171,6 +232,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: SHIP_FEE = 3000 에서 '3000'→'2999'
+  defect_id: M007
+  defect_family_id: LOC-SHIP_FEE-L33
+  mutation_location: sut/app.py:33 (SHIP_FEE)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M008
   op: CRP
   func: SHIP_FEE
@@ -198,6 +269,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: SHIP_FEE = 3000 에서 '3000'→'3001'
+  defect_id: M008
+  defect_family_id: LOC-SHIP_FEE-L33
+  mutation_location: sut/app.py:33 (SHIP_FEE)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M009
   op: CRP
   func: CARRIER_TIMEOUT
@@ -221,6 +302,16 @@ mutants:
   area: network
   expected: clean 과 같은 동작(요구사항대로)
   actual: CARRIER_TIMEOUT = 1.5 에서 '1.5'→'1.0'
+  defect_id: M009
+  defect_family_id: LOC-CARRIER_TIMEOUT-L34
+  mutation_location: sut/app.py:34 (CARRIER_TIMEOUT)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: network
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M010
   op: CRP
   func: CARRIER_TIMEOUT
@@ -244,6 +335,16 @@ mutants:
   area: network
   expected: clean 과 같은 동작(요구사항대로)
   actual: CARRIER_TIMEOUT = 1.5 에서 '1.5'→'2.0'
+  defect_id: M010
+  defect_family_id: LOC-CARRIER_TIMEOUT-L34
+  mutation_location: sut/app.py:34 (CARRIER_TIMEOUT)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: network
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M011
   op: UOI
   func: current_user
@@ -300,6 +401,16 @@ mutants:
   area: access_control
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''not ''→'''''
+  defect_id: M011
+  defect_family_id: LOC-current_user-L98
+  mutation_location: sut/app.py:98 (current_user)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: access_control
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M012
   op: LCR
   func: current_user
@@ -323,6 +434,16 @@ mutants:
   area: access_control
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''or''→''and'''
+  defect_id: M012
+  defect_family_id: LOC-current_user-L98
+  mutation_location: sut/app.py:98 (current_user)
+  mutation_operator: LCR
+  root_cause_type: wrong_logic_operator
+  feature_category: access_control
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M013
   op: UOI
   func: current_user
@@ -377,6 +498,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''not ''→'''''
+  defect_id: M013
+  defect_family_id: LOC-current_user-L98
+  mutation_location: sut/app.py:98 (current_user)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M014
   op: UOI
   func: current_user
@@ -431,6 +562,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not s: 에서 ''not ''→'''''
+  defect_id: M014
+  defect_family_id: LOC-current_user-L102
+  mutation_location: sut/app.py:102 (current_user)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M015
   op: AOR
   func: current_user
@@ -484,6 +625,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if now() - s["issued"] > SESSION_TTL: 에서 ''-''→''+'''
+  defect_id: M015
+  defect_family_id: LOC-current_user-L104
+  mutation_location: sut/app.py:104 (current_user)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M016
   op: ROR
   func: current_user
@@ -502,6 +653,17 @@ mutants:
   oracle_other_changed_tests: []
   requirement_ids: []
   exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+  defect_id: M016
+  defect_family_id: LOC-current_user-L104
+  mutation_location: sut/app.py:104 (current_user)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: unknown
+  dataset_version: mut-v1
+  observability: NOT_OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
+  exclusion_analysis: 세션 만료 > → >=. 정확히 1800.0초일 때만 차이. 검증 계획은 1800.5초만 봄 → 현재 계획으로 관측 못 함(관측 불가 아님) [작성자 분석, 미확정]
 - id: M017
   op: UOI
   func: api_signup
@@ -532,6 +694,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not EMAIL_RE.match(body.email): 에서 ''not ''→'''''
+  defect_id: M017
+  defect_family_id: LOC-api_signup-L152
+  mutation_location: sut/app.py:152 (api_signup)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M018
   op: UOI
   func: api_signup
@@ -562,6 +734,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''not ''→'''''
+  defect_id: M018
+  defect_family_id: LOC-api_signup-L155
+  mutation_location: sut/app.py:155 (api_signup)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M019
   op: ROR
   func: api_signup
@@ -590,6 +772,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''<=''→''<'''
+  defect_id: M019
+  defect_family_id: LOC-api_signup-L155
+  mutation_location: sut/app.py:155 (api_signup)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M020
   op: ROR
   func: api_signup
@@ -613,6 +805,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''<=''→''<'''
+  defect_id: M020
+  defect_family_id: LOC-api_signup-L155
+  mutation_location: sut/app.py:155 (api_signup)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M021
   op: CRP
   func: api_signup
@@ -636,6 +838,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''20''→''19'''
+  defect_id: M021
+  defect_family_id: LOC-api_signup-L155
+  mutation_location: sut/app.py:155 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M022
   op: CRP
   func: api_signup
@@ -659,6 +871,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''20''→''21'''
+  defect_id: M022
+  defect_family_id: LOC-api_signup-L155
+  mutation_location: sut/app.py:155 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M023
   op: UOI
   func: api_signup
@@ -687,6 +909,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''not ''→'''''
+  defect_id: M023
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M024
   op: CRP
   func: api_signup
@@ -711,6 +943,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''1''→''0'''
+  defect_id: M024
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M025
   op: CRP
   func: api_signup
@@ -734,6 +976,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''1''→''2'''
+  defect_id: M025
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M026
   op: ROR
   func: api_signup
@@ -757,6 +1009,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''<=''→''<'''
+  defect_id: M026
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M027
   op: ROR
   func: api_signup
@@ -780,6 +1042,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''<=''→''<'''
+  defect_id: M027
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M028
   op: CRP
   func: api_signup
@@ -803,6 +1075,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''19'''
+  defect_id: M028
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M029
   op: CRP
   func: api_signup
@@ -826,6 +1108,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''21'''
+  defect_id: M029
+  defect_family_id: LOC-api_signup-L157
+  mutation_location: sut/app.py:157 (api_signup)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M030
   op: ROR
   func: api_login
@@ -849,6 +1141,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER: 에서 ''>=''→''>'''
+  defect_id: M030
+  defect_family_id: LOC-api_login-L176
+  mutation_location: sut/app.py:176 (api_login)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M031
   op: UOI
   func: api_login
@@ -900,6 +1202,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not u or u["password"] != body.password: 에서 ''not ''→'''''
+  defect_id: M031
+  defect_family_id: LOC-api_login-L178
+  mutation_location: sut/app.py:178 (api_login)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M032
   op: LCR
   func: api_login
@@ -923,6 +1235,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not u or u["password"] != body.password: 에서 ''or''→''and'''
+  defect_id: M032
+  defect_family_id: LOC-api_login-L178
+  mutation_location: sut/app.py:178 (api_login)
+  mutation_operator: LCR
+  root_cause_type: wrong_logic_operator
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M033
   op: ROR
   func: api_login
@@ -975,6 +1297,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not u or u["password"] != body.password: 에서 ''!=''→''=='''
+  defect_id: M033
+  defect_family_id: LOC-api_login-L178
+  mutation_location: sut/app.py:178 (api_login)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M034
   op: AOR
   func: api_login
@@ -998,6 +1330,16 @@ mutants:
   area: auth
   expected: clean 과 같은 동작(요구사항대로)
   actual: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0) + 1 에서 '+'→'-'
+  defect_id: M034
+  defect_family_id: LOC-api_login-L179
+  mutation_location: sut/app.py:179 (api_login)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: auth
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M035
   op: ROR
   func: public_product
@@ -1021,6 +1363,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''==''→''!='''
+  defect_id: M035
+  defect_family_id: LOC-public_product-L204
+  mutation_location: sut/app.py:204 (public_product)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M036
   op: CRP
   func: public_product
@@ -1044,6 +1396,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''0''→''-1'''
+  defect_id: M036
+  defect_family_id: LOC-public_product-L204
+  mutation_location: sut/app.py:204 (public_product)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M037
   op: CRP
   func: public_product
@@ -1067,6 +1429,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''0''→''1'''
+  defect_id: M037
+  defect_family_id: LOC-public_product-L204
+  mutation_location: sut/app.py:204 (public_product)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M038
   op: ROR
   func: api_products
@@ -1090,6 +1462,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: items = [p for p in items if p["category"] == category] 에서 '=='→'!='
+  defect_id: M038
+  defect_family_id: LOC-api_products-L215
+  mutation_location: sut/app.py:215 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M039
   op: ROR
   func: api_products
@@ -1113,6 +1495,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: items = [p for p in items if p["price"] >= min_price] 에서 '>='→'>'
+  defect_id: M039
+  defect_family_id: LOC-api_products-L217
+  mutation_location: sut/app.py:217 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M040
   op: ROR
   func: api_products
@@ -1136,6 +1528,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: items = [p for p in items if p["price"] <= max_price] 에서 '<='→'<'
+  defect_id: M040
+  defect_family_id: LOC-api_products-L219
+  mutation_location: sut/app.py:219 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M041
   op: ROR
   func: api_products
@@ -1161,6 +1563,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if sort == "price_asc": 에서 ''==''→''!='''
+  defect_id: M041
+  defect_family_id: LOC-api_products-L220
+  mutation_location: sut/app.py:220 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M042
   op: ROR
   func: api_products
@@ -1185,6 +1597,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'elif sort == "price_desc": 에서 ''==''→''!='''
+  defect_id: M042
+  defect_family_id: LOC-api_products-L222
+  mutation_location: sut/app.py:222 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M043
   op: ROR
   func: api_products
@@ -1208,6 +1630,16 @@ mutants:
   area: search
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'elif sort == "name": 에서 ''==''→''!='''
+  defect_id: M043
+  defect_family_id: LOC-api_products-L224
+  mutation_location: sut/app.py:224 (api_products)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: search
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M044
   op: UOI
   func: api_product
@@ -1235,6 +1667,16 @@ mutants:
   area: data_integrity
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not p: 에서 ''not ''→'''''
+  defect_id: M044
+  defect_family_id: LOC-api_product-L232
+  mutation_location: sut/app.py:232 (api_product)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: data_integrity
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M045
   op: ROR
   func: cart_view
@@ -1253,6 +1695,17 @@ mutants:
   oracle_other_changed_tests: []
   requirement_ids: []
   exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+  defect_id: M045
+  defect_family_id: LOC-cart_view-L251
+  mutation_location: sut/app.py:251 (cart_view)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: unknown
+  dataset_version: mut-v1
+  observability: NOT_OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
+  exclusion_analysis: F02 결함 스위치가 꺼져 있으면 실행 안 되는 분기 → 죽은 코드(평가 대상 아님) [작성자 분석, 미확정]
 - id: M046
   op: ROR
   func: cart_view
@@ -1276,6 +1729,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN 에서 '>='→'>'
+  defect_id: M046
+  defect_family_id: LOC-cart_view-L251
+  mutation_location: sut/app.py:251 (cart_view)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M047
   op: ROR
   func: cart_view
@@ -1304,6 +1767,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '=='→'!='
+  defect_id: M047
+  defect_family_id: LOC-cart_view-L252
+  mutation_location: sut/app.py:252 (cart_view)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M048
   op: CRP
   func: cart_view
@@ -1327,6 +1800,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '0'→'-1'
+  defect_id: M048
+  defect_family_id: LOC-cart_view-L252
+  mutation_location: sut/app.py:252 (cart_view)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M049
   op: CRP
   func: cart_view
@@ -1350,6 +1833,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '0'→'1'
+  defect_id: M049
+  defect_family_id: LOC-cart_view-L252
+  mutation_location: sut/app.py:252 (cart_view)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M050
   op: LCR
   func: cart_view
@@ -1376,6 +1869,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 'or'→'and'
+  defect_id: M050
+  defect_family_id: LOC-cart_view-L252
+  mutation_location: sut/app.py:252 (cart_view)
+  mutation_operator: LCR
+  root_cause_type: wrong_logic_operator
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M051
   op: AOR
   func: cart_view
@@ -1399,6 +1902,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping, "total": subtotal + shipping} 에서 ''+''→''-'''
+  defect_id: M051
+  defect_family_id: LOC-cart_view-L253
+  mutation_location: sut/app.py:253 (cart_view)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M052
   op: UOI
   func: api_cart_add
@@ -1443,6 +1956,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_qty <= body.qty <= 10): 에서 ''not ''→'''''
+  defect_id: M052
+  defect_family_id: LOC-api_cart_add-L260
+  mutation_location: sut/app.py:260 (api_cart_add)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M053
   op: ROR
   func: api_cart_add
@@ -1480,6 +2003,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_qty <= body.qty <= 10): 에서 ''<=''→''<'''
+  defect_id: M053
+  defect_family_id: LOC-api_cart_add-L260
+  mutation_location: sut/app.py:260 (api_cart_add)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M054
   op: ROR
   func: api_cart_add
@@ -1505,6 +2038,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_qty <= body.qty <= 10): 에서 ''<=''→''<'''
+  defect_id: M054
+  defect_family_id: LOC-api_cart_add-L260
+  mutation_location: sut/app.py:260 (api_cart_add)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M055
   op: CRP
   func: api_cart_add
@@ -1528,6 +2071,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''11'''
+  defect_id: M055
+  defect_family_id: LOC-api_cart_add-L260
+  mutation_location: sut/app.py:260 (api_cart_add)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M056
   op: CRP
   func: api_cart_add
@@ -1553,6 +2106,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''9'''
+  defect_id: M056
+  defect_family_id: LOC-api_cart_add-L260
+  mutation_location: sut/app.py:260 (api_cart_add)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M057
   op: UOI
   func: api_cart_add
@@ -1596,6 +2159,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not p: 에서 ''not ''→'''''
+  defect_id: M057
+  defect_family_id: LOC-api_cart_add-L263
+  mutation_location: sut/app.py:263 (api_cart_add)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M058
   op: ROR
   func: api_cart_add
@@ -1639,6 +2212,16 @@ mutants:
   area: boundary
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if p["stock"] == 0: 에서 ''==''→''!='''
+  defect_id: M058
+  defect_family_id: LOC-api_cart_add-L265
+  mutation_location: sut/app.py:265 (api_cart_add)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: boundary
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M059
   op: CRP
   func: api_cart_add
@@ -1662,6 +2245,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if p["stock"] == 0: 에서 ''0''→''-1'''
+  defect_id: M059
+  defect_family_id: LOC-api_cart_add-L265
+  mutation_location: sut/app.py:265 (api_cart_add)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M060
   op: CRP
   func: api_cart_add
@@ -1685,6 +2278,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if p["stock"] == 0: 에서 ''0''→''1'''
+  defect_id: M060
+  defect_family_id: LOC-api_cart_add-L265
+  mutation_location: sut/app.py:265 (api_cart_add)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M061
   op: AOR
   func: api_cart_add
@@ -1718,6 +2321,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: new_qty = cart.get(body.product_id, 0) + body.qty 에서 '+'→'-'
+  defect_id: M061
+  defect_family_id: LOC-api_cart_add-L268
+  mutation_location: sut/app.py:268 (api_cart_add)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M062
   op: ROR
   func: api_cart_add
@@ -1743,6 +2356,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if new_qty > p["stock"]: 에서 ''>''→''>='''
+  defect_id: M062
+  defect_family_id: LOC-api_cart_add-L269
+  mutation_location: sut/app.py:269 (api_cart_add)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M063
   op: UOI
   func: api_order
@@ -1785,6 +2408,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not cv["items"]: 에서 ''not ''→'''''
+  defect_id: M063
+  defect_family_id: LOC-api_order-L302
+  mutation_location: sut/app.py:302 (api_order)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M064
   op: UOI
   func: api_order
@@ -1810,6 +2443,16 @@ mutants:
   area: calculation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not c: 에서 ''not ''→'''''
+  defect_id: M064
+  defect_family_id: LOC-api_order-L307
+  mutation_location: sut/app.py:307 (api_order)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: calculation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M065
   op: ROR
   func: api_order
@@ -1828,6 +2471,17 @@ mutants:
   oracle_other_changed_tests: []
   requirement_ids: []
   exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+  defect_id: M065
+  defect_family_id: LOC-api_order-L309
+  mutation_location: sut/app.py:309 (api_order)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: unknown
+  dataset_version: mut-v1
+  observability: NOT_OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
+  exclusion_analysis: 쿠폰 최소주문 < → <=. 소계가 정확히 최소주문액일 때만 차이. 검증 계획이 그 조합을 안 만듦(추정) [작성자 분석, 미확정]
 - id: M066
   op: ROR
   func: api_order
@@ -1852,6 +2506,16 @@ mutants:
   area: cart_order
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if line["qty"] > p["stock"]: 에서 ''>''→''>='''
+  defect_id: M066
+  defect_family_id: LOC-api_order-L316
+  mutation_location: sut/app.py:316 (api_order)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: cart_order
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M067
   op: ROR
   func: api_order
@@ -1870,6 +2534,17 @@ mutants:
   oracle_other_changed_tests: []
   requirement_ids: []
   exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+  defect_id: M067
+  defect_family_id: LOC-api_order-L319
+  mutation_location: sut/app.py:319 (api_order)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: unknown
+  dataset_version: mut-v1
+  observability: NOT_OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
+  exclusion_analysis: H08 결함 스위치 뒤 분기 → 죽은 코드 [작성자 분석, 미확정]
 - id: M068
   op: AOR
   func: api_order
@@ -1895,6 +2570,16 @@ mutants:
   area: payment
   expected: clean 과 같은 동작(요구사항대로)
   actual: total = cv["subtotal"] + cv["shipping_fee"] - discount 에서 '+'→'-'
+  defect_id: M068
+  defect_family_id: LOC-api_order-L324
+  mutation_location: sut/app.py:324 (api_order)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: payment
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M069
   op: AOR
   func: api_order
@@ -1919,6 +2604,16 @@ mutants:
   area: calculation
   expected: clean 과 같은 동작(요구사항대로)
   actual: total = cv["subtotal"] + cv["shipping_fee"] - discount 에서 '-'→'+'
+  defect_id: M069
+  defect_family_id: LOC-api_order-L324
+  mutation_location: sut/app.py:324 (api_order)
+  mutation_operator: AOR
+  root_cause_type: wrong_arithmetic
+  feature_category: calculation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: true
 - id: M070
   op: UOI
   func: get_order_for
@@ -1945,6 +2640,16 @@ mutants:
   area: payment
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not o: 에서 ''not ''→'''''
+  defect_id: M070
+  defect_family_id: LOC-get_order_for-L338
+  mutation_location: sut/app.py:338 (get_order_for)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: payment
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M071
   op: ROR
   func: get_order_for
@@ -1974,6 +2679,16 @@ mutants:
   area: access_control
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"): 에서 ''!=''→''=='''
+  defect_id: M071
+  defect_family_id: LOC-get_order_for-L340
+  mutation_location: sut/app.py:340 (get_order_for)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: access_control
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M072
   op: ROR
   func: get_order_for
@@ -1998,6 +2713,16 @@ mutants:
   area: access_control
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"): 에서 ''!=''→''=='''
+  defect_id: M072
+  defect_family_id: LOC-get_order_for-L340
+  mutation_location: sut/app.py:340 (get_order_for)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: access_control
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M073
   op: ROR
   func: api_admin_status
@@ -2025,6 +2750,16 @@ mutants:
   area: access_control
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if u["role"] != "admin" and not fault("H02"): 에서 ''!=''→''=='''
+  defect_id: M073
+  defect_family_id: LOC-api_admin_status-L373
+  mutation_location: sut/app.py:373 (api_admin_status)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: access_control
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M074
   op: UOI
   func: api_admin_status
@@ -2050,6 +2785,16 @@ mutants:
   area: state_transition
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not o: 에서 ''not ''→'''''
+  defect_id: M074
+  defect_family_id: LOC-api_admin_status-L376
+  mutation_location: sut/app.py:376 (api_admin_status)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: state_transition
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M075
   op: LCR
   func: api_admin_status
@@ -2073,6 +2818,16 @@ mutants:
   area: state_transition
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED": 에서 ''or''→''and'''
+  defect_id: M075
+  defect_family_id: LOC-api_admin_status-L378
+  mutation_location: sut/app.py:378 (api_admin_status)
+  mutation_operator: LCR
+  root_cause_type: wrong_logic_operator
+  feature_category: state_transition
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M076
   op: ROR
   func: api_admin_status
@@ -2097,6 +2852,16 @@ mutants:
   area: state_transition
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED": 에서 ''==''→''!='''
+  defect_id: M076
+  defect_family_id: LOC-api_admin_status-L378
+  mutation_location: sut/app.py:378 (api_admin_status)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: state_transition
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M077
   op: UOI
   func: api_estimate
@@ -2126,6 +2891,16 @@ mutants:
   area: validation
   expected: clean 과 같은 동작(요구사항대로)
   actual: 'if not re.fullmatch(r"\d{5}", zip): 에서 ''not ''→'''''
+  defect_id: M077
+  defect_family_id: LOC-api_estimate-L388
+  mutation_location: sut/app.py:388 (api_estimate)
+  mutation_operator: UOI
+  root_cause_type: missing_negation
+  feature_category: validation
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M078
   op: ROR
   func: page_shop
@@ -2149,6 +2924,16 @@ mutants:
   area: ui_text
   expected: clean 과 같은 동작(요구사항대로)
   actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '=='→'!='
+  defect_id: M078
+  defect_family_id: LOC-page_shop-L427
+  mutation_location: sut/app.py:427 (page_shop)
+  mutation_operator: ROR
+  root_cause_type: wrong_comparison
+  feature_category: ui_text
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M079
   op: CRP
   func: page_shop
@@ -2172,6 +2957,16 @@ mutants:
   area: ui_text
   expected: clean 과 같은 동작(요구사항대로)
   actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '0'→'-1'
+  defect_id: M079
+  defect_family_id: LOC-page_shop-L427
+  mutation_location: sut/app.py:427 (page_shop)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: ui_text
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false
 - id: M080
   op: CRP
   func: page_shop
@@ -2195,3 +2990,13 @@ mutants:
   area: ui_text
   expected: clean 과 같은 동작(요구사항대로)
   actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '0'→'1'
+  defect_id: M080
+  defect_family_id: LOC-page_shop-L427
+  mutation_location: sut/app.py:427 (page_shop)
+  mutation_operator: CRP
+  root_cause_type: wrong_constant
+  feature_category: ui_text
+  dataset_version: mut-v1
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
+  family_split_conflict: false

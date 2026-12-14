@@ -1,0 +1,45 @@
+{
+ "common_faults": 6,
+ "only_in_a": [],
+ "only_in_b": [],
+ "transitions": {
+  "v1_miss_to_v2_detect": [],
+  "v1_detect_to_v2_miss": [],
+  "both_detect": [
+   "F01",
+   "F03",
+   "F04",
+   "F05",
+   "F06"
+  ],
+  "both_miss": [
+   "F02"
+  ]
+ },
+ "counts": {
+  "v1_miss_to_v2_detect": 0,
+  "v1_detect_to_v2_miss": 0,
+  "both_detect": 5,
+  "both_miss": 1
+ },
+ "mcnemar_exact_p_two_sided": null,
+ "note": "계획 1개씩 비교면 프롬프트 효과와 계획 생성 편차를 구분할 수 없다(일반화 금지)",
+ "by_operator": {
+  "boundary": {
+   "both_detect": 1,
+   "both_miss": 1
+  },
+  "requirement_mismatch": {
+   "both_detect": 1
+  },
+  "wrong_calculation": {
+   "both_detect": 1
+  },
+  "wrong_state_transition": {
+   "both_detect": 1
+  },
+  "wrong_text": {
+   "both_detect": 1
+  }
+ }
+}

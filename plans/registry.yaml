@@ -1,0 +1,70 @@
+note: LLM 테스트 계획 등록부. frozen=true 계획은 파일·해시를 바꾸지 않는다
+plans:
+- plan_file: plans/generated/gemini_v1.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v1
+  prompt_sha: 00377fa2a140
+  plan_sha256: 25eab6b520318397e6ce369054170e61372595b3f5f0b1b38edbe27747a9b1fa
+  generated_at: '2026-12-14T14:45:08'
+  cost_usd: 0.063111
+  cost_krw_est: 88.4
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: true
+  json_valid: true
+  parse_error: null
+  n_tests: 33
+  n_rejected: 0
+  n_skipped: 0
+  requirement_coverage: 33/33
+  runs:
+  - gemini_v1-dev
+  - gemini_v1-mutdev
+  frozen: true
+  role: v1 기준선(개선 전) — 수정 금지
+- plan_file: plans/generated/gemini_v1b.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v1
+  prompt_sha: 00377fa2a140
+  plan_sha256: null
+  generated_at: '2026-12-14T14:57:04'
+  cost_usd: 0.064
+  cost_krw_est: 89.6
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: false
+  json_valid: false
+  parse_error: 'Expecting '','' delimiter: line 65 column 28 (char 1610)'
+  n_tests: 0
+  n_rejected: 0
+  n_skipped: 0
+  requirement_coverage: 0/33
+  runs: []
+  frozen: true
+  role: v1 기준선(개선 전) — 수정 금지
+- plan_file: plans/generated/gemini_v1c.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v1
+  prompt_sha: 00377fa2a140
+  plan_sha256: fdf0506d6305efb425da7f00c9c08df33e39455cec3db3a7c1b04649d22784bb
+  generated_at: '2026-12-14T14:58:11'
+  cost_usd: 0.051872
+  cost_krw_est: 72.6
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: true
+  json_valid: true
+  parse_error: null
+  n_tests: 32
+  n_rejected: 0
+  n_skipped: 1
+  requirement_coverage: 32/33
+  runs:
+  - gemini_v1c-dev
+  - gemini_v1c-dev
+  - gemini_v1c-mutdev
+  frozen: true
+  role: v1 기준선(개선 전) — 수정 금지

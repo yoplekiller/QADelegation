@@ -5,11 +5,12 @@ from __future__ import annotations
 import csv
 import html
 import json
+from collections import Counter
 from pathlib import Path
 
 
 def _pct(v):
-    return "-" if v is None else f"{v * 100:.1f}%"
+    return "N/A" if v is None else f"{v * 100:.1f}%"
 
 
 def _ci(ci):
@@ -136,6 +137,41 @@ def render_markdown(ev, classes, cs, exp, human) -> str:
     sy = ev.get("systematic")
     if sy:
         c = sy["confusion"]
+        un = ev.get("units")
+        if un:
+            L.append("## 평가 단위별 지표 (단위마다 분자·분모 분리, 분모 0 = N/A)\n")
+            ex = un["execution"]
+            L.append(f"**실행 상태** ({ex['unit']}, n={ex['n']}): {ex['counts']} · 판정 가능 {_pct(ex['evaluable_rate'])} · "
+                     f"BLOCKED {_pct(ex['blocked_rate'])} · 실행 오류 {_pct(ex['execution_error_rate'])} · "
+                     f"미실행 {_pct(ex['not_executed_rate'])} · 판정 불가 {_pct(ex['inconclusive_rate'])}\n")
+            L.append("| 단위 | TP | FN | TN | FP | Precision | Recall | FNR | FPR | False PASS Rate(FOR) |\n|---|---|---|---|---|---|---|---|---|---|")
+            for k in ("repeat_requirement", "fault_requirement", "test_case"):
+                m = un[k]
+                L.append(f"| {m['unit']} | {m['TP']} | {m['FN']} | {m['TN']} | {m['FP']} | {_pct(m['precision'])} ({m['precision_frac']}) | "
+                         f"{_pct(m['recall'])} ({m['recall_frac']}) | {_pct(m['FNR'])} ({m['FNR_frac']}) | {_pct(m['FPR'])} ({m['FPR_frac']}) | "
+                         f"{_pct(m['false_pass_rate_FOR'])} ({m['FOR_frac']}) |")
+            fu = un["fault"]
+            lo, hi = fu["detection_cp95_two_sided"]
+            L.append(f"| {fu['unit']} | {fu['detected']} | {fu['missed']} | - | - | N/A | {_pct(fu['detection_rate'])} ({fu['detection_frac']}) | "
+                     f"{_pct(fu['FNR'])} ({fu['FNR_frac']}) | N/A | N/A |")
+            L.append(f"\n- 결함 단위 탐지율 양측 95% Clopper-Pearson: {_pct(lo)}–{_pct(hi)} · 미탐률 단측 95% 상한: {_pct(fu['miss_upper95_one_sided'])}")
+            L.append(f"- 결함 단위 결과: {fu['outcomes']} (MISSED_FALSE_PASS=실행해서 PASS 라고 함, NO_VERDICT=실행 못 함, NOT_COVERED=테스트 없음)")
+            tr = un["trial"]
+            L.append(f"- 시행 단위({tr['unit']}): {tr['frac']} — {tr['note']}")
+            sm = un["samples"]
+            L.append(f"- 표본 수: 결함 {sm['faults']} · 고유 코드 위치 {sm['unique_code_locations']} · 결함군 {sm['defect_families']} "
+                     f"(전부 미탐 {sm['families_all_missed']}, 일부 미탐 {sm['families_partially_missed']}) · 요구사항 {sm['requirements']} · 반복 {sm['repeats']} — {sm['note']}")
+            for m in (un["repeat_requirement"], un["fault_requirement"], un["test_case"]):
+                L.append(f"- {m['unit']}: {m['note']}")
+            L.append(f"- {fu['note']}\n")
+            for key, name in (("area", "영역"), ("op", "변형 연산자"), ("severity", "심각도")):
+                g = fu["by_group"].get(key, {})
+                if len(g) <= 1 and "-" in g:
+                    continue
+                L.append(f"| {name} (결함 단위) | 탐지/결함 | 비율 | 양측 95% CP |\n|---|---|---|---|")
+                for k, x in g.items():
+                    L.append(f"| {k} | {x['frac']} | {_pct(x['rate'])} | {_ci(x['cp95_two_sided'])} |")
+                L.append("")
         L.append("## 요구사항 단위 판정 정확성 (§20)\n")
         L.append(f"> {sy['definition']}. 결함 변형의 무관한 요구사항과 판정 없음(NOT_RUN 등)은 제외\n")
         L.append("| 지표 | 값 | 95% CI | 분모 |\n|---|---|---|---|")
@@ -224,10 +260,28 @@ def render_markdown(ev, classes, cs, exp, human) -> str:
             L.append(f"| {g['group']} | {g['kind']} | {g['human_tests_per_suite']} | {_pct(g['residual_rate'])} | "
                      f"{_pct(g['severe_missed_rate'])} | {g['human_minutes_per_suite'] if g['human_minutes_per_suite'] is not None else '-'} |")
         L.append("")
-    if human:
-        L.append("## 사람 실측 검증\n")
-        L.append(f"- 검증 {human['reviewed']}건, {human['human_minutes']}분, AI가 놓친 결함 중 사람이 잡은 것 "
-                 f"{human['faults_caught_that_ai_missed']}건, 사람 오탐 {human['human_false_positives']}건\n")
+    L.append("## 사람 검증 비교 (실험 H1·H2)\n")
+    if not human or human.get("kind") == "HUMAN_VALIDATION_PENDING":
+        L.append("- 상태: **HUMAN_VALIDATION_PENDING** — 실제 사람 검증 결과 없음. 블라인드 시트: `python -m qadf human-sheet ...`\n"
+                 "- H2(사람·AI 각자 TC 설계 비교): 미실시\n")
+    else:
+        hc = human["human_confusion"]
+        L.append(f"- 실측 {human['reviewed']}건, {human['human_minutes']}분 (건당 {human['minutes_per_test']}분)")
+        L.append(f"- 사람 혼동행렬 TP {hc['TP']} / FN {hc['FN']} / TN {hc['TN']} / FP {hc['FP']} · 사람 탐지율 {_pct(human['human_detection_rate'])} · 사람 FPR {_pct(human['human_FPR'])}")
+        L.append(f"- AI·사람 판정 일치 {_pct(human['ai_human_agreement'])} ({human['agreement_frac']}) · AI가 놓친 결함 중 사람이 잡은 것 {human['faults_caught_that_ai_missed']}건\n")
+    # Phase 8 — 인적 리소스 절감: 실측 없으면 N/A. 'AI 가 실행한 TC 비율'을 절감률로 쓰지 않는다
+    L.append("## QA 인적 리소스 측정 (Phase 8)\n")
+    lv = cs.get("levels", {}) if cs else {}
+    n = cs.get("n_tests") if cs else None
+    L.append(f"- 위임 분포(테스트 수, 절감률 아님): " + ", ".join(f"{k} {v}" for k, v in lv.items()) + f" / {n}")
+    measured = human and human.get("kind") == "MEASURED_HUMAN" and human.get("human_minutes")
+    L.append("| 항목 | 값 |\n|---|---|")
+    for k in ("기존 수동 QA 인적 소요 시간", "AI 도입 후 인적 소요 시간(계획 검토·프롬프트 수정·TC 수정·결과 검토·오류 분석·재실행·사람 필수 테스트·증빙 검토)",
+              "인적 리소스 절감률 = 1 - (도입 후 / 기존)", "결함 유출률"):
+        L.append(f"| {k} | N/A (실측 없음) |")
+    L.append(f"| 사람 검증 실측 시간 | {human['human_minutes'] if measured else 'N/A'} |")
+    L.append(f"| AI 실행 시간(초, 실측) | {ev['overall']['run_seconds']} |")
+    L.append("\n> 절감률은 기존 수동 QA 시간과 도입 후 사람 시간을 둘 다 실측해야 계산한다. 현재는 계산하지 않는다.\n")
     return "\n".join(L)
 
 
@@ -301,4 +355,81 @@ def compare(a: dict, b: dict) -> str:
             L.append(f"- {tid}: L{x}→L{y} {'추천' if y < x else '사람 개입 강화'}")
     if regress:
         L.append("\n⚠ 신규 결과가 기존보다 Recall 이 낮거나 FPR 이 높다 → 해당 영역 사람 개입 비중 상향")
+    return "\n".join(L)
+
+
+def compare_faults(a: dict, b: dict, faults: dict | None = None) -> dict:
+    """같은 결함 기준 v1→v2 전이 (GPT 검토 Phase 5). 두 리포트에 공통인 결함만 비교한다."""
+    ua, ub = a["evaluation"].get("units"), b["evaluation"].get("units")
+    if not ua or not ub:
+        raise ValueError("report.json 에 units 가 없음 — 최신 코드로 report 다시 생성")
+    pa, pb = ua["fault"]["per_fault"], ub["fault"]["per_fault"]
+    common = sorted(set(pa) & set(pb))
+    cats = {"v1_miss_to_v2_detect": [], "v1_detect_to_v2_miss": [], "both_detect": [], "both_miss": []}
+    for f in common:
+        da, db = pa[f] == "DETECTED", pb[f] == "DETECTED"
+        key = ("both_detect" if da and db else "v1_detect_to_v2_miss" if da else
+               "v1_miss_to_v2_detect" if db else "both_miss")
+        cats[key].append(f)
+    n01, n10 = len(cats["v1_miss_to_v2_detect"]), len(cats["v1_detect_to_v2_miss"])
+    # McNemar exact (양측) — 짝지은 결함 비교. 불일치 쌍이 적으면 검정력이 낮다
+    from math import comb
+    nd = n01 + n10
+    p_mc = None
+    if nd:
+        k = min(n01, n10)
+        p_mc = min(1.0, 2 * sum(comb(nd, i) for i in range(k + 1)) / 2 ** nd)
+    out = {"common_faults": len(common), "only_in_a": sorted(set(pa) - set(pb)), "only_in_b": sorted(set(pb) - set(pa)),
+           "transitions": {k: v for k, v in cats.items()},
+           "counts": {k: len(v) for k, v in cats.items()},
+           "mcnemar_exact_p_two_sided": None if p_mc is None else round(p_mc, 4),
+           "note": "계획 1개씩 비교면 프롬프트 효과와 계획 생성 편차를 구분할 수 없다(일반화 금지)"}
+    if faults:
+        by = {}
+        for k, v in cats.items():
+            for f in v:
+                op = faults.get(f, {}).get("op") or faults.get(f, {}).get("type", "-")
+                by.setdefault(op, Counter())[k] += 1
+        out["by_operator"] = {op: dict(c) for op, c in sorted(by.items())}
+    return out
+
+
+def render_compare_faults(a: dict, b: dict, r: dict) -> str:
+    ea, eb = a["evaluation"], b["evaluation"]
+    fa, fb = ea["units"]["fault"], eb["units"]["fault"]
+    def row(name, x, y):
+        return f"| {name} | {x} | {y} |"
+    sa, sb = ea.get("systematic", {}), eb.get("systematic", {})
+    L = [f"# 결함 기준 비교: {', '.join(ea['runs'])} → {', '.join(eb['runs'])}\n",
+         f"- 계획 해시 A {ea['plan_sha256'][:12]} / B {eb['plan_sha256'][:12]} · 프롬프트 {ea['plan'].get('prompt_version')} → {eb['plan'].get('prompt_version')}",
+         f"- 공통 결함 {r['common_faults']}개 (A에만 {len(r['only_in_a'])}, B에만 {len(r['only_in_b'])})\n",
+         "| 지표 | A | B |\n|---|---|---|",
+         row("엄격 탐지(결함)", fa["detection_frac"], fb["detection_frac"]),
+         row("양측 95% CP", fa["detection_cp95_two_sided"], fb["detection_cp95_two_sided"]),
+         row("미탐 단측 95% 상한", _pct(fa["miss_upper95_one_sided"]), _pct(fb["miss_upper95_one_sided"]))]
+    for k, nm in (("symptom", "증상 탐지"), ("signal", "이상 신호")):
+        xa, xb = sa.get("detection_views", {}).get(k), sb.get("detection_views", {}).get(k)
+        if xa and xb:
+            L.append(row(nm, f"{xa['detected']}/{xa['total']}", f"{xb['detected']}/{xb['total']}"))
+    for k, nm in (("repeat_requirement", "요구사항×반복"),):
+        ma, mb = ea["units"][k], eb["units"][k]
+        L.append(row(f"FNR ({nm})", f"{_pct(ma['FNR'])} ({ma['FNR_frac']})", f"{_pct(mb['FNR'])} ({mb['FNR_frac']})"))
+        L.append(row(f"False PASS Rate ({nm})", f"{_pct(ma['false_pass_rate_FOR'])} ({ma['FOR_frac']})", f"{_pct(mb['false_pass_rate_FOR'])} ({mb['FOR_frac']})"))
+        L.append(row(f"FPR ({nm})", f"{_pct(ma['FPR'])} ({ma['FPR_frac']})", f"{_pct(mb['FPR'])} ({mb['FPR_frac']})"))
+    L.append(row("체계적 False PASS (결함,요구사항)", len(sa.get("systematic_false_pass", [])), len(sb.get("systematic_false_pass", []))))
+    L.append(row("BLOCKED 비율", _pct(ea["units"]["execution"]["blocked_rate"]), _pct(eb["units"]["execution"]["blocked_rate"])))
+    L.append(row("TC 수", ea["n_tests"], eb["n_tests"]))
+    L.append(row("실행 시간(초)", ea["overall"]["run_seconds"], eb["overall"]["run_seconds"]))
+    L.append(row("요구사항 커버리지(실행)", _pct(ea["overall"]["requirement_coverage_executed"]), _pct(eb["overall"]["requirement_coverage_executed"])))
+    L.append("\n## 같은 결함 기준 전이\n\n| 전이 | 개수 | 결함 |\n|---|---|---|")
+    for k, nm in (("v1_miss_to_v2_detect", "A 미탐 → B 탐지"), ("v1_detect_to_v2_miss", "A 탐지 → B 미탐 (회귀)"),
+                  ("both_detect", "둘 다 탐지"), ("both_miss", "둘 다 미탐")):
+        v = r["transitions"][k]
+        L.append(f"| {nm} | {len(v)} | {', '.join(v) if k != 'both_detect' else '-'} |")
+    L.append(f"\n- McNemar exact 양측 p = {r['mcnemar_exact_p_two_sided']} (불일치 쌍만 사용)")
+    if r.get("by_operator"):
+        L.append("\n| 연산자/유형 | A미탐→B탐지 | 회귀 | 둘 다 탐지 | 둘 다 미탐 |\n|---|---|---|---|---|")
+        for op, c in r["by_operator"].items():
+            L.append(f"| {op} | {c.get('v1_miss_to_v2_detect', 0)} | {c.get('v1_detect_to_v2_miss', 0)} | {c.get('both_detect', 0)} | {c.get('both_miss', 0)} |")
+    L.append(f"\n> {r['note']}")
     return "\n".join(L)

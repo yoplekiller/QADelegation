@@ -154,21 +154,45 @@ def run(evaluation: dict, tests: dict, classes_list: list[dict], cfg: dict) -> d
 
 
 def ingest_human(evaluation: dict, tests: dict, human_rows: list[dict]) -> dict:
-    """사람이 실제 수행한 검증 결과(CSV) 반영. 채워진 행만 실측으로 센다."""
+    """사람이 실제 수행한 검증 결과(CSV) 반영 (실험 H1: 같은 TC 를 사람과 AI 가 실행). 채워진 행만 실측으로 센다.
+    AI 가 사람 결과를 대신 채우지 않는다. 채워진 행이 없으면 HUMAN_VALIDATION_PENDING."""
     faults = {f["id"]: f for f in load_faults()}
-    done = [h for h in human_rows if (h.get("human_status") or "").strip().upper() in ("PASS", "FAIL")]
-    caught = set()
-    fp = 0
+    norm = {"P": "PASS", "PASS": "PASS", "F": "FAIL", "FAIL": "FAIL"}
+    done = []
+    for h in human_rows:
+        s = norm.get((h.get("human_status") or "").strip().upper())
+        if s:
+            done.append(h | {"human_status": s})
+    if not done:
+        return {"kind": "HUMAN_VALIDATION_PENDING", "reviewed": 0, "rows": len(human_rows),
+                "note": "사람이 채운 결과 없음 — 비교 지표를 계산하지 않는다"}
+    caught, h_tp, h_fn, h_fp, h_tn = set(), 0, 0, 0, 0
+    agree = comparable = 0
     minutes = 0.0
     for h in done:
         minutes += float(h.get("minutes") or 0)
         f = faults.get(h["variant"])
         t = tests.get(h["test_id"])
-        if h["human_status"].strip().upper() == "FAIL":
-            if f and t and set(t["requirement_ids"]) & set(f["requirement_ids"]):
+        positive = bool(f and t and set(t["requirement_ids"]) & set(f["requirement_ids"]))
+        hs = h["human_status"]
+        if positive:
+            h_tp += hs == "FAIL"
+            h_fn += hs == "PASS"
+            if hs == "FAIL":
                 caught.add((h["variant"], int(h["repeat"])))
-            else:
-                fp += 1
+        elif h["variant"] == "clean":
+            h_fp += hs == "FAIL"
+            h_tn += hs == "PASS"
+        if h.get("ai_status") in ("PASS", "FAIL"):
+            comparable += 1
+            agree += h["ai_status"] == hs
     missed_by_ai = {(t["fault_id"], t["repeat"]) for t in evaluation["fault_trials"] if not t["detected"]}
+    r = lambda k, n: round(k / n, 4) if n else None  # noqa: E731
     return {"kind": "MEASURED_HUMAN", "reviewed": len(done), "human_minutes": minutes,
-            "faults_caught_that_ai_missed": len(caught & missed_by_ai), "human_false_positives": fp}
+            "minutes_per_test": r(minutes, len(done)),
+            "human_confusion": {"TP": h_tp, "FN": h_fn, "TN": h_tn, "FP": h_fp},
+            "human_detection_rate": r(h_tp, h_tp + h_fn), "human_FPR": r(h_fp, h_fp + h_tn),
+            "ai_human_agreement": r(agree, comparable), "agreement_frac": f"{agree}/{comparable}",
+            "faults_caught_that_ai_missed": len(caught & missed_by_ai),
+            "human_false_positives": h_fp,
+            "note": "결함 변형의 무관한 테스트는 혼동행렬에서 제외(부수 증상 가능)"}

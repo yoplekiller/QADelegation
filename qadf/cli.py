@@ -53,7 +53,9 @@ def make_llm(name: str, model: str | None, ledger: Path | None, cfg: dict):
 
 def spent_krw() -> tuple[float, int]:
     """지금까지 기록된 실제(LLM, mock 제외) 호출 비용 합계(원, 추정)."""
-    total, n = 0.0, 0
+    # run 폴더의 llm_ledger.jsonl 은 계획 원장을 복사해 둔 것이라 같은 호출이 여러 번 나온다 → 호출 단위로 중복 제거
+    # (2026-12-14 이전엔 중복 합산으로 실제 약 251원이 645원으로 잡혔음)
+    total, seen = 0.0, set()
     for led in list((ROOT / "plans").rglob("*.ledger.jsonl")) + list((ROOT / "runs").rglob("llm_ledger.jsonl")):
         for line in led.read_text(encoding="utf-8").splitlines():
             if not line.strip():
@@ -61,9 +63,12 @@ def spent_krw() -> tuple[float, int]:
             c = json.loads(line)
             if c.get("is_mock"):
                 continue
-            n += 1
+            key = (c.get("at"), c.get("purpose"), c.get("model"), c.get("input_tokens"), c.get("output_tokens"))
+            if key in seen:
+                continue
+            seen.add(key)
             total += c.get("cost_krw_est") or 0.0
-    return round(total, 1), n
+    return round(total, 1), len(seen)
 
 
 def _check_budget(cfg, provider):
@@ -136,6 +141,22 @@ IMPACT_SEV = {"low": "low", "medium": "medium", "high": "high", "critical": "cri
 
 def cmd_mutants(a, cfg):
     """변형 결함 생성/정답 검증. 검증 = 검증용 계획(oracle)으로 clean 과 동작이 다른지 실제로 확인."""
+    if a.action == "annotate":
+        from collections import Counter as _C
+
+        from . import mutation as _mu
+        from .runner import MUTANTS_PATH as _MP
+        d = yaml.safe_load(_MP.read_text(encoding="utf-8"))
+        before = [(m["id"], m.get("verified"), m.get("split"), m.get("requirement_ids"), m.get("severity")) for m in d["mutants"]]
+        d = _mu.annotate(d)
+        after = [(m["id"], m.get("verified"), m.get("split"), m.get("requirement_ids"), m.get("severity")) for m in d["mutants"]]
+        assert before == after, "정답 라벨이 바뀌면 안 됨"
+        _MP.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+        vs = [m for m in d["mutants"] if m.get("verified")]
+        conf = [m["id"] for m in vs if m["family_split_conflict"]]
+        print(f"메타데이터 추가: 검증 {len(vs)}개, 결함군 {len({m['defect_family_id'] for m in vs})}개, "
+              f"dev·holdout 양쪽에 걸친 결함 {len(conf)}개 ({_C(m['split'] for m in vs if m['family_split_conflict'])})")
+        return
     from collections import Counter
     from dataclasses import asdict
 
@@ -226,10 +247,19 @@ def _evaluate_all(a, cfg):
     from .runner import load_faults
 
     run_dirs = [Path(r) if Path(r).is_absolute() else ROOT / r for r in a.runs]
+    for rd in run_dirs:
+        m = json.loads((rd / "manifest.json").read_text(encoding="utf-8"))
+        llm_plan = (m.get("plan_meta") or {}).get("planner") == "llm"
+        if m.get("split") in ("holdout", "all") and llm_plan and not getattr(a, "unseal_holdout", False):
+            sys.exit(f"{rd.name}: LLM 계획의 holdout 결과는 봉인됨 — v2 계획·평가 기준을 고정(plans/registry.yaml frozen)한 뒤 "
+                     "--unseal-holdout 으로만 연다(개선에 쓰지 않기 위해)")
     ev = evaluate(run_dirs, cfg)
     _, _, tests = load_runs(run_dirs)
     ev["gaps"] = analyze({"tests": list(tests.values())})
-    ev["systematic"] = evaluate_systematic(ev, {f["id"]: f for f in load_faults()}, ev["gaps"], cfg["evaluation"]["ci_z"])
+    fmap = {f["id"]: f for f in load_faults()}
+    ev["systematic"] = evaluate_systematic(ev, fmap, ev["gaps"], cfg["evaluation"]["ci_z"])
+    from .evaluate.units import evaluate_units
+    ev["units"] = evaluate_units(ev["_rows"], fmap, set(ev.get("clean_failing_tests", [])))
     classes = classify(ev, tests, cfg, ev["systematic"])
     cs = summarize(classes)
     exp = sampling.run(ev, tests, classes, cfg)
@@ -244,8 +274,12 @@ def cmd_report(a, cfg):
     human = None
     if a.human:
         key = json.loads(Path(a.human + ".key.json").read_text(encoding="utf-8"))
+        alias = key.get("alias", key)
+        ai = key.get("ai", {})
         with open(a.human, encoding="utf-8-sig") as f:
-            hrows = [r | {"variant": key[r["variant"]]} for r in csv.DictReader(f)]
+            hrows = [r | {"variant": alias[r["variant"]],
+                          "ai_status": (ai.get(f"{r['variant']}|{r['repeat']}|{r['test_id']}") or {}).get("ai_status")}
+                     for r in csv.DictReader(f)]
         human = sampling.ingest_human(ev, tests, hrows)
     from .report.release import recommend
     from .report.tcs import write_tc_exports
@@ -255,6 +289,29 @@ def cmd_report(a, cfg):
     files = write_all(out, ev, classes, cs, exp, human)
     files += write_tc_exports(out / "testcases", tests, classes, ev, cfg, ev["systematic"],
                               blind=not getattr(a, "show_ai_history", False))
+    # 요구사항 단위 위임 + 이력
+    from .delegation.history import by_requirement, record
+    from .evaluate.metrics import load_req_meta
+    from .mutation import source_sha
+    from .runner import load_faults as _lf
+    fmap = {f["id"]: f for f in _lf()}
+    rq = by_requirement(classes, sorted(load_req_meta()), ev["systematic"], ev["units"], fmap)
+    rp = out / "delegation_by_requirement.csv"
+    with open(rp, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["requirement_id", "level", "level_name", "tests", "related_faults", "related_detected",
+                    "related_missed", "systematic_false_pass", "reasons", "constraints"])
+        for r in rq:
+            w.writerow([r["requirement_id"], r["level"], r["level_name"], " ".join(r["tests"]), r["related_faults"],
+                        r["related_detected"], " ".join(r["related_missed"]), " ".join(r["systematic_false_pass"]),
+                        " | ".join(r["reasons"]), " | ".join(r["constraints"])])
+    files.append(rp)
+    if getattr(a, "record_history", False):
+        used = {fmap[v].get("dataset_version") for v in {r["variant"] for r in ev["_rows"]} if v in fmap}
+        ch = record(rq, {"evidence_run_id": ",".join(ev["runs"]), "model_version": ev["plan"].get("model"),
+                         "prompt_version": ev["plan"].get("prompt_version"), "plan_hash": ev["plan_sha256"],
+                         "dataset_version": "+".join(sorted(x for x in used if x)), "application_version": source_sha()})
+        print(f"위임 이력 기록 {len(ch)}건 → runs/delegation_history.jsonl")
     o = ev["overall"]
     print(f"[{ev['label']}] Recall {o['recall']} Precision {o['precision']} FPR {o['false_positive_rate']} "
           f"일관성 {o['verdict_consistency']} 증빙일치 {o['evidence_agreement']}")
@@ -279,11 +336,11 @@ def cmd_human_sheet(a, cfg):
     req_meta = load_req_meta()
     # 결함 ID는 사람 검증자에게도 숨긴다: 서버 이름을 S01.. 로 바꾸고 대응표는 평가자 전용 파일에 둔다
     alias = {v: f"S{i:02d}" for i, v in enumerate(sorted({v for v, _ in by_vr}), 1)}
-    Path(a.out + ".key.json").write_text(json.dumps({s: v for v, s in alias.items()}), encoding="utf-8")
+    hidden = {}  # 평가자 전용: AI 판정·Level (사람 시트에는 노출 안 함)
     with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["variant", "repeat", "test_id", "title", "requirement_ids", "ai_status", "level",
-                    "human_status", "minutes", "notes"])
+        w.writerow(["variant", "repeat", "test_id", "title", "requirement_ids",
+                    "human_status", "minutes", "evidence", "notes"])
         for (v, k), rs in sorted(by_vr.items()):
             if k != 0:
                 continue
@@ -292,15 +349,87 @@ def cmd_human_sheet(a, cfg):
             for tid in pick:
                 r = next(x for x in rs if x["test_id"] == tid)
                 w.writerow([alias[v], k, tid, tests[tid].get("title", ""), " ".join(tests[tid]["requirement_ids"]),
-                            r["status"], cmap[tid]["level"], "", "", ""])
-    print(f"사람 검증 시트: {a.out} (human_status 에 PASS/FAIL, minutes 에 실제 걸린 분 입력 후 report --human)")
+                            "", "", "", ""])
+                hidden[f"{alias[v]}|{k}|{tid}"] = {"ai_status": r["status"], "level": cmap[tid]["level"]}
+    Path(a.out + ".key.json").write_text(json.dumps({"alias": {s: v for v, s in alias.items()}, "ai": hidden},
+                                                    ensure_ascii=False), encoding="utf-8")
+    print(f"사람 검증 시트(블라인드: AI 판정·Level·결함 여부 숨김): {a.out}\n"
+          f"human_status 에 PASS/FAIL(또는 P/F), minutes 에 실제 걸린 분, evidence 에 증빙 입력 후 report --human. "
+          f"평가자 전용 대응표: {a.out}.key.json (검증자에게 주지 말 것)")
+
+
+def cmd_lint(a, cfg):
+    from .analysis.lint import lint_plan
+
+    for pp in a.plan:
+        path = Path(pp)
+        plan = json.loads(path.read_text(encoding="utf-8")) if path.suffix == ".json" else yaml.safe_load(path.read_text(encoding="utf-8"))
+        r = lint_plan(plan)
+        print(f"== {pp}: 테스트 {r['n_tests']}개, 오류 {r['errors']} · 경고 {r['warnings']} · 참고 {r['infos']} {r['counts']}")
+        for i in [x for x in r["issues"] if x["severity"] != "info" or a.verbose]:
+            print(f"  [{i['severity']}] {i['kind']} {i['test_id'] or ''} {i['req_id'] or ''} — {i['message']}")
+        if a.out:
+            Path(a.out).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def cmd_registry(a, cfg):
+    """plans/generated 의 LLM 계획을 등록부(plans/registry.yaml)로 기록. 계획 파일·해시는 바꾸지 않는다."""
+    from .evaluate.metrics import load_req_meta
+
+    all_reqs = set(load_req_meta())
+    run_hash = {}
+    for mf in (ROOT / "runs").glob("*/manifest.json"):
+        m = json.loads(mf.read_text(encoding="utf-8"))
+        run_hash.setdefault(m["plan_sha256"], []).append(m["run_id"])
+    old = {}
+    reg_path = ROOT / "plans" / "registry.yaml"
+    if reg_path.exists():
+        old = {e["plan_file"]: e for e in (yaml.safe_load(reg_path.read_text(encoding="utf-8")) or {}).get("plans", [])}
+    entries = []
+    for pf in sorted((ROOT / "plans" / "generated").glob("*.json")):
+        p = json.loads(pf.read_text(encoding="utf-8"))
+        led = pf.with_suffix(".ledger.jsonl")
+        calls = [json.loads(x) for x in led.read_text(encoding="utf-8").splitlines() if x.strip()] if led.exists() else []
+        meta = p["meta"]
+        tests = p["tests"]
+        reqs = {q for t_ in tests for q in t_["requirement_ids"]} & all_reqs
+        h = dsl.plan_hash({"tests": tests}) if tests else None
+        rel = pf.relative_to(ROOT).as_posix()
+        e = {"plan_file": rel, "model": meta.get("model"), "provider": meta.get("provider"),
+             "prompt_version": meta.get("prompt_version"), "prompt_sha": meta.get("prompt_sha"),
+             "plan_sha256": h, "generated_at": calls[0]["at"] if calls else None,
+             "cost_usd": meta.get("cost_usd"), "cost_krw_est": sum(c_.get("cost_krw_est") or 0 for c_ in calls),
+             "cost_note": "토큰×설정 단가×가정 환율 추정(청구서 대조 아님)",
+             "is_mock": meta.get("is_mock"), "generation_success": bool(tests) and not p.get("parse_error"),
+             "json_valid": not p.get("parse_error"), "parse_error": p.get("parse_error"),
+             "n_tests": len(tests), "n_rejected": len(p.get("rejected", [])), "n_skipped": len(p.get("skipped", [])),
+             "requirement_coverage": f"{len(reqs)}/{len(all_reqs)}",
+             "runs": sorted(set(run_hash.get(h, []))) if h else [],
+             "frozen": old.get(rel, {}).get("frozen", meta.get("prompt_version") == "v1"),
+             "role": old.get(rel, {}).get("role", "v1 기준선(개선 전) — 수정 금지" if meta.get("prompt_version") == "v1" else "")}
+        entries.append(e)
+    reg_path.write_text(yaml.safe_dump({"note": "LLM 테스트 계획 등록부. frozen=true 계획은 파일·해시를 바꾸지 않는다",
+                                        "plans": entries}, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+    for e in entries:
+        print(f"{e['plan_file']}: {e['prompt_version']} 성공={e['generation_success']} 테스트 {e['n_tests']} "
+              f"커버 {e['requirement_coverage']} 해시 {str(e['plan_sha256'])[:12]} 약 {e['cost_krw_est']}원 runs={e['runs']}")
 
 
 def cmd_compare(a, cfg):
-    from .report.export import compare
+    from .report.export import compare, compare_faults, render_compare_faults
+    from .runner import load_faults
 
     ra = json.loads(Path(a.a).read_text(encoding="utf-8"))
     rb = json.loads(Path(a.b).read_text(encoding="utf-8"))
+    if ra["evaluation"].get("units") and rb["evaluation"].get("units"):
+        r = compare_faults(ra, rb, {f["id"]: f for f in load_faults()})
+        md = render_compare_faults(ra, rb, r)
+        print(md)
+        if a.out:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.out).write_text(md + "\n\n" + compare(ra, rb), encoding="utf-8")
+            Path(a.out).with_suffix(".json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
     print(compare(ra, rb))
 
 
@@ -335,6 +464,8 @@ def main(argv=None):
         s.add_argument("--out", required=True)
         if name == "report":
             s.add_argument("--human", help="사람이 채운 human-sheet CSV")
+            s.add_argument("--record-history", action="store_true", help="요구사항 위임 수준 변경 이력 기록")
+            s.add_argument("--unseal-holdout", action="store_true", help="LLM 계획 holdout 결과 열기(v2 고정 후에만)")
             s.add_argument("--show-ai-history", action="store_true",
                            help="사람 TC 에 과거 미탐 원인 표시(기본은 블라인드: 독립 검증용으로 숨김)")
         else:
@@ -342,21 +473,27 @@ def main(argv=None):
             s.add_argument("--strategy", default="combined", choices=["random", "risk", "reliability", "combined"])
 
     s = sub.add_parser("mutants", help="변형 결함 생성(generate) / 정답 검증(verify)")
-    s.add_argument("action", choices=["generate", "verify"])
+    s.add_argument("action", choices=["generate", "verify", "annotate"])
     s.add_argument("--plan", default="plans/scripted_baseline.yaml", help="verify 에 쓸 검증 계획")
     s.add_argument("--repeats", type=int, default=1)
     s.add_argument("--holdout-share", type=float, default=0.4)
     s.add_argument("--only", help="쉼표 구분 변형 ID (verify 일부만)")
     s.add_argument("--extra-plan", action="append", default=["plans/oracle_supplement.yaml"],
                    help="정답 검증 보강 계획(평가자 전용)")
+    sub.add_parser("registry", help="LLM 계획 등록부(plans/registry.yaml) 갱신")
+    s = sub.add_parser("lint", help="계획 정적 검증(LLM·정답 미사용)")
+    s.add_argument("--plan", nargs="+", required=True)
+    s.add_argument("--out")
+    s.add_argument("--verbose", action="store_true", help="참고(info) 항목도 출력")
     s = sub.add_parser("compare", help="두 report.json 비교(모델 변경)")
     s.add_argument("a")
     s.add_argument("b")
+    s.add_argument("--out", help="비교 보고서 .md 경로")
 
     a = p.parse_args(argv)
     cfg = load_cfg(a.config)
     {"plan": cmd_plan, "run": cmd_run, "report": cmd_report, "human-sheet": cmd_human_sheet, "mutants": cmd_mutants,
-     "compare": cmd_compare}[a.cmd](a, cfg)
+     "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

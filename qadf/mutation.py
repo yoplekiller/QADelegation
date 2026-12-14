@@ -167,3 +167,40 @@ def write_mutant_app(m: dict, base: Path) -> Path:
     d.mkdir(parents=True, exist_ok=True)
     (d / "mutant_app.py").write_text(apply(m), encoding="utf-8")
     return d
+
+
+# ---- 메타데이터(GPT 검토 Phase 2-1). 정답 라벨(verified·requirement_ids·severity·split)은 바꾸지 않는다 ----
+ROOT_CAUSE = {"ROR": "wrong_comparison", "CRP": "wrong_constant", "LCR": "wrong_logic_operator",
+              "UOI": "missing_negation", "AOR": "wrong_arithmetic"}
+# 검증 계획으로 관측 안 된 5개의 제외 사유 — 작성자 분석(추정). 실제 관측 불가 여부는 증명되지 않음
+EXCLUSION_ANALYSIS = {
+    "M005": "무료배송 기준 30000→29999. 상품 가격이 100원 단위라 소계 29,999원을 만들 수 없음 → 사실상 동등 변형(추정)",
+    "M016": "세션 만료 > → >=. 정확히 1800.0초일 때만 차이. 검증 계획은 1800.5초만 봄 → 현재 계획으로 관측 못 함(관측 불가 아님)",
+    "M045": "F02 결함 스위치가 꺼져 있으면 실행 안 되는 분기 → 죽은 코드(평가 대상 아님)",
+    "M065": "쿠폰 최소주문 < → <=. 소계가 정확히 최소주문액일 때만 차이. 검증 계획이 그 조합을 안 만듦(추정)",
+    "M067": "H08 결함 스위치 뒤 분기 → 죽은 코드",
+}
+
+
+def annotate(data: dict, dataset_version: str = "mut-v1") -> dict:
+    from collections import defaultdict
+
+    fam_splits = defaultdict(set)
+    for m in data["mutants"]:
+        if m.get("verified"):
+            fam_splits[f"LOC-{m['func']}-L{m['line']}"].add(m["split"])
+    for m in data["mutants"]:
+        fam = f"LOC-{m['func']}-L{m['line']}"
+        m.setdefault("defect_id", m["id"])
+        m["defect_family_id"] = fam
+        m["mutation_location"] = f"sut/app.py:{m['line']} ({m['func']})"
+        m["mutation_operator"] = m["op"]
+        m["root_cause_type"] = ROOT_CAUSE.get(m["op"], "unknown")
+        m["feature_category"] = m.get("area", "unknown")
+        m["dataset_version"] = dataset_version
+        m["observability"] = "OBSERVED_BY_ORACLE" if m.get("verified") else "NOT_OBSERVED_BY_ORACLE"
+        m["ground_truth_source"] = "oracle_run: scripted_baseline + oracle_supplement (작성자 계획)"
+        m["family_split_conflict"] = bool(m.get("verified")) and len(fam_splits[fam]) > 1
+        if m["id"] in EXCLUSION_ANALYSIS:
+            m["exclusion_analysis"] = EXCLUSION_ANALYSIS[m["id"]] + " [작성자 분석, 미확정]"
+    return data

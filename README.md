@@ -52,12 +52,24 @@ python -m qadf plan --provider mock --out plans/generated/mock.json
 python -m qadf plan --provider gemini --prompt-version v1 --out plans/generated/gemini_v1.json
 python -m qadf run --plan plans/generated/gemini_v1.json --split dev --repeats 3
 
-# 4) 사람 실측 검증: 시트 생성 → 사람이 human_status/minutes 입력 → 리포트에 실측으로 반영
+# 4) 사람 실측 검증(블라인드): 시트엔 AI 판정·Level·결함 여부가 없음. human_status(PASS/FAIL 또는 P/F)·minutes·evidence 입력
+#    평가자 전용 대응표 human.csv.key.json 은 검증자에게 주지 않는다. 결과가 없으면 HUMAN_VALIDATION_PENDING
 python -m qadf human-sheet --runs runs/baseline-dev --ratio 0.1 --strategy combined --out human.csv
 python -m qadf report --runs runs/baseline-dev --out reports/with-human --human human.csv
 
-# 5) 모델/프롬프트 변경 비교 (holdout 없으면 Level 하향 추천 보류)
-python -m qadf compare reports/a/report.json reports/b/report.json
+# 5) 변형(mutation) 결함: 생성 → 검증 계획으로 정답 확정 → 메타데이터(결함군·위치·연산자·관측 가능성)
+python -m qadf mutants generate && python -m qadf mutants verify && python -m qadf mutants annotate
+python -m qadf run --plan plans/generated/gemini_v1.json --split dev --fault-set mutation --repeats 3 --run-id gemini_v1-mutdev
+
+# 6) 계획 정적 검증(실행 전, LLM·정답 미사용) / LLM 계획 등록부(모델·프롬프트·해시·비용·성공 여부)
+python -m qadf lint --plan plans/generated/gemini_v1.json --out reports/gemini_v1-mutdev/plan_lint.json
+python -m qadf registry
+
+# 7) 같은 결함 기준 비교(v1→v2 전이·회귀·McNemar). holdout 결과는 LLM 계획이면 봉인 — v2 고정 후 --unseal-holdout
+python -m qadf compare reports/gemini_v1-mutdev/report.json reports/gemini_v2-mutdev/report.json --out reports/compare_v1_v2.md
+
+# 8) 요구사항 단위 위임 이력 기록(runs/delegation_history.jsonl, 추가만). 근거 없는 자동 상향은 UPGRADE_HELD
+python -m qadf report --runs runs/gemini_v1-mutdev --out reports/gemini_v1-mutdev --record-history
 
 # 테스트
 python -m pytest
