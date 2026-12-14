@@ -53,4 +53,6 @@ def plan_with_llm(provider, prompt_version: str = "v1") -> dict:
                      "prompt_sha": phash, "is_mock": r.is_mock, "input_tokens": r.input_tokens,
                      "output_tokens": r.output_tokens, "cost_usd": r.cost_usd, "latency_s": r.latency_s},
             "tests": tests, "rejected": problems, "skipped": raw.get("skipped", []),
-            "parse_error": raw.get("parse_error")}
+            "parse_error": raw.get("parse_error"),
+            # 원문은 CLI 가 별도 파일(.raw.txt)로 저장한다. 파싱 실패 원인 분석용(재호출 없이)
+            "raw_text": r.text}

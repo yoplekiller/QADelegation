@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "planner": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "v1",
+  "prompt_sha": "00377fa2a140",
+  "is_mock": false,
+  "input_tokens": 2798,
+  "output_tokens": 16507,
+  "cost_usd": 0.064,
+  "latency_s": 81.368
+ },
+ "tests": [],
+ "rejected": [],
+ "skipped": [],
+ "parse_error": "Expecting ',' delimiter: line 65 column 28 (char 1610)"
+}

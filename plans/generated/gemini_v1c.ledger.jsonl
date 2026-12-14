@@ -1,0 +1,1 @@
+{"provider": "gemini", "model": "gemini-3.8-flash", "input_tokens": 2798, "output_tokens": 13273, "latency_s": 65.24, "cost_usd": 0.051872, "is_mock": false, "purpose": "plan", "at": "2026-12-14T14:58:11", "usage_raw": {"completion_tokens": 11450, "prompt_tokens": 2798, "prompt_tokens_details": {"cached_tokens": 774}, "total_tokens": 16071}, "cost_krw_est": 72.6}

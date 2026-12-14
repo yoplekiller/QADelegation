@@ -68,6 +68,8 @@ def validate_plan(plan: dict) -> tuple[list[dict], list[str]]:
 def resolve(ctx: dict, path: str) -> Any:
     """'r1.json.items.0.price', 'r1.json.items[*].price' 형식."""
     cur: Any = ctx
+    # 'items[0]' 은 'items.0' 과 같은 뜻으로 정규화 (12-14: 미지원이라 값이 있어도 <없음> → 거짓 FAIL 발생)
+    path = re.sub(r"\[(-?\d+)\]", r".\1", path)
     parts = path.split(".")
     for idx, part in enumerate(parts):
         if part.endswith("[*]"):

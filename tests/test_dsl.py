@@ -37,3 +37,12 @@ def test_validate_plan_rejects_and_reports():
     valid, problems = dsl.validate_plan(plan)
     assert [t["id"] for t in valid] == ["A"]
     assert len(problems) == 3
+
+
+def test_resolve_bracket_index_same_as_dot():
+    from qadf.dsl import resolve
+    ctx = {"r": {"json": {"items": [{"id": 6, "sold_out": True}, {"id": 7}]}}}
+    assert resolve(ctx, "r.json.items[0].id") == 6
+    assert resolve(ctx, "r.json.items[0].sold_out") is True
+    assert resolve(ctx, "r.json.items[-1].id") == 7
+    assert resolve(ctx, "r.json.items.1.id") == 7

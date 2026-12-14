@@ -64,6 +64,9 @@ def cmd_plan(a, cfg):
     prov = make_llm(a.provider, a.model, ledger, cfg)
     plan = planner_mod.plan_with_llm(prov, a.prompt_version)
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".raw.txt").write_bytes((plan.pop("raw_text", "") or "").encode("utf-8"))
+    if plan.get("parse_error"):
+        print(f"⚠ 응답 JSON 파싱 실패: {plan['parse_error']} → 원문 {out.with_suffix('.raw.txt')}")
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"계획 저장: {out}  테스트 {len(plan['tests'])}개, 거부 {len(plan['rejected'])}개, "
           f"건너뜀 {len(plan['skipped'])}개, 토큰 in {plan['meta']['input_tokens']} / out {plan['meta']['output_tokens']}"
