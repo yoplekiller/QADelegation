@@ -1,0 +1,101 @@
+{
+ "common_faults": 57,
+ "only_in_a": [],
+ "only_in_b": [],
+ "transitions": {
+  "v1_miss_to_v2_detect": [
+   "M001",
+   "M025",
+   "M026",
+   "M043",
+   "M046"
+  ],
+  "v1_detect_to_v2_miss": [],
+  "both_detect": [
+   "M004",
+   "M007",
+   "M008",
+   "M011",
+   "M012",
+   "M013",
+   "M014",
+   "M015",
+   "M017",
+   "M018",
+   "M019",
+   "M020",
+   "M022",
+   "M023",
+   "M024",
+   "M029",
+   "M032",
+   "M033",
+   "M036",
+   "M037",
+   "M040",
+   "M041",
+   "M042",
+   "M048",
+   "M050",
+   "M052",
+   "M055",
+   "M056",
+   "M058",
+   "M059",
+   "M060",
+   "M062",
+   "M063",
+   "M064",
+   "M069",
+   "M070",
+   "M071",
+   "M072",
+   "M073",
+   "M074",
+   "M075",
+   "M076",
+   "M077",
+   "M078",
+   "M079",
+   "M080"
+  ],
+  "both_miss": [
+   "M002",
+   "M009",
+   "M027",
+   "M031",
+   "M044",
+   "M066"
+  ]
+ },
+ "counts": {
+  "v1_miss_to_v2_detect": 5,
+  "v1_detect_to_v2_miss": 0,
+  "both_detect": 46,
+  "both_miss": 6
+ },
+ "mcnemar_exact_p_two_sided": 0.0625,
+ "note": "계획 1개씩 비교면 프롬프트 효과와 계획 생성 편차를 구분할 수 없다(일반화 금지)",
+ "by_operator": {
+  "AOR": {
+   "both_detect": 2
+  },
+  "CRP": {
+   "v1_miss_to_v2_detect": 2,
+   "both_detect": 15,
+   "both_miss": 2
+  },
+  "LCR": {
+   "both_detect": 4
+  },
+  "ROR": {
+   "v1_miss_to_v2_detect": 3,
+   "both_detect": 13,
+   "both_miss": 2
+  },
+  "UOI": {
+   "both_detect": 12,
+   "both_miss": 2
+  }
+ }
+}

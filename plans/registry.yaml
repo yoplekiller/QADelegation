@@ -64,7 +64,75 @@ plans:
   requirement_coverage: 32/33
   runs:
   - gemini_v1c-dev
-  - gemini_v1c-dev
   - gemini_v1c-mutdev
   frozen: true
   role: v1 기준선(개선 전) — 수정 금지
+- plan_file: plans/generated/gemini_v2a.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v2
+  prompt_sha: 82744a455ca0
+  plan_sha256: cc231d62216780a1b4dd6fe76acf36919051a9708556e35ab58b6bdd8af04e3e
+  generated_at: '2026-12-14T22:42:55'
+  cost_usd: 0.071363
+  cost_krw_est: 99.9
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: true
+  json_valid: true
+  parse_error: null
+  n_tests: 32
+  n_rejected: 0
+  n_skipped: 1
+  requirement_coverage: 32/33
+  runs:
+  - gemini_v2a-dev
+  - gemini_v2a-mutdev
+  frozen: false
+  role: ''
+- plan_file: plans/generated/gemini_v2b.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v2
+  prompt_sha: 82744a455ca0
+  plan_sha256: 47b0f049d65a6d9f445f6465ece581c73c6aa16fc87bebc9e0c10b191158195f
+  generated_at: '2026-12-14T22:45:36'
+  cost_usd: 0.103673
+  cost_krw_est: 145.1
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: true
+  json_valid: true
+  parse_error: null
+  n_tests: 32
+  n_rejected: 0
+  n_skipped: 1
+  requirement_coverage: 32/33
+  runs:
+  - gemini_v2b-dev
+  - gemini_v2b-mutdev
+  frozen: false
+  role: ''
+- plan_file: plans/generated/gemini_v2c.json
+  model: gemini-3.8-flash
+  provider: gemini
+  prompt_version: v2
+  prompt_sha: 82744a455ca0
+  plan_sha256: d06cb95ce018274e21eb2fdb908c18bb6eafd33d172d13deef86389e9448823c
+  generated_at: '2026-12-14T22:47:21'
+  cost_usd: 0.06779
+  cost_krw_est: 94.9
+  cost_note: 토큰×설정 단가×가정 환율 추정(청구서 대조 아님)
+  is_mock: false
+  generation_success: true
+  json_valid: true
+  parse_error: null
+  n_tests: 32
+  n_rejected: 0
+  n_skipped: 1
+  requirement_coverage: 32/33
+  runs:
+  - gemini_v2c-dev
+  - gemini_v2c-mutdev
+  frozen: false
+  role: ''

@@ -1,0 +1,18 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-CART-01,REQ-CART-01,boundary,"장바구니 담기 수량 경계값(0, 1, 10, 11) 검증",P3(표본),"1. POST /api/cart/items {""product_id"": 1, ""qty"": 0}
+2. POST /api/cart/items {""product_id"": 1, ""qty"": 11}
+3. POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+4. POST /api/cart/items {""product_id"": 2, ""qty"": 10}","r_0.status eq 422
+r_0.json.code eq INVALID_QTY
+r_11.status eq 422
+r_11.json.code eq INVALID_QTY
+r_1.status lt 400
+r_10.status lt 400","- r_0.status eq 422
+- r_0.json.code eq INVALID_QTY
+- r_11.status eq 422
+- r_11.json.code eq INVALID_QTY
+- r_1.status lt 400
+- r_10.status lt 400",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
+TC-ORD-05,REQ-ORD-05,cart_order,빈 장바구니 주문 시 409 CART_EMPTY 검증,P3(표본),1. POST /api/orders {},"r.status eq 409
+r.json.code eq CART_EMPTY","- r.status eq 409
+- r.json.code eq CART_EMPTY",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
