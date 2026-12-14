@@ -119,9 +119,14 @@ def render_markdown(ev, classes, cs, exp, human) -> str:
                  f"{', '.join(v['by_tests']) or '— (미탐)'} |")
     L.append("")
     if ev["false_positives"]:
-        L.append("## 오탐(FP) 목록\n")
+        L.append("## 오탐(FP) 목록 (엄격 기준: 결함의 요구사항과 다른 테스트의 FAIL)\n")
+        bd = ev.get("false_positive_breakdown") or {}
+        if bd:
+            L.append(f"- 분류: 결함의 다른 증상(clean 에선 FAIL 없음) {bd.get('fault_side_effect', 0)}건 · "
+                     f"헛경보 {bd.get('false_alarm', 0)}건 — Precision 수치는 엄격 기준 그대로\n")
+        kind_ko = {"fault_side_effect": "다른 증상", "false_alarm": "헛경보"}
         for x in ev["false_positives"][:30]:
-            L.append(f"- {x['variant']} r{x['repeat']} `{x['test_id']}` — {x['reason']}")
+            L.append(f"- [{kind_ko.get(x.get('kind'), '?')}] {x['variant']} r{x['repeat']} `{x['test_id']}` — {x['reason']}")
         L.append("")
     if ev.get("confidence_calibration"):
         c = ev["confidence_calibration"]

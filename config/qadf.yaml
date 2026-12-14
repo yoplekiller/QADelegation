@@ -56,4 +56,7 @@ experiment:
 llm:
   # 가격(USD / 100만 토큰). 모르면 null → 토큰 수만 기록, 비용은 '미산정'
   prices:
-    gemini: {input: null, output: null}
+    # gemini-3.8-flash 유료 등급 단가. 출처: ai.google.dev/gemini-api/docs/pricing (2026-12-09 확인, AutoTC config/pricing.toml 과 동일)
+    # 2027-01-01부터 input 1.50 / output 7.50 으로 인상 예정 → 그 이후 실행 시 값 갱신 필요
+    # krw_per_usd 는 가정 환율(청구서 대조 아님)
+    gemini: {input: 0.75, output: 3.75, krw_per_usd: 1400}

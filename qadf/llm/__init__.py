@@ -29,6 +29,7 @@ class LLMProvider:
     model: str = "none"
     price_in_per_mtok: float | None = None
     price_out_per_mtok: float | None = None
+    krw_per_usd: float | None = None
     ledger_path: Path | None = None
     calls: list = field(default_factory=list)
     is_mock: bool = False
@@ -44,7 +45,10 @@ class LLMProvider:
         if self.price_in_per_mtok is not None and self.price_out_per_mtok is not None:
             r.cost_usd = round(r.input_tokens / 1e6 * self.price_in_per_mtok
                                + r.output_tokens / 1e6 * self.price_out_per_mtok, 6)
-        rec = asdict(r) | {"purpose": purpose, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        rec = asdict(r) | {"purpose": purpose, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                           "usage_raw": getattr(self, "last_usage_raw", None),
+                           "cost_krw_est": (round(r.cost_usd * self.krw_per_usd, 1)
+                                            if r.cost_usd is not None and self.krw_per_usd else None)}
         rec.pop("text")
         self.calls.append(rec)
         if self.ledger_path:
@@ -89,16 +93,21 @@ class GeminiProvider(LLMProvider):
         resp.raise_for_status()
         data = resp.json()
         usage = data.get("usage", {})
+        prompt = usage.get("prompt_tokens", 0)
+        completion = usage.get("completion_tokens", 0)
+        # 생각(thinking) 토큰은 completion_tokens 에서 빠질 수 있으나 출력 요금으로 청구된다.
+        # 청구 기준 출력 = total - prompt (total 이 없으면 completion).
+        billed_out = max(completion, usage.get("total_tokens", 0) - prompt)
+        self.last_usage_raw = usage
         return LLMResponse(text=data["choices"][0]["message"]["content"], provider="gemini", model=self.model,
-                           input_tokens=usage.get("prompt_tokens", 0),
-                           output_tokens=usage.get("completion_tokens", 0))
+                           input_tokens=prompt, output_tokens=billed_out)
 
 
 def make_provider(name: str, model: str | None = None, ledger_path: Path | None = None,
                   prices: dict | None = None, mock_responses: dict | None = None) -> LLMProvider:
     prices = prices or {}
     kw = {"ledger_path": ledger_path, "price_in_per_mtok": prices.get("input"),
-          "price_out_per_mtok": prices.get("output")}
+          "price_out_per_mtok": prices.get("output"), "krw_per_usd": prices.get("krw_per_usd")}
     if name == "mock":
         return MockProvider(mock_responses, **kw)
     if name == "gemini":

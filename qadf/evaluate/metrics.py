@@ -108,7 +108,12 @@ def evaluate(run_dirs: list[Path], cfg: dict) -> dict:
                 tp += 1
             else:
                 fp += 1
-                fp_list.append({"variant": v, "repeat": k, "test_id": r["test_id"], "reason": r["reason"][:200]})
+                # 엄격 기준에선 FP. 단 결함 변형에서만 FAIL 하고 clean 에선 한 번도 FAIL 안 한 테스트면
+                # 유일한 차이인 주입 결함의 '다른 요구사항 쪽 증상'일 가능성이 높다 → 따로 분류(지표는 바꾸지 않음)
+                kind = ("fault_side_effect" if f and r["test_id"] not in clean_fail_cnt
+                        else "false_alarm")
+                fp_list.append({"variant": v, "repeat": k, "test_id": r["test_id"], "kind": kind,
+                                "reason": r["reason"][:200]})
 
     det_n = sum(t["detected"] for t in fault_trials)
     # 반복은 독립 표본이 아니므로 결함 단위(과반 반복에서 탐지 = 탐지) Recall 도 따로 낸다
@@ -238,6 +243,7 @@ def evaluate(run_dirs: list[Path], cfg: dict) -> dict:
         "fpr_by_test_area": fpr_area,
         "per_fault": per_fault,
         "false_positives": fp_list[:200],
+        "false_positive_breakdown": dict(Counter(x["kind"] for x in fp_list)),
         "clean_failing_tests": sorted(clean_bad),
         "per_test_consistency": {t: round(min(v), 3) for t, v in per_test_cons.items()},
         "confidence_calibration": calib,
