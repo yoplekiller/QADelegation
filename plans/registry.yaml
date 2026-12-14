@@ -23,6 +23,7 @@ plans:
   - gemini_v1-mutdev
   frozen: true
   role: v1 기준선(개선 전) — 수정 금지
+  frozen_at: '2026-12-15T00:04:42'
 - plan_file: plans/generated/gemini_v1b.json
   model: gemini-3.8-flash
   provider: gemini
@@ -67,6 +68,7 @@ plans:
   - gemini_v1c-mutdev
   frozen: true
   role: v1 기준선(개선 전) — 수정 금지
+  frozen_at: '2026-12-15T00:04:42'
 - plan_file: plans/generated/gemini_v2a.json
   model: gemini-3.8-flash
   provider: gemini
@@ -88,8 +90,9 @@ plans:
   runs:
   - gemini_v2a-dev
   - gemini_v2a-mutdev
-  frozen: false
-  role: ''
+  frozen: true
+  role: v2 — dev 결과 보고 작성한 프롬프트, holdout 전에 고정(수정 금지)
+  frozen_at: '2026-12-15T00:04:42'
 - plan_file: plans/generated/gemini_v2b.json
   model: gemini-3.8-flash
   provider: gemini
@@ -111,8 +114,9 @@ plans:
   runs:
   - gemini_v2b-dev
   - gemini_v2b-mutdev
-  frozen: false
-  role: ''
+  frozen: true
+  role: v2 — dev 결과 보고 작성한 프롬프트, holdout 전에 고정(수정 금지)
+  frozen_at: '2026-12-15T00:04:42'
 - plan_file: plans/generated/gemini_v2c.json
   model: gemini-3.8-flash
   provider: gemini
@@ -134,5 +138,16 @@ plans:
   runs:
   - gemini_v2c-dev
   - gemini_v2c-mutdev
-  frozen: false
-  role: ''
+  frozen: true
+  role: v2 — dev 결과 보고 작성한 프롬프트, holdout 전에 고정(수정 금지)
+  frozen_at: '2026-12-15T00:04:42'
+holdout_protocol:
+  frozen_at: '2026-12-15T00:04:42'
+  prompt_v2_sha: 82744a455ca0
+  plans:
+  - plans/generated/gemini_v1.json
+  - plans/generated/gemini_v1c.json
+  - plans/generated/gemini_v2a.json
+  - plans/generated/gemini_v2b.json
+  - plans/generated/gemini_v2c.json
+  rule: holdout 결과로 프롬프트·계획·평가 기준을 고치지 않는다. 결과는 1회 측정값으로 보고
