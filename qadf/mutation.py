@@ -162,10 +162,26 @@ def split_for(mid: str, holdout_share: float = 0.4) -> str:
     return "holdout" if h < holdout_share * 1000 else "dev"
 
 
+def apply_many(ms: list[dict], src_path: Path = SUT) -> str:
+    """여러 변형을 한 소스에 적용(반복 유형 E 릴리스). 위치가 겹치면 거부."""
+    src = src_path.read_bytes()
+    ms = sorted(ms, key=lambda x: x["start"], reverse=True)
+    for a, b in zip(ms, ms[1:]):
+        if b["end"] > a["start"]:
+            raise ValueError(f"변형 위치 겹침: {b['id']} / {a['id']}")
+    for x in ms:
+        assert src[x["start"]:x["end"]].decode("utf-8") == x["original"], f"{x['id']}: 원본이 바뀜"
+        src = src[:x["start"]] + x["replacement"].encode("utf-8") + src[x["end"]:]
+    text = src.decode("utf-8")
+    compile(text, "<release>", "exec")
+    return text
+
+
 def write_mutant_app(m: dict, base: Path) -> Path:
     d = base / m["id"]
     d.mkdir(parents=True, exist_ok=True)
-    (d / "mutant_app.py").write_text(apply(m), encoding="utf-8")
+    code = apply_many(m["components"]) if m.get("components") is not None else apply(m)
+    (d / "mutant_app.py").write_text(code, encoding="utf-8")
     return d
 
 

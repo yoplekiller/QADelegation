@@ -113,12 +113,18 @@ def git_sha() -> str | None:
 
 def run_experiment(plan: dict, split: str, repeats: int, run_dir: Path, judge=None,
                    variants: list[str] | None = None, log=print, fault_set: str = "all",
-                   include_unverified_mutants: bool = False) -> dict:
+                   include_unverified_mutants: bool = False, data_seed: int | None = None,
+                   extra_variants: list[dict] | None = None) -> dict:
+    """data_seed: 반복 유형 B — 반복 k 마다 seed=data_seed+k 로 입력 데이터 동치 치환(datavary).
+    extra_variants: 반복 유형 E — 여러 변형을 합친 '릴리스' 변형({id, components:[변형...], ...})."""
     pool = load_faults(fault_set)
     if include_unverified_mutants:          # 정답 검증 단계 전용
         pool = [f for f in pool if f.get("source") != "mutation"] + load_mutants(verified_only=False)
     faults = [f for f in pool if split == "all" or f.get("split") == split]
     by_id = {f["id"]: f for f in faults}
+    for ev in (extra_variants or []):
+        faults.append(ev)
+        by_id[ev["id"]] = ev
     variant_ids = ["clean"] + [f["id"] for f in faults]
     if variants:
         variant_ids = [v for v in variant_ids if v in variants]
@@ -135,32 +141,48 @@ def run_experiment(plan: dict, split: str, repeats: int, run_dir: Path, judge=No
         "judge": None if judge is None else {"provider": judge.name, "model": judge.model, "is_mock": judge.is_mock},
         "environment": {"python": platform.python_version(), "os": platform.platform()},
         "is_mock": bool(plan.get("meta", {}).get("is_mock")) or bool(judge and judge.is_mock),
+        "repeat_type": "B" if data_seed is not None else ("E" if extra_variants else "A"),
+        "data_seed": data_seed,
     }
+    vary_logs = {}
+    tests_by_repeat = {}
+    for k in range(repeats):
+        if data_seed is None:
+            tests_by_repeat[k] = (locked_tests, locked_hash)
+        else:
+            from .datavary import vary_plan
+            vt, lg = vary_plan(locked_tests, data_seed + k)
+            tests_by_repeat[k] = (vt, lg["plan_sha256"])
+            vary_logs[k] = lg
+    if vary_logs:
+        manifest["data_variation"] = {str(k): {kk: v for kk, v in lg.items()} for k, lg in vary_logs.items()}
     t_run = time.time()
     all_violations = []
     for v in variant_ids:
         f = by_id.get(v)
-        is_mut = bool(f and f.get("source") == "mutation")
+        is_mut = bool(f and f.get("source") in ("mutation", "release"))
         fault_ids = [] if v == "clean" or is_mut else [v]
         with SutServer(fault_ids, mutant=f if is_mut else None) as sut:
             for k in range(repeats):
+                k_tests, k_hash = tests_by_repeat[k]
                 out_dir = run_dir / "variants" / v / f"r{k}"
                 ex = Executor(base_url=sut.url, evidence_dir=out_dir / "evidence", judge=judge)
                 t0 = time.time()
                 try:
-                    results = ex.run_plan(plan["tests"])
+                    run_tests = copy.deepcopy(k_tests)
+                    results = ex.run_plan(run_tests)
                 finally:
                     ex.close()
                 elapsed = round(time.time() - t0, 2)
                 reviews = {}
-                for t in locked_tests:
+                for t in k_tests:
                     res = next((r for r in results if r["test_id"] == t["id"]), None)
                     if res:
                         rv = reviewer.recompute(t, Path(res["evidence_file"]))
                         reviews[t["id"]] = rv
                         res["review_verdict"] = rv["verdict"]
                         res["evidence_agrees"] = reviewer.agree(res["status"], rv)
-                violations = guard.check(locked_tests, locked_hash, plan["tests"], results, reviews)
+                violations = guard.check(k_tests, k_hash, run_tests, results, reviews)
                 all_violations += [x | {"variant": v, "repeat": k} for x in violations]
                 (out_dir / "results.json").write_text(json.dumps(
                     {"variant": v, "repeat": k, "elapsed_s": elapsed, "results": results,

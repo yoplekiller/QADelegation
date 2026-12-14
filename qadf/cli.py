@@ -123,8 +123,13 @@ def cmd_run(a, cfg):
         shutil.copy(ledger_src, run_dir / "llm_ledger.jsonl")
     judge = None if a.judge == "none" else make_llm(a.judge, a.model, run_dir / "llm_ledger.jsonl", cfg)
     print(f"run {run_id}: 테스트 {len(plan['tests'])}개, split={a.split}, 반복 {a.repeats}회")
+    extra = None
+    if a.releases:
+        from .releases import load_releases
+        extra = load_releases()
     m = run_experiment(plan, a.split, a.repeats, run_dir, judge=judge,
-                       variants=a.variants.split(",") if a.variants else None, fault_set=a.fault_set)
+                       variants=a.variants.split(",") if a.variants else None, fault_set=a.fault_set,
+                       data_seed=a.data_seed, extra_variants=extra)
     if a.split in ("holdout", "all"):
         HOLDOUT_LOG.parent.mkdir(parents=True, exist_ok=True)
         with HOLDOUT_LOG.open("a", encoding="utf-8") as f:
@@ -358,6 +363,47 @@ def cmd_human_sheet(a, cfg):
           f"평가자 전용 대응표: {a.out}.key.json (검증자에게 주지 말 것)")
 
 
+def cmd_releases(a, cfg):
+    from . import releases as rl
+
+    if a.action == "build":
+        d = rl.build()
+        for r in d["releases"]:
+            print(f"{r['id']} {r['title']} — 변경 {len(r['components'])}개, 회귀 {[g['id'] for g in r['regressions']]}")
+        return
+    res = rl.evaluate(Path(a.run), Path(a.alone_report) if a.alone_report else None)
+    md = rl.render(res)
+    print(md)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(md, encoding="utf-8")
+        Path(a.out).with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def cmd_repeats(a, cfg):
+    from .evaluate.metrics import load_runs
+    from .evaluate.repeats import compare_ab, per_fault_repeat_detection, render_ab
+    from .runner import load_faults
+
+    faults = {f["id"]: f for f in load_faults()}
+
+    def det(rd):
+        _, rows, _ = load_runs([Path(rd)])
+        from collections import Counter as _C
+        cl = [r for r in rows if r["variant"] == "clean"]
+        n = len({r["repeat"] for r in cl}) or 1
+        bad = {t for t, k in _C(r["test_id"] for r in cl if r["status"] == "FAIL").items() if k / n > 0.5}
+        return per_fault_repeat_detection(rows, faults, bad)
+
+    r = compare_ab(det(a.a), det(a.b))
+    md = render_ab(f"{Path(a.a).name} vs {Path(a.b).name}", r)
+    print(md)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(md, encoding="utf-8")
+        Path(a.out).with_suffix(".json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def cmd_lint(a, cfg):
     from .analysis.lint import lint_plan
 
@@ -455,6 +501,8 @@ def main(argv=None):
     s.add_argument("--model")
     s.add_argument("--variants")
     s.add_argument("--run-id")
+    s.add_argument("--data-seed", type=int, help="반복 유형 B: 반복 k 마다 seed+k 로 입력 데이터 동치 치환")
+    s.add_argument("--releases", action="store_true", help="반복 유형 E: 릴리스 시나리오 변형 추가(--variants 로 골라 실행)")
     s.add_argument("--fault-set", default="all", choices=["hand", "mutation", "all"],
                    help="hand=수작업 결함 16개, mutation=검증된 변형, all=둘 다")
 
@@ -481,6 +529,15 @@ def main(argv=None):
     s.add_argument("--extra-plan", action="append", default=["plans/oracle_supplement.yaml"],
                    help="정답 검증 보강 계획(평가자 전용)")
     sub.add_parser("registry", help="LLM 계획 등록부(plans/registry.yaml) 갱신")
+    s = sub.add_parser("releases", help="반복 유형 E: 릴리스 시나리오 생성(build) / 평가(evaluate)")
+    s.add_argument("action", choices=["build", "evaluate"])
+    s.add_argument("--run")
+    s.add_argument("--alone-report", help="같은 계획의 반복 A 변형 dev report.json (가림 판정용)")
+    s.add_argument("--out")
+    s = sub.add_parser("repeats", help="반복 유형 A vs B 비교 + 적정 반복 횟수")
+    s.add_argument("--a", required=True, help="반복 A run 디렉터리")
+    s.add_argument("--b", required=True, help="반복 B run 디렉터리")
+    s.add_argument("--out")
     s = sub.add_parser("lint", help="계획 정적 검증(LLM·정답 미사용)")
     s.add_argument("--plan", nargs="+", required=True)
     s.add_argument("--out")
@@ -493,7 +550,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     cfg = load_cfg(a.config)
     {"plan": cmd_plan, "run": cmd_run, "report": cmd_report, "human-sheet": cmd_human_sheet, "mutants": cmd_mutants,
-     "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint}[a.cmd](a, cfg)
+     "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint,
+     "releases": cmd_releases, "repeats": cmd_repeats}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

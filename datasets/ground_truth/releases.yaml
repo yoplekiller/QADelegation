@@ -1,0 +1,193 @@
+note: 반복 유형 E 릴리스 시나리오 — 평가자 전용(AI 노출 금지)
+source_sha: cef06a81d5ee4cd5
+releases:
+- id: E1
+  title: 리팩터링만(동작 동일)
+  prev: clean
+  source: release
+  split: release
+  type: release
+  area: release
+  severity: low
+  requirement_ids: []
+  regressions: []
+  refactors:
+  - R1
+  - R2
+  - R3
+  components:
+  - id: R1
+    kind: refactor
+    start: 9618
+    end: 9637
+    original: 'if p["stock"] == 0:'
+    replacement: 'if 0 == p["stock"]:'
+  - id: R2
+    kind: refactor
+    start: 10898
+    end: 10917
+    original: 'if not cv["items"]:'
+    replacement: 'if len(cv["items"]) == 0:'
+  - id: R3
+    kind: refactor
+    start: 7912
+    end: 7939
+    original: if p["price"] <= max_price]
+    replacement: if max_price >= p["price"]]
+  intermittent: false
+- id: E2
+  title: 회귀 2개(비밀번호 최대 길이 + 주문 총액 계산)
+  prev: clean
+  source: release
+  split: release
+  type: release
+  area: release
+  severity: high
+  requirement_ids:
+  - REQ-AUTH-02
+  - REQ-ORD-02
+  regressions:
+  - id: M022
+    requirement_ids:
+    - REQ-AUTH-02
+    severity: medium
+    area: validation
+  - id: M069
+    requirement_ids: &id001
+    - REQ-ORD-02
+    severity: high
+    area: calculation
+  refactors: []
+  components:
+  - id: M022
+    start: 5187
+    end: 5189
+    original: '20'
+    replacement: '21'
+    kind: regression
+  - id: M069
+    start: 11970
+    end: 11971
+    original: '-'
+    replacement: +
+    kind: regression
+  intermittent: false
+- id: E3
+  title: 회귀 3개(로그인 실패 + 검색 가격 필터 + 상태 전이)
+  prev: clean
+  source: release
+  split: release
+  type: release
+  area: release
+  severity: high
+  requirement_ids:
+  - REQ-AUTH-05
+  - REQ-SRCH-02
+  - REQ-STAT-01
+  regressions:
+  - id: M031
+    requirement_ids:
+    - REQ-AUTH-05
+    severity: high
+    area: auth
+  - id: M040
+    requirement_ids:
+    - REQ-SRCH-02
+    severity: medium
+    area: search
+  - id: M076
+    requirement_ids:
+    - REQ-STAT-01
+    severity: high
+    area: state_transition
+  refactors: []
+  components:
+  - id: M031
+    start: 6142
+    end: 6146
+    original: 'not '
+    replacement: ''
+    kind: regression
+  - id: M040
+    start: 7926
+    end: 7928
+    original: <=
+    replacement: <
+    kind: regression
+  - id: M076
+    start: 14190
+    end: 14192
+    original: ==
+    replacement: '!='
+    kind: regression
+  intermittent: false
+- id: E4
+  title: E2 에서 비밀번호 결함만 수정(총액 결함은 남음)
+  prev: E2
+  source: release
+  split: release
+  type: release
+  area: release
+  severity: high
+  requirement_ids:
+  - REQ-ORD-02
+  regressions:
+  - id: M069
+    requirement_ids: *id001
+    severity: high
+    area: calculation
+  refactors: []
+  components:
+  - id: M069
+    start: 11970
+    end: 11971
+    original: '-'
+    replacement: +
+    kind: regression
+  intermittent: false
+- id: E5
+  title: 회귀 1개(품절 표시) + 리팩터링
+  prev: clean
+  source: release
+  split: release
+  type: release
+  area: release
+  severity: low
+  requirement_ids:
+  - REQ-UI-03
+  regressions:
+  - id: M078
+    requirement_ids:
+    - REQ-UI-03
+    severity: low
+    area: ui_text
+  refactors:
+  - R1
+  - R2
+  - R3
+  components:
+  - id: R1
+    kind: refactor
+    start: 9618
+    end: 9637
+    original: 'if p["stock"] == 0:'
+    replacement: 'if 0 == p["stock"]:'
+  - id: R2
+    kind: refactor
+    start: 10898
+    end: 10917
+    original: 'if not cv["items"]:'
+    replacement: 'if len(cv["items"]) == 0:'
+  - id: R3
+    kind: refactor
+    start: 7912
+    end: 7939
+    original: if p["price"] <= max_price]
+    replacement: if max_price >= p["price"]]
+  - id: M078
+    start: 16089
+    end: 16091
+    original: ==
+    replacement: '!='
+    kind: regression
+  intermittent: false
