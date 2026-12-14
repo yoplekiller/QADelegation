@@ -1,0 +1,93 @@
+{
+ "common_faults": 28,
+ "only_in_a": [],
+ "only_in_b": [],
+ "transitions": {
+  "v1_miss_to_v2_detect": [
+   "M028"
+  ],
+  "v1_detect_to_v2_miss": [],
+  "both_detect": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "M003",
+   "M010",
+   "M021",
+   "M030",
+   "M034",
+   "M035",
+   "M038",
+   "M039",
+   "M047",
+   "M049",
+   "M051",
+   "M053",
+   "M054",
+   "M057",
+   "M061",
+   "M068"
+  ],
+  "both_miss": [
+   "H10",
+   "M006"
+  ]
+ },
+ "counts": {
+  "v1_miss_to_v2_detect": 1,
+  "v1_detect_to_v2_miss": 0,
+  "both_detect": 25,
+  "both_miss": 2
+ },
+ "mcnemar_exact_p_two_sided": 1.0,
+ "note": "계획 1개씩 비교면 프롬프트 효과와 계획 생성 편차를 구분할 수 없다(일반화 금지)",
+ "by_operator": {
+  "AOR": {
+   "both_detect": 4
+  },
+  "CRP": {
+   "v1_miss_to_v2_detect": 1,
+   "both_detect": 4,
+   "both_miss": 1
+  },
+  "ROR": {
+   "both_detect": 7
+  },
+  "UOI": {
+   "both_detect": 1
+  },
+  "data_inconsistency": {
+   "both_detect": 1
+  },
+  "duplicate_request": {
+   "both_detect": 1
+  },
+  "intermittent": {
+   "both_detect": 1
+  },
+  "missing_authorization": {
+   "both_detect": 2
+  },
+  "missing_exception_handling": {
+   "both_detect": 1
+  },
+  "missing_ui_element": {
+   "both_detect": 1
+  },
+  "requirement_mismatch": {
+   "both_detect": 1
+  },
+  "session_management": {
+   "both_detect": 1
+  },
+  "wrong_filter": {
+   "both_miss": 1
+  }
+ }
+}

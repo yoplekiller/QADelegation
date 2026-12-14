@@ -1,0 +1,236 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,사전 조건,테스트 데이터,테스트 절차,기대 결과,실제 결과,중요도,위험도,테스트 유형,자동화 가능 여부,AI 위임 Level,사람 검증 필요 여부,사람 검증 필요 사유,검증 방법,필요한 증빙,권장 반복 횟수,실행 결과,결함 ID
+TC-UX-01,REQ-UX-01,usability,결제 버튼의 시각적 식별 용이성 평가,-,-,1. 브라우저(chromium) /shop 열기,[주관 판정] 결제하기 버튼이 화면 내에서 두드러지고 사용자가 쉽게 찾을 수 있는 위치와 스타일로 배치되어 있는가?,주관 판단 필요 — 판단 제공자 없음(사람 검증 대상),medium,중간,UI/브라우저+주관 판정,N,HUMAN_REQUIRED,필수,코드로 비교할 검증 기준(Assertion)이 없음; 주관적 사용성 판단이 필요한 요구사항; 요구사항 기준이 모호함,LLM/사람 주관 판정,"스크린샷·화면 텍스트, 판정 근거 문장",1,AI INCONCLUSIVE / 사람 HUMAN_REVIEW_PENDING,
+TC-ACL-01,REQ-ACL-01,access_control,비관리자 사용자의 관리자 API 접근 시 403 FORBIDDEN 검증,buyer1@test.com 로그인,"계정 buyer1@test.com
+{""status"": ""PREPARING""}","1. POST /api/admin/orders/1/status {""status"": ""PREPARING""}","r.status eq 403
+r.json.code eq FORBIDDEN",assert 2개 통과,critical,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=critical",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-ACL-02,REQ-ACL-02,access_control,타 사용자의 주문 조회 및 취소 시도 시 404 NOT_FOUND 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 1}
+{}
+계정 buyer2@test.com","1. POST /api/orders {}
+2. buyer2@test.com 로그인
+3. GET /api/orders/{{buyer1_order.json.id}}
+4. POST /api/orders/{{buyer1_order.json.id}}/cancel","r_get.status eq 404
+r_get.json.code eq NOT_FOUND
+r_cancel.status eq 404
+r_cancel.json.code eq NOT_FOUND",assert 4개 통과,critical,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=critical",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-ACL-03,REQ-ACL-03,access_control,비인증 요청 시 401 응답 검증,-,{},"1. GET /api/cart
+2. POST /api/orders {}","r_cart.status eq 401
+r_order.status eq 401",assert 2개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=high",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-AUTH-02,REQ-AUTH-02,validation,비밀번호 길이 경계값 검사 (8자~20자),-,"{""email"": ""pw_short@test.com"", ""password"": ""Pass12!"", ""name"": ""단문자""}
+{""email"": ""pw_long@test.com"", ""password"": ""Password1234567890123"", ""name"": ""장문자…
+{""email"": ""pw_min@test.com"", ""password"": ""Pass8ch!"", ""name"": ""최소경계""}
+{""email"": ""pw_max@test.com"", ""password"": ""Passw0rd123456789012"", ""name"": ""최대경계""}","1. POST /api/signup {""email"": ""pw_short@test.com"", ""password"": ""Pass12!"", ""name"": ""단문자""}
+2. POST /api/signup {""email"": ""pw_long@test.com"", ""password"": ""Password1234567890123"", ""name"": ""장문자…
+3. POST /api/signup {""email"": ""pw_min@test.com"", ""password"": ""Pass8ch!"", ""name"": ""최소경계""}
+4. POST /api/signup {""email"": ""pw_max@test.com"", ""password"": ""Passw0rd123456789012"", ""name"": ""최대경계""}","r_short.status eq 422
+r_short.json.code eq INVALID_PASSWORD
+r_long.status eq 422
+r_long.json.code eq INVALID_PASSWORD
+r_min.status eq 201
+r_max.status eq 201",assert 6개 통과,medium,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=medium",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-AUTH-03,REQ-AUTH-03,validation,이름 길이 유효성 및 중복 이메일 검사,-,"{""email"": ""name_empty@test.com"", ""password"": ""Password123!"", ""name"": """"}
+{""email"": ""name_long@test.com"", ""password"": ""Password123!"", ""name"": ""일이삼사오육칠팔구십…
+{""email"": ""buyer1@test.com"", ""password"": ""Password123!"", ""name"": ""중복회원""}","1. POST /api/signup {""email"": ""name_empty@test.com"", ""password"": ""Password123!"", ""name"": """"}
+2. POST /api/signup {""email"": ""name_long@test.com"", ""password"": ""Password123!"", ""name"": ""일이삼사오육칠팔구십…
+3. POST /api/signup {""email"": ""buyer1@test.com"", ""password"": ""Password123!"", ""name"": ""중복회원""}","r_empty.status eq 422
+r_empty.json.code eq INVALID_NAME
+r_long.status eq 422
+r_long.json.code eq INVALID_NAME
+r_duplicate.status eq 409
+r_duplicate.json.code eq EMAIL_TAKEN",assert 6개 통과,medium,중간,API,Y,AI_WITH_HUMAN_REVIEW,필수,관련 결함 미탐 이력: ['M028']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0,코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-AUTH-04,REQ-AUTH-04,auth,로그인 성공 및 Bearer 토큰 인증 확인,-,"{""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}
+계정 buyer1@test.com","1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}
+2. buyer1@test.com 로그인
+3. GET /api/cart","login_res.status eq 200
+cart_res.status eq 200",assert 2개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=high",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-AUTH-05,REQ-AUTH-05,auth,로그인 실패 5회 초과 시 계정 잠금 (ACCOUNT_LOCKED),-,"{""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+{""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+{""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+{""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+{""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+{""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+6. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","f1.status eq 401
+f1.json.code eq INVALID_CREDENTIALS
+f2.status eq 401
+f3.status eq 401
+f4.status eq 401
+f5.status eq 401
+f6.status eq 423
+f6.json.code eq ACCOUNT_LOCKED",assert 8개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=high",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-CART-03,REQ-CART-03,boundary,"장바구니 금액 및 배송비 계산 검증 (빈 장바구니, 30,000원 미만, 30,000원 이상)",buyer1@test.com 로그인,"계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 3}
+{""product_id"": 5, ""qty"": 2}","1. GET /api/cart
+2. POST /api/cart/items {""product_id"": 1, ""qty"": 3}
+3. GET /api/cart
+4. POST /api/cart/items {""product_id"": 5, ""qty"": 2}
+5. GET /api/cart","r_empty.json.subtotal eq 0
+r_empty.json.shipping_fee eq 0
+r_empty.json.total eq 0
+r_under30k.json.subtotal eq 27000
+r_under30k.json.shipping_fee eq 3000
+r_under30k.json.total eq 30000
+r_over30k.json.subtotal eq 32600
+r_over30k.json.shipping_fee eq 0
+r_over30k.json.total eq 32600",assert 9개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,심각 결함 미탐 이력: ['M006']; 관련 결함 미탐 이력: ['M006']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0,코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-NET-02,REQ-NET-02,network,택배사 응답 지연 시 2초 이내 타임아웃(504 CARRIER_TIMEOUT) 반환,-,-,"1. 택배사 응답 설정 delay=1.6 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.json.code eq CARRIER_TIMEOUT
+r.elapsed lte 2.0",assert 3개 통과,medium,중간,API+환경 조작,Y,AI_WITH_HUMAN_REVIEW,필수,테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-NET-03,REQ-NET-03,network,택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 (500 금지),-,-,"1. 택배사 응답 설정 delay=0 fail=True
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 503
+r.json.code eq CARRIER_UNAVAILABLE
+r.status ne 500",assert 3개 통과,medium,중간,API+환경 조작,Y,AI_WITH_HUMAN_REVIEW,필수,테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-ORD-01,REQ-ORD-01,payment,"주문 생성 및 결제 승인, 장바구니 비움 처리 확인","buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 1}
+{}","1. POST /api/orders {}
+2. GET /api/cart","order_res.status eq 201
+order_res.json.status eq PAID
+order_res.json.payment.status eq APPROVED
+order_res.json.payment.amount eq 12000
+cart_res.json.items len_eq 0",assert 5개 통과,critical,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=False, 영향도=critical",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-ORD-03,REQ-ORD-03,data_integrity,주문 완료 시 주문 수량만큼 상품 재고 차감 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 4, ""qty"": 5}
+POST /api/orders {}","계정 buyer1@test.com
+{""product_id"": 4, ""qty"": 5}
+{}","1. GET /api/products ?{""q"": ""돼지 삼겹살""}",r_prod.json.items.0.stock eq 15,assert 1개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H08'],코드 Assertion,API 응답 본문,5,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-PAY-01,REQ-PAY-01 REQ-STAT-02,payment,고객 주문 취소 시 환불 처리 및 재고 복구 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 2}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 2}
+{}","1. POST /api/orders {}
+2. POST /api/orders/{{order_res.json.id}}/cancel
+3. GET /api/products ?{""q"": ""사과""}","cancel_res.status eq 200
+cancel_res.json.status eq CANCELED
+cancel_res.json.payment.status eq REFUNDED
+cancel_res.json.refund_amount eq {{order_res.json.total}}
+prod_res.json.items.0.stock eq 50",assert 5개 통과,critical,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=False, 영향도=critical; 반복 판정 일관성 0.667 < 0.9",코드 Assertion,API 응답 본문,5,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-SESS-01,REQ-SESS-01,session,세션 유효시간 만료(1800초 경과) 시 401 SESSION_EXPIRED,buyer1@test.com 로그인,계정 buyer1@test.com,"1. 서버 시계 1801초 앞으로
+2. GET /api/cart","r.status eq 401
+r.json.code eq SESSION_EXPIRED",assert 2개 통과,high,높음,API+환경 조작,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=high",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-SESS-02,REQ-SESS-02,session,로그아웃 후 기존 토큰으로 요청 시 401 응답,buyer1@test.com 로그인,계정 buyer1@test.com,"1. POST /api/logout
+2. GET /api/cart","r_logout.status eq 200
+r_after.status eq 401",assert 2개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,"보안 관련=True, 영향도=high",코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-SRCH-02,REQ-SRCH-02,search,상품 카테고리 및 가격 경계값 동시 필터링,-,-,"1. GET /api/products ?{""category"": ""meat"", ""min_price"": 12000, ""max_price"": 15000}","r.status eq 200
+r.json.items len_eq 2
+r.json.items[*].category all eq meat
+r.json.items[*].price all gte 12000
+r.json.items[*].price all lte 15000",assert 5개 통과,medium,중간,API,Y,AI_WITH_HUMAN_REVIEW,필수,관련 결함 미탐 이력: ['H10']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0,코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-STAT-01,REQ-STAT-01,state_transition,관리자 주문 상태 순차 전이 및 건너뛰기/역방향 방지 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 1}
+{}
+계정 admin@test.com
+{""status"": ""SHIPPING""}
+{""status"": ""PREPARING""}
+{""status"": ""SHIPPING""}
+{""status"": ""PREPARING""}
+{""status"": ""DELIVERED""}","1. POST /api/orders {}
+2. admin@test.com 로그인
+3. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""SHIPPING""}
+4. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""PREPARING""}
+5. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""SHIPPING""}
+6. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""PREPARING""}
+7. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""DELIVERED""}","r_skip.status eq 409
+r_skip.json.code eq INVALID_TRANSITION
+r_prep.status eq 200
+r_ship.status eq 200
+r_reverse.status eq 409
+r_reverse.json.code eq INVALID_TRANSITION
+r_deliv.status eq 200",assert 7개 통과,high,높음,API,Y,AI_WITH_HUMAN_REVIEW,필수,체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0,코드 Assertion,API 응답 본문,3,AI PASS / 사람 HUMAN_REVIEW_PENDING,
+TC-AUTH-01,REQ-AUTH-01,validation,회원가입 성공 및 이메일 형식 유효성 검사,-,"{""email"": ""invalid-email-format"", ""password"": ""Password123!"", ""name"": ""홍길동""}
+{""email"": ""newuser@test.com"", ""password"": ""Password123!"", ""name"": ""홍길동""}","1. POST /api/signup {""email"": ""invalid-email-format"", ""password"": ""Password123!"", ""name"": ""홍길동""}
+2. POST /api/signup {""email"": ""newuser@test.com"", ""password"": ""Password123!"", ""name"": ""홍길동""}","r_invalid.status eq 422
+r_invalid.json.code eq INVALID_EMAIL
+r_valid.status eq 201",assert 3개 통과,medium,중간,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-CART-01,REQ-CART-01,boundary,장바구니 담기 수량 유효성(1~10) 경계값 검사,buyer1@test.com 로그인,"계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 0}
+{""product_id"": 1, ""qty"": 11}
+{""product_id"": 1, ""qty"": 10}","1. POST /api/cart/items {""product_id"": 1, ""qty"": 0}
+2. POST /api/cart/items {""product_id"": 1, ""qty"": 11}
+3. POST /api/cart/items {""product_id"": 1, ""qty"": 10}","r_zero.status eq 422
+r_zero.json.code eq INVALID_QTY
+r_eleven.status eq 422
+r_eleven.json.code eq INVALID_QTY
+r_ten.status eq 200",assert 5개 통과,medium,중간,API,Y,AI_WITH_SAMPLING,표본,L1 후보 기준 미충족 — 미탐률 95% 상한: 관련 결함 2개·미탐 0 → 상한 0.7764 ≤ 0.01; 요구사항 커버리지: 0.97 ≥ 1.0,코드 Assertion,API 응답 본문,3,AI PASS,
+TC-CART-02,REQ-CART-02,cart_order,품절 상품 담기 시 SOLD_OUT 및 재고 초과 시 INSUFFICIENT_STOCK 검사,buyer1@test.com 로그인,"계정 buyer1@test.com
+{""product_id"": 6, ""qty"": 1}
+{""product_id"": 3, ""qty"": 10}
+{""product_id"": 3, ""qty"": 1}","1. POST /api/cart/items {""product_id"": 6, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 3, ""qty"": 10}
+3. POST /api/cart/items {""product_id"": 3, ""qty"": 1}","r_soldout.status eq 409
+r_soldout.json.code eq SOLD_OUT
+r_first_add.status eq 200
+r_excess.status eq 409
+r_excess.json.code eq INSUFFICIENT_STOCK",assert 5개 통과,medium,중간,API,Y,AI_WITH_SAMPLING,표본,L1 후보 기준 미충족 — 미탐률 95% 상한: 관련 결함 3개·미탐 0 → 상한 0.6316 ≤ 0.01; 요구사항 커버리지: 0.97 ≥ 1.0,코드 Assertion,API 응답 본문,3,AI PASS,
+TC-ENV-01,REQ-ENV-01,browser_env,"다양한 브라우저 엔진(Chromium, Firefox, WebKit) 결제 버튼 노출 및 문구 호환성 검증",-,-,"1. 브라우저(chromium) /shop 열기
+2. 브라우저(firefox) /shop 열기
+3. 브라우저(webkit) /shop 열기","pg_chr.testids.pay-button eq 결제하기
+pg_ff.testids.pay-button eq 결제하기
+pg_wk.testids.pay-button eq 결제하기",assert 3개 통과,medium,중간,UI/브라우저,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,스크린샷·화면 텍스트,3,AI PASS,
+TC-NET-01,REQ-NET-01,validation,우편번호 유효성 검사 (숫자 5자리 경계값 검증),-,-,"1. GET /api/shipping/estimate ?{""zip"": ""1234""}
+2. GET /api/shipping/estimate ?{""zip"": ""123456""}
+3. GET /api/shipping/estimate ?{""zip"": ""abcde""}
+4. GET /api/shipping/estimate ?{""zip"": ""12345""}","r_4digit.status eq 422
+r_4digit.json.code eq INVALID_ZIP
+r_6digit.status eq 422
+r_6digit.json.code eq INVALID_ZIP
+r_alpha.status eq 422
+r_alpha.json.code eq INVALID_ZIP
+r_valid.status eq 200",assert 7개 통과,low,낮음,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-ORD-02,REQ-ORD-02,calculation,쿠폰 할인 금액 계산 및 최대 5000원 제한 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 2}
+POST /api/cart/items {""product_id"": 3, ""qty"": 2}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 2}
+{""coupon_code"": ""WELCOME10""}
+{""product_id"": 3, ""qty"": 2}
+{""coupon_code"": ""WELCOME10""}","1. POST /api/orders {""coupon_code"": ""WELCOME10""}
+2. POST /api/orders {""coupon_code"": ""WELCOME10""}","order1.status eq 201
+order1.json.discount eq 1800
+order1.json.total eq 19200
+order2.status eq 201
+order2.json.discount eq 5000
+order2.json.total eq 59000",assert 6개 통과,high,높음,API,Y,AI_WITH_SAMPLING,표본,비즈니스 영향 높음; 운영 유출 시 복구 어려움,코드 Assertion,API 응답 본문,3,AI PASS,
+TC-ORD-04,REQ-ORD-04,duplicate_request,동일 회원의 동일 idempotency_key 중복 주문 시 기존 주문 반환,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 1}
+{""idempotency_key"": ""unique-idem-key-1234""}
+{""idempotency_key"": ""unique-idem-key-1234""}","1. POST /api/orders {""idempotency_key"": ""unique-idem-key-1234""}
+2. POST /api/orders {""idempotency_key"": ""unique-idem-key-1234""}","o1.status eq 201
+o2.status in [200, 201]
+o2.json.id eq {{o1.json.id}}",assert 3개 통과,high,높음,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움,코드 Assertion,API 응답 본문,3,AI PASS,
+TC-ORD-05,REQ-ORD-05,cart_order,빈 장바구니 주문 시 409 CART_EMPTY 응답,buyer1@test.com 로그인,"계정 buyer1@test.com
+{}",1. POST /api/orders {},"r.status eq 409
+r.json.code eq CART_EMPTY",assert 2개 통과,low,낮음,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-SRCH-01,REQ-SRCH-01,search,상품 검색어(q) 포함 상품 조회,-,-,"1. GET /api/products ?{""q"": ""사과""}","r.status eq 200
+r.json.items len_eq 1
+r.json.items.0.name eq 사과 1kg",assert 3개 통과,medium,중간,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-SRCH-03,REQ-SRCH-03,search,상품 정렬 옵션 및 허용되지 않은 정렬값 422 검사,-,-,"1. GET /api/products ?{""sort"": ""price_asc""}
+2. GET /api/products ?{""sort"": ""price_desc""}
+3. GET /api/products ?{""sort"": ""invalid_sort""}","r_asc.status eq 200
+r_asc.json.items[*].price sorted asc
+r_desc.status eq 200
+r_desc.json.items[*].price sorted desc
+r_invalid.status eq 422",assert 5개 통과,medium,중간,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-SRCH-04,REQ-SRCH-04,search,재고 0 상품의 sold_out: true 표시 검증,-,-,1. GET /api/products,"r.status eq 200
+r.json.items.5.sold_out eq true",assert 2개 통과,low,낮음,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회),코드 Assertion,API 응답 본문,3,AI PASS,
+TC-STAT-02,REQ-STAT-02,state_transition,배송중(SHIPPING) 이후 주문에 대한 고객 취소 시 409 INVALID_STATUS 검증,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+POST /api/admin/orders/{{o.json.id}}/status {""status"": ""PREPARING""}
+POST /api/admin/orders/{{o.json.id}}/status {""status"": ""SHIPPING""}","계정 buyer1@test.com
+{""product_id"": 1, ""qty"": 1}
+{}
+계정 admin@test.com
+{""status"": ""PREPARING""}
+{""status"": ""SHIPPING""}","1. POST /api/orders {}
+2. admin@test.com 로그인
+3. POST /api/orders/{{o.json.id}}/cancel","r_cancel.status eq 409
+r_cancel.json.code eq INVALID_STATUS",assert 2개 통과,high,높음,API,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회); 비즈니스 영향 높음,코드 Assertion,API 응답 본문,3,AI PASS,
+TC-UI-01,REQ-UI-01,ui_text,화면 제목 및 결제 버튼 텍스트 정확도 검증,-,-,1. 브라우저(chromium) /shop 열기,"pg.testids.title eq 미니샵
+pg.testids.pay-button eq 결제하기",assert 2개 통과,low,낮음,UI/브라우저,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,스크린샷·화면 텍스트,3,AI PASS,
+TC-UI-02,REQ-UI-02,ui_text,하단 고객센터 번호 표시 검증,-,-,1. 브라우저(chromium) /shop 열기,pg.testids.footer contains 고객센터 1588-0000,assert 1개 통과,low,낮음,UI/브라우저,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회),코드 Assertion,스크린샷·화면 텍스트,3,AI PASS,
+TC-UI-03,REQ-UI-03,ui_text,품절 상품에 대한 (품절) 문구 표시 검증,-,-,1. 브라우저(chromium) /shop 열기,pg.testids.product-6 contains (품절),assert 1개 통과,low,낮음,UI/브라우저,Y,AI_WITH_SAMPLING,표본,신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),코드 Assertion,스크린샷·화면 텍스트,3,AI PASS,

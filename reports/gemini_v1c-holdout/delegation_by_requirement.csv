@@ -1,0 +1,34 @@
+﻿requirement_id,level,level_name,tests,related_faults,related_detected,related_missed,systematic_false_pass,reasons,constraints
+REQ-ACL-01,3,AI_WITH_HUMAN_REVIEW,TC-ACL-01,1,1,,,"가장 보수적인 테스트 TC-ACL-01: 보안 관련=True, 영향도=critical",관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-ACL-02,3,AI_WITH_HUMAN_REVIEW,TC-ACL-02,1,1,,,"가장 보수적인 테스트 TC-ACL-02: 보안 관련=True, 영향도=critical",관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-ACL-03,3,AI_WITH_HUMAN_REVIEW,TC-ACL-03,0,0,,,"가장 보수적인 테스트 TC-ACL-03: 보안 관련=True, 영향도=high",관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-AUTH-01,2,AI_WITH_SAMPLING,TC-AUTH-01,0,0,,,가장 보수적인 테스트 TC-AUTH-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-AUTH-02,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-02,2,1,M021,M021,"가장 보수적인 테스트 TC-AUTH-02: 보안 관련=True, 영향도=medium; 관련 결함 미탐 이력: ['M021']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M021/REQ-AUTH-02 일관성 1.0·정확성 0.0",체계적 False PASS: M021
+REQ-AUTH-03,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-03,1,0,M028,M028,가장 보수적인 테스트 TC-AUTH-03: 관련 결함 미탐 이력: ['M028']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0,관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: M028
+REQ-AUTH-04,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-04,0,0,,,"가장 보수적인 테스트 TC-AUTH-04: 보안 관련=True, 영향도=high",관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-AUTH-05,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-05,3,3,,,"가장 보수적인 테스트 TC-AUTH-05: 보안 관련=True, 영향도=high",
+REQ-CART-01,3,AI_WITH_HUMAN_REVIEW,TC-CART-01,2,0,M054 M057,M054 M057,"가장 보수적인 테스트 TC-CART-01: 관련 결함 미탐 이력: ['M054', 'M057']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M057/REQ-CART-01 일관성 1.0·정확성 0.0","체계적 False PASS: M054, M057"
+REQ-CART-02,3,AI_WITH_HUMAN_REVIEW,TC-CART-02,3,2,M057,,가장 보수적인 테스트 TC-CART-02: 관련 결함 미탐 이력: ['M057'],
+REQ-CART-03,3,AI_WITH_HUMAN_REVIEW,TC-CART-03,5,4,M006,M006,가장 보수적인 테스트 TC-CART-03: 심각 결함 미탐 이력: ['M006']; 관련 결함 미탐 이력: ['M006']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0,체계적 False PASS: M006
+REQ-ENV-01,2,AI_WITH_SAMPLING,TC-ENV-01,0,0,,,가장 보수적인 테스트 TC-ENV-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-NET-01,2,AI_WITH_SAMPLING,TC-NET-01,0,0,,,가장 보수적인 테스트 TC-NET-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-NET-02,3,AI_WITH_HUMAN_REVIEW,TC-NET-02,2,2,,,가장 보수적인 테스트 TC-NET-02: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),
+REQ-NET-03,3,AI_WITH_HUMAN_REVIEW,TC-NET-03,1,1,,,가장 보수적인 테스트 TC-NET-03: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-ORD-01,3,AI_WITH_HUMAN_REVIEW,TC-ORD-01,3,3,,,"가장 보수적인 테스트 TC-ORD-01: 보안 관련=False, 영향도=critical",
+REQ-ORD-02,3,AI_WITH_HUMAN_REVIEW,TC-ORD-02,3,3,,M047 M068,가장 보수적인 테스트 TC-ORD-02: 체계적 False PASS(반복 전부 PASS인데 실제 결함): M068/REQ-ORD-02 일관성 1.0·정확성 0.0,"체계적 False PASS: M047, M068"
+REQ-ORD-03,3,AI_WITH_HUMAN_REVIEW,TC-ORD-03,2,2,,,가장 보수적인 테스트 TC-ORD-03: 심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H08'],
+REQ-ORD-04,3,AI_WITH_HUMAN_REVIEW,TC-ORD-04,1,0,H05,H05,가장 보수적인 테스트 TC-ORD-04: 심각 결함 미탐 이력: ['H05']; 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심; 관련 결함 미탐 이력: ['H05']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H05/REQ-ORD-04 일관성 1.0·정확성 0.0,관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: H05
+REQ-ORD-05,2,AI_WITH_SAMPLING,TC-ORD-05,0,0,,,가장 보수적인 테스트 TC-ORD-05: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-PAY-01,3,AI_WITH_HUMAN_REVIEW,TC-PAY-01,1,0,H04,H04,"가장 보수적인 테스트 TC-PAY-01: 보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['H04']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H04']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H04/REQ-PAY-01 일관성 1.0·정확성 0.0",관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: H04
+REQ-SESS-01,3,AI_WITH_HUMAN_REVIEW,TC-SESS-01,0,0,,,"가장 보수적인 테스트 TC-SESS-01: 보안 관련=True, 영향도=high",관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SESS-02,3,AI_WITH_HUMAN_REVIEW,TC-SESS-02,1,1,,,"가장 보수적인 테스트 TC-SESS-02: 보안 관련=True, 영향도=high",관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-01,2,AI_WITH_SAMPLING,TC-SRCH-01,0,0,,,가장 보수적인 테스트 TC-SRCH-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-02,3,AI_WITH_HUMAN_REVIEW,TC-SRCH-02,3,2,H10,H10,가장 보수적인 테스트 TC-SRCH-02: 관련 결함 미탐 이력: ['H10']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0,체계적 False PASS: H10
+REQ-SRCH-03,2,AI_WITH_SAMPLING,TC-SRCH-03,0,0,,,가장 보수적인 테스트 TC-SRCH-03: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-04,2,AI_WITH_SAMPLING,TC-SRCH-04,1,1,,,가장 보수적인 테스트 TC-SRCH-04: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-STAT-01,3,AI_WITH_HUMAN_REVIEW,TC-STAT-01,1,1,,H02,가장 보수적인 테스트 TC-STAT-01: 체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0,관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: H02
+REQ-STAT-02,2,AI_WITH_SAMPLING,TC-STAT-02,0,0,,,가장 보수적인 테스트 TC-STAT-02: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회); 비즈니스 영향 높음,관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UI-01,2,AI_WITH_SAMPLING,TC-UI-01,0,0,,,가장 보수적인 테스트 TC-UI-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UI-02,2,AI_WITH_SAMPLING,TC-UI-02,1,1,,,가장 보수적인 테스트 TC-UI-02: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UI-03,2,AI_WITH_SAMPLING,TC-UI-03,0,0,,,가장 보수적인 테스트 TC-UI-03: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UX-01,4,HUMAN_REQUIRED,,0,0,,,이 요구사항을 다루는 AI 테스트 없음 → 근거 없음,관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족

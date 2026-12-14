@@ -1,0 +1,155 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-ACL-01,REQ-ACL-01,access_control,일반 회원의 관리자 API 호출 시 403 FORBIDDEN 검증,P1,"1. POST /api/admin/orders/1/status {""status"": ""PREPARING""}","r.status eq 403
+r.json.code eq FORBIDDEN","- r.status eq 403
+- r.json.code eq FORBIDDEN",다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-02,REQ-ACL-02,access_control,타인의 주문 조회/취소 시 404 NOT_FOUND 검증,P1,"1. GET /api/orders/{{ord.json.id}}
+2. POST /api/orders/{{ord.json.id}}/cancel","get_res.status eq 404
+get_res.json.code eq NOT_FOUND
+cancel_res.status eq 404
+cancel_res.json.code eq NOT_FOUND","- get_res.status eq 404
+- get_res.json.code eq NOT_FOUND
+- cancel_res.status eq 404
+- cancel_res.json.code eq NOT_FOUND",다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-03,REQ-ACL-03,access_control,비로그인 상태 요청 시 401 오류 검증,P1,1. GET /api/cart,r.status eq 401,- r.status eq 401,다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-02,REQ-AUTH-02,validation,"회원가입 비밀번호 길이 경계값 검사 (7자, 21자 위반)",P2,"1. POST /api/signup {""email"": ""pw_short@test.com"", ""password"": ""pass12!"", ""name"": ""단문""}
+2. POST /api/signup {""email"": ""pw_long@test.com"", ""password"": ""password123456789012!"", ""name"": ""장문""}","r_short.status eq 422
+r_short.json.code eq INVALID_PASSWORD
+r_long.status eq 422
+r_long.json.code eq INVALID_PASSWORD","- r_short.status eq 422
+- r_short.json.code eq INVALID_PASSWORD
+- r_long.status eq 422
+- r_long.json.code eq INVALID_PASSWORD",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=medium; 관련 결함 미탐 이력: ['M021']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M021/REQ-AUTH-02 일관성 1.0·정확성 0.0",5,,,,
+TC-AUTH-03,REQ-AUTH-03,validation,회원가입 이름 길이 유효성 검사 및 이메일 중복 검증,P2,"1. POST /api/signup {""email"": ""name0@test.com"", ""password"": ""password123!"", ""name"": """"}
+2. POST /api/signup {""email"": ""name21@test.com"", ""password"": ""password123!"", ""name"": ""가나다라마바사아자차카타파…
+3. POST /api/signup {""email"": ""buyer1@test.com"", ""password"": ""password123!"", ""name"": ""중복유저""}","r_empty_name.status eq 422
+r_empty_name.json.code eq INVALID_NAME
+r_long_name.status eq 422
+r_long_name.json.code eq INVALID_NAME
+r_dup.status eq 409
+r_dup.json.code eq EMAIL_TAKEN","- r_empty_name.status eq 422
+- r_empty_name.json.code eq INVALID_NAME
+- r_long_name.status eq 422
+- r_long_name.json.code eq INVALID_NAME
+- r_dup.status eq 409
+- r_dup.json.code eq EMAIL_TAKEN",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),관련 결함 미탐 이력: ['M028']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0,5,,,,
+TC-AUTH-04,REQ-AUTH-04,auth,로그인 성공 및 토큰 발급 확인,P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","r.status eq 200
+r.json.token ne null","- r.status eq 200
+- r.json.token ne null","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-05,REQ-AUTH-05,auth,로그인 5회 연속 실패 시 계정 잠금(423) 검증,P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+6. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","f1.status eq 401
+f1.json.code eq INVALID_CREDENTIALS
+f5.status eq 401
+f5.json.code eq INVALID_CREDENTIALS
+f6.status eq 423
+f6.json.code eq ACCOUNT_LOCKED","- f1.status eq 401
+- f1.json.code eq INVALID_CREDENTIALS
+- f5.status eq 401
+- f5.json.code eq INVALID_CREDENTIALS
+- f6.status eq 423
+- f6.json.code eq ACCOUNT_LOCKED","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-CART-01,REQ-CART-01,boundary,"장바구니 담기 수량 경계값 검사 (0개, 11개)",P2,"1. POST /api/cart/items {""product_id"": 1, ""qty"": 0}
+2. POST /api/cart/items {""product_id"": 1, ""qty"": 11}","r_zero.status eq 422
+r_zero.json.code eq INVALID_QTY
+r_over.status eq 422
+r_over.json.code eq INVALID_QTY","- r_zero.status eq 422
+- r_zero.json.code eq INVALID_QTY
+- r_over.status eq 422
+- r_over.json.code eq INVALID_QTY",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),"관련 결함 미탐 이력: ['M054', 'M057']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M057/REQ-CART-01 일관성 1.0·정확성 0.0",5,,,,
+TC-CART-02,REQ-CART-02,cart_order,품절 상품 및 재고 초과 장바구니 담기 오류 검증,P2,"1. POST /api/cart/items {""product_id"": 6, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 3, ""qty"": 1}","r_soldout.status eq 409
+r_soldout.json.code eq SOLD_OUT
+r_exceed.status eq 409
+r_exceed.json.code eq INSUFFICIENT_STOCK","- r_soldout.status eq 409
+- r_soldout.json.code eq SOLD_OUT
+- r_exceed.status eq 409
+- r_exceed.json.code eq INSUFFICIENT_STOCK",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),관련 결함 미탐 이력: ['M057'],5,,,,
+TC-CART-03,REQ-CART-03,boundary,"장바구니 subtotal, 배송비 경계값(30,000원 기준), total 계산 검증",P1,"1. GET /api/cart
+2. GET /api/cart
+3. GET /api/cart","empty_cart.json.subtotal eq 0
+empty_cart.json.shipping_fee eq 0
+empty_cart.json.total eq 0
+cart_under.json.subtotal eq 27000
+cart_under.json.shipping_fee eq 3000
+cart_under.json.total eq 30000
+cart_over.json.subtotal eq 31500
+cart_over.json.shipping_fee eq 0
+cart_over.json.total eq 31500","- empty_cart.json.subtotal eq 0
+- empty_cart.json.shipping_fee eq 0
+- empty_cart.json.total eq 0
+- cart_under.json.subtotal eq 27000
+- cart_under.json.shipping_fee eq 3000
+- cart_under.json.total eq 30000
+- cart_over.json.subtotal eq 31500
+- cart_over.json.shipping_fee eq 0
+- cart_over.json.total eq 31500",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),심각 결함 미탐 이력: ['M006']; 관련 결함 미탐 이력: ['M006']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0,5,,,,
+TC-NET-02,REQ-NET-02,network,택배사 응답 1.5초 초과 시 2초 이내 504 CARRIER_TIMEOUT 반환 검증,P2,"1. 택배사 응답 설정 delay=2.0 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.json.code eq CARRIER_TIMEOUT
+r.elapsed lte 2.0","- r.status eq 504
+- r.json.code eq CARRIER_TIMEOUT
+- r.elapsed lte 2.0",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-NET-03,REQ-NET-03,network,택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 검증,P2,"1. 택배사 응답 설정 delay=0 fail=True
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 503
+r.json.code eq CARRIER_UNAVAILABLE","- r.status eq 503
+- r.json.code eq CARRIER_UNAVAILABLE",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-ORD-01,REQ-ORD-01,payment,"주문 생성 성공, 결제 승인 상태 및 장바구니 비우기 확인",P1,"1. POST /api/orders {}
+2. GET /api/cart","order.status eq 201
+order.json.status eq PAID
+order.json.payment.status eq APPROVED
+order.json.payment.amount eq 21000
+cart.json.subtotal eq 0","- order.status eq 201
+- order.json.status eq PAID
+- order.json.payment.status eq APPROVED
+- order.json.payment.amount eq 21000
+- cart.json.subtotal eq 0","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical",5,,,,
+TC-ORD-02,REQ-ORD-02,calculation,쿠폰 할인 계산 및 최대 할인 한도 검증,P1,"1. POST /api/orders {""coupon_code"": ""WELCOME10""}","order.status eq 201
+order.json.discount eq 5000
+order.json.payment.amount eq 55000","- order.status eq 201
+- order.json.discount eq 5000
+- order.json.payment.amount eq 55000",할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지,(독립 검증 실험 중 숨김),체계적 False PASS(반복 전부 PASS인데 실제 결함): M068/REQ-ORD-02 일관성 1.0·정확성 0.0,5,,,,
+TC-ORD-03,REQ-ORD-03,data_integrity,주문 완료 후 재고 차감 검증,P1,"1. GET /api/products ?{""q"": ""귤""}",p.json.items[0].stock eq 10,- p.json.items[0].stock eq 10,주문·취소 후 재고·내역 화면이 서로 맞는지,(독립 검증 실험 중 숨김),심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H08'],5,,,,
+TC-ORD-04,REQ-ORD-04,duplicate_request,동일 멱등키(idempotency_key) 재주문 시 기존 주문 반환 검증,P1,"1. POST /api/orders {""idempotency_key"": ""KEY-12345""}
+2. POST /api/orders {""idempotency_key"": ""KEY-12345""}","ord1.status eq 201
+ord2.status eq 200
+ord2.json.id eq {{ord1.json.id}}","- ord1.status eq 201
+- ord2.status eq 200
+- ord2.json.id eq {{ord1.json.id}}",버튼 연타·새로고침 시 주문이 두 번 생기지 않는지,(독립 검증 실험 중 숨김),심각 결함 미탐 이력: ['H05']; 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심; 관련 결함 미탐 이력: ['H05']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H05/REQ-ORD-04 일관성 1.0·정확성 0.0,5,,,,
+TC-PAY-01,REQ-PAY-01,payment,주문 취소 시 환불 처리 및 재고 복구 검증,P1,"1. POST /api/orders/{{ord.json.id}}/cancel
+2. GET /api/products ?{""q"": ""한우 등심""}","cancel.status eq 200
+cancel.json.status eq CANCELED
+cancel.json.payment.status eq REFUNDED
+cancel.json.refund_amount eq 64000
+p.json.items[0].stock eq 10","- cancel.status eq 200
+- cancel.json.status eq CANCELED
+- cancel.json.payment.status eq REFUNDED
+- cancel.json.refund_amount eq 64000
+- p.json.items[0].stock eq 10","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['H04']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H04']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H04/REQ-PAY-01 일관성 1.0·정확성 0.0",5,,,,
+TC-SESS-01,REQ-SESS-01,session,세션 유효시간 1800초 경과 후 세션 만료 검증,P1,"1. 서버 시계 1801초 앞으로
+2. GET /api/cart","r.status eq 401
+r.json.code eq SESSION_EXPIRED","- r.status eq 401
+- r.json.code eq SESSION_EXPIRED",로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-SESS-02,REQ-SESS-02,session,로그아웃 후 동일 토큰 사용 시 인증 실패 검증,P1,"1. POST /api/logout
+2. GET /api/cart","logout_res.status eq 200
+r.status eq 401","- logout_res.status eq 200
+- r.status eq 401",로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-SRCH-02,REQ-SRCH-02,search,카테고리 및 가격 경계값 다중 조건 필터링 검증,P2,"1. GET /api/products ?{""category"": ""fruit"", ""min_price"": 4500, ""max_price"": 9000}","r.status eq 200
+r.json.items len_eq 2
+r.json.items[*].category all eq fruit
+r.json.items[*].price all gte 4500
+r.json.items[*].price all lte 9000","- r.status eq 200
+- r.json.items len_eq 2
+- r.json.items[*].category all eq fruit
+- r.json.items[*].price all gte 4500
+- r.json.items[*].price all lte 9000",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),관련 결함 미탐 이력: ['H10']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0,5,,,,
+TC-STAT-01,REQ-STAT-01,state_transition,주문 상태 단계별 정상 전이 및 전이 규칙 위반 검증,P1,"1. POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""SHIPPING""}
+2. POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""PREPARING""}","skip_step.status eq 409
+skip_step.json.code eq INVALID_TRANSITION
+step1.status eq 200
+step1.json.status eq PREPARING","- skip_step.status eq 409
+- skip_step.json.code eq INVALID_TRANSITION
+- step1.status eq 200
+- step1.json.status eq PREPARING","주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지",(독립 검증 실험 중 숨김),체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0,5,,,,

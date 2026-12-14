@@ -1,0 +1,8 @@
+{
+ "blind": true,
+ "human_sample_ratio_of_L2": 0.1,
+ "seed": 20261214,
+ "mandatory": 18,
+ "sampled": 2,
+ "note": "필수 검증 대상은 목표 비율을 넘어도 제거하지 않는다(§10). 표본은 필수와 별도."
+}

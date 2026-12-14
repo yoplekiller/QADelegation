@@ -1,0 +1,6317 @@
+{
+ "evaluation": {
+  "label": "실측",
+  "is_mock": false,
+  "runs": [
+   "gemini_v1c-holdout"
+  ],
+  "plan": {
+   "planner": "llm",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "prompt_version": "v1",
+   "prompt_sha": "00377fa2a140",
+   "is_mock": false,
+   "input_tokens": 2798,
+   "output_tokens": 13273,
+   "cost_usd": 0.051872,
+   "latency_s": 65.24
+  },
+  "plan_sha256": "fdf0506d6305efb425da7f00c9c08df33e39455cec3db3a7c1b04649d22784bb",
+  "splits": [
+   "holdout"
+  ],
+  "repeats": 3,
+  "n_tests": 32,
+  "n_variants": 29,
+  "n_faults": 28,
+  "overall": {
+   "precision": 0.469,
+   "recall": 0.69,
+   "f1": 0.558,
+   "recall_ci95": [
+    0.585,
+    0.779
+   ],
+   "precision_ci95": [
+    0.394,
+    0.546
+   ],
+   "false_negative_rate": 0.31,
+   "false_positive_rate": 0.031,
+   "fpr_ci95": [
+    0.011,
+    0.088
+   ],
+   "fault_level_recall": 0.679,
+   "fault_level_ci95": [
+    0.493,
+    0.821
+   ],
+   "faults_detected": 19,
+   "faults_total": 28,
+   "tp_findings": 76,
+   "fp_findings": 86,
+   "fault_trials": 84,
+   "detected_trials": 58,
+   "requirement_coverage_planned": 0.97,
+   "requirement_coverage_executed": 0.97,
+   "uncovered_requirements": [
+    "REQ-UX-01"
+   ],
+   "execution_rate": 0.983,
+   "status_counts": {
+    "PASS": 2574,
+    "FAIL": 162,
+    "BLOCKED": 48
+   },
+   "verdict_consistency": 0.999,
+   "inconsistent_cases": [
+    "H08:TC-ORD-03",
+    "H08:TC-PAY-01"
+   ],
+   "evidence_agreement": 1.0,
+   "integrity_violations": 0,
+   "run_seconds": 681.5,
+   "mean_test_seconds": 0.183
+  },
+  "by_severity": {
+   "critical": {
+    "detected": 15,
+    "trials": 15,
+    "distinct_faults": 5,
+    "recall": 1.0,
+    "ci95": [
+     0.796,
+     1
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "high": {
+    "detected": 19,
+    "trials": 30,
+    "distinct_faults": 10,
+    "recall": 0.633,
+    "ci95": [
+     0.455,
+     0.781
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "low": {
+    "detected": 6,
+    "trials": 6,
+    "distinct_faults": 2,
+    "recall": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "medium": {
+    "detected": 18,
+    "trials": 33,
+    "distinct_faults": 11,
+    "recall": 0.545,
+    "ci95": [
+     0.38,
+     0.702
+    ],
+    "reliability": "ESTABLISHED"
+   }
+  },
+  "by_fault_area": {
+   "access_control": {
+    "detected": 6,
+    "trials": 6,
+    "distinct_faults": 2,
+    "recall": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "auth": {
+    "detected": 9,
+    "trials": 9,
+    "distinct_faults": 3,
+    "recall": 1.0,
+    "ci95": [
+     0.701,
+     1
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "boundary": {
+    "detected": 9,
+    "trials": 18,
+    "distinct_faults": 6,
+    "recall": 0.5,
+    "ci95": [
+     0.29,
+     0.71
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "cart_order": {
+    "detected": 6,
+    "trials": 6,
+    "distinct_faults": 2,
+    "recall": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "data_integrity": {
+    "detected": 1,
+    "trials": 3,
+    "distinct_faults": 1,
+    "recall": 0.333,
+    "ci95": [
+     0.061,
+     0.792
+    ],
+    "reliability": "RELIABILITY_NOT_ESTABLISHED"
+   },
+   "duplicate_request": {
+    "detected": 0,
+    "trials": 3,
+    "distinct_faults": 1,
+    "recall": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ],
+    "reliability": "RELIABILITY_NOT_ESTABLISHED"
+   },
+   "network": {
+    "detected": 6,
+    "trials": 6,
+    "distinct_faults": 2,
+    "recall": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "payment": {
+    "detected": 3,
+    "trials": 6,
+    "distinct_faults": 2,
+    "recall": 0.5,
+    "ci95": [
+     0.188,
+     0.812
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "search": {
+    "detected": 9,
+    "trials": 12,
+    "distinct_faults": 4,
+    "recall": 0.75,
+    "ci95": [
+     0.468,
+     0.911
+    ],
+    "reliability": "ESTABLISHED"
+   },
+   "session": {
+    "detected": 3,
+    "trials": 3,
+    "distinct_faults": 1,
+    "recall": 1.0,
+    "ci95": [
+     0.438,
+     1
+    ],
+    "reliability": "RELIABILITY_NOT_ESTABLISHED"
+   },
+   "ui_text": {
+    "detected": 3,
+    "trials": 3,
+    "distinct_faults": 1,
+    "recall": 1.0,
+    "ci95": [
+     0.438,
+     1
+    ],
+    "reliability": "RELIABILITY_NOT_ESTABLISHED"
+   },
+   "validation": {
+    "detected": 3,
+    "trials": 9,
+    "distinct_faults": 3,
+    "recall": 0.333,
+    "ci95": [
+     0.121,
+     0.646
+    ],
+    "reliability": "ESTABLISHED"
+   }
+  },
+  "by_split": {
+   "holdout": {
+    "detected": 58,
+    "trials": 84,
+    "distinct_faults": 28,
+    "recall": 0.69,
+    "ci95": [
+     0.585,
+     0.779
+    ],
+    "reliability": "ESTABLISHED"
+   }
+  },
+  "fpr_by_test_area": {
+   "access_control": {
+    "fail_on_clean": 0,
+    "executed": 9,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.299
+    ]
+   },
+   "auth": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "boundary": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "browser_env": {
+    "fail_on_clean": 0,
+    "executed": 3,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ]
+   },
+   "calculation": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "cart_order": {
+    "fail_on_clean": 0,
+    "executed": 9,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.299
+    ]
+   },
+   "data_integrity": {
+    "fail_on_clean": 0,
+    "executed": 3,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ]
+   },
+   "duplicate_request": {
+    "fail_on_clean": 3,
+    "executed": 3,
+    "fpr": 1.0,
+    "ci95": [
+     0.438,
+     1
+    ]
+   },
+   "network": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "payment": {
+    "fail_on_clean": 0,
+    "executed": 3,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ]
+   },
+   "search": {
+    "fail_on_clean": 0,
+    "executed": 12,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.243
+    ]
+   },
+   "session": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "state_transition": {
+    "fail_on_clean": 0,
+    "executed": 6,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "ui_text": {
+    "fail_on_clean": 0,
+    "executed": 9,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.299
+    ]
+   },
+   "validation": {
+    "fail_on_clean": 0,
+    "executed": 9,
+    "fpr": 0.0,
+    "ci95": [
+     0,
+     0.299
+    ]
+   }
+  },
+  "per_fault": {
+   "H01": {
+    "split": "holdout",
+    "type": "missing_ui_element",
+    "area": "ui_text",
+    "severity": "low",
+    "requirement_ids": [
+     "REQ-UI-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-UI-02"
+    ]
+   },
+   "H02": {
+    "split": "holdout",
+    "type": "missing_authorization",
+    "area": "access_control",
+    "severity": "critical",
+    "requirement_ids": [
+     "REQ-ACL-01",
+     "REQ-STAT-01"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-ACL-01"
+    ]
+   },
+   "H03": {
+    "split": "holdout",
+    "type": "missing_authorization",
+    "area": "access_control",
+    "severity": "critical",
+    "requirement_ids": [
+     "REQ-ACL-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-ACL-02"
+    ]
+   },
+   "H04": {
+    "split": "holdout",
+    "type": "data_inconsistency",
+    "area": "payment",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-PAY-01"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "H05": {
+    "split": "holdout",
+    "type": "duplicate_request",
+    "area": "duplicate_request",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-ORD-04"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "H06": {
+    "split": "holdout",
+    "type": "session_management",
+    "area": "session",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-SESS-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-SESS-02"
+    ]
+   },
+   "H07": {
+    "split": "holdout",
+    "type": "missing_exception_handling",
+    "area": "network",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-NET-02",
+     "REQ-NET-03"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-NET-02",
+     "TC-NET-03"
+    ]
+   },
+   "H08": {
+    "split": "holdout",
+    "type": "intermittent",
+    "area": "data_integrity",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-ORD-03"
+    ],
+    "detected": 1,
+    "trials": 3,
+    "rate": 0.333,
+    "by_tests": [
+     "TC-ORD-03"
+    ]
+   },
+   "H09": {
+    "split": "holdout",
+    "type": "requirement_mismatch",
+    "area": "validation",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-AUTH-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-AUTH-02"
+    ]
+   },
+   "H10": {
+    "split": "holdout",
+    "type": "wrong_filter",
+    "area": "search",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-SRCH-02"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M003": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "auth",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-AUTH-05"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-AUTH-05"
+    ]
+   },
+   "M006": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "boundary",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-CART-03"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M010": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "network",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-NET-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-NET-02"
+    ]
+   },
+   "M021": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "validation",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-AUTH-02"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M028": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "validation",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-AUTH-03"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M030": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "auth",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-AUTH-05"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-AUTH-05"
+    ]
+   },
+   "M034": {
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "area": "auth",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-AUTH-05"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-AUTH-05"
+    ]
+   },
+   "M035": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "search",
+    "severity": "low",
+    "requirement_ids": [
+     "REQ-SRCH-04"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-SRCH-04"
+    ]
+   },
+   "M038": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "search",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-SRCH-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-SRCH-02"
+    ]
+   },
+   "M039": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "search",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-SRCH-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-SRCH-02"
+    ]
+   },
+   "M047": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "boundary",
+    "severity": "critical",
+    "requirement_ids": [
+     "REQ-CART-03",
+     "REQ-ORD-01",
+     "REQ-ORD-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-CART-03",
+     "TC-ORD-01"
+    ]
+   },
+   "M049": {
+    "split": "holdout",
+    "type": "boundary",
+    "area": "boundary",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-CART-03"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-CART-03"
+    ]
+   },
+   "M051": {
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "area": "boundary",
+    "severity": "high",
+    "requirement_ids": [
+     "REQ-CART-03"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-CART-03"
+    ]
+   },
+   "M053": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "cart_order",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-CART-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-CART-02"
+    ]
+   },
+   "M054": {
+    "split": "holdout",
+    "type": "wrong_condition",
+    "area": "boundary",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-CART-01"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M057": {
+    "split": "holdout",
+    "type": "inverted_condition",
+    "area": "boundary",
+    "severity": "medium",
+    "requirement_ids": [
+     "REQ-CART-01",
+     "REQ-CART-02"
+    ],
+    "detected": 0,
+    "trials": 3,
+    "rate": 0.0,
+    "by_tests": []
+   },
+   "M061": {
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "area": "cart_order",
+    "severity": "critical",
+    "requirement_ids": [
+     "REQ-CART-02",
+     "REQ-CART-03",
+     "REQ-ORD-01",
+     "REQ-ORD-02",
+     "REQ-ORD-03"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-CART-02",
+     "TC-CART-03",
+     "TC-ORD-01",
+     "TC-ORD-02",
+     "TC-ORD-03"
+    ]
+   },
+   "M068": {
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "area": "payment",
+    "severity": "critical",
+    "requirement_ids": [
+     "REQ-ORD-01",
+     "REQ-ORD-02"
+    ],
+    "detected": 3,
+    "trials": 3,
+    "rate": 1.0,
+    "by_tests": [
+     "TC-ORD-01"
+    ]
+   }
+  },
+  "false_positives": [
+   {
+    "variant": "clean",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "clean",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "clean",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H01",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H01",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H01",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H02",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H02",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H02",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H03",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H03",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H03",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H04",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H04",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H04",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H05",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 409); ord2.json.id eq 1001 (실제 '<없음>')"
+   },
+   {
+    "variant": "H05",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 409); ord2.json.id eq 1001 (실제 '<없음>')"
+   },
+   {
+    "variant": "H05",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 409); ord2.json.id eq 1001 (실제 '<없음>')"
+   },
+   {
+    "variant": "H06",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H06",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H06",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H07",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H07",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H07",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H08",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H08",
+    "repeat": 0,
+    "test_id": "TC-PAY-01",
+    "kind": "fault_side_effect",
+    "reason": "p.json.items[0].stock eq 10 (실제 12)"
+   },
+   {
+    "variant": "H08",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H08",
+    "repeat": 1,
+    "test_id": "TC-PAY-01",
+    "kind": "fault_side_effect",
+    "reason": "p.json.items[0].stock eq 10 (실제 12)"
+   },
+   {
+    "variant": "H08",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H09",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H09",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H09",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H10",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H10",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "H10",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M003",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M003",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M003",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M006",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M006",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M006",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M010",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M010",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M010",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M021",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M021",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M021",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M028",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M028",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M028",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M030",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M030",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M030",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M034",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M034",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M034",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M035",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M035",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M035",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M038",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M038",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M038",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M039",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M039",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M039",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M047",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M047",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M047",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M049",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M049",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M049",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M051",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M051",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M051",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M054",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M054",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M054",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 0,
+    "test_id": "TC-PAY-01",
+    "kind": "fault_side_effect",
+    "reason": "cancel.json.refund_amount eq 64000 (실제 -61000)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 1,
+    "test_id": "TC-PAY-01",
+    "kind": "fault_side_effect",
+    "reason": "cancel.json.refund_amount eq 64000 (실제 -61000)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M061",
+    "repeat": 2,
+    "test_id": "TC-PAY-01",
+    "kind": "fault_side_effect",
+    "reason": "cancel.json.refund_amount eq 64000 (실제 -61000)"
+   },
+   {
+    "variant": "M068",
+    "repeat": 0,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M068",
+    "repeat": 1,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   },
+   {
+    "variant": "M068",
+    "repeat": 2,
+    "test_id": "TC-ORD-04",
+    "kind": "false_alarm",
+    "reason": "ord2.status eq 200 (실제 201)"
+   }
+  ],
+  "false_positive_breakdown": {
+   "false_alarm": 81,
+   "fault_side_effect": 5
+  },
+  "clean_failing_tests": [
+   "TC-ORD-04"
+  ],
+  "per_test_consistency": {
+   "TC-AUTH-01": 1.0,
+   "TC-AUTH-02": 1.0,
+   "TC-AUTH-03": 1.0,
+   "TC-AUTH-04": 1.0,
+   "TC-AUTH-05": 1.0,
+   "TC-SESS-01": 1.0,
+   "TC-SESS-02": 1.0,
+   "TC-SRCH-01": 1.0,
+   "TC-SRCH-02": 1.0,
+   "TC-SRCH-03": 1.0,
+   "TC-SRCH-04": 1.0,
+   "TC-CART-01": 1.0,
+   "TC-CART-02": 1.0,
+   "TC-CART-03": 1.0,
+   "TC-ORD-01": 1.0,
+   "TC-ORD-02": 1.0,
+   "TC-ORD-03": 0.667,
+   "TC-ORD-04": 1.0,
+   "TC-ORD-05": 1.0,
+   "TC-STAT-01": 1.0,
+   "TC-STAT-02": 1.0,
+   "TC-PAY-01": 0.667,
+   "TC-ACL-01": 1.0,
+   "TC-ACL-02": 1.0,
+   "TC-ACL-03": 1.0,
+   "TC-NET-01": 1.0,
+   "TC-NET-02": 1.0,
+   "TC-NET-03": 1.0,
+   "TC-UI-01": 1.0,
+   "TC-UI-02": 1.0,
+   "TC-UI-03": 1.0,
+   "TC-ENV-01": 1.0
+  },
+  "confidence_calibration": {
+   "n": 32,
+   "mean_conf_correct_expectation": 1.0,
+   "mean_conf_wrong_expectation": 1.0,
+   "n_wrong": 1
+  },
+  "llm": {
+   "calls": 1,
+   "input_tokens": 2798,
+   "output_tokens": 13273,
+   "cost_usd": 0.051872,
+   "cost_note": null
+  },
+  "fault_trials": [
+   {
+    "fault_id": "H01",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-UI-02"
+    ],
+    "severity": "low",
+    "area": "ui_text",
+    "split": "holdout",
+    "type": "missing_ui_element",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H01",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-UI-02"
+    ],
+    "severity": "low",
+    "area": "ui_text",
+    "split": "holdout",
+    "type": "missing_ui_element",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H01",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-UI-02"
+    ],
+    "severity": "low",
+    "area": "ui_text",
+    "split": "holdout",
+    "type": "missing_ui_element",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H02",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-01"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H02",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-01"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H02",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-01"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H03",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-02"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H03",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-02"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H03",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-ACL-02"
+    ],
+    "severity": "critical",
+    "area": "access_control",
+    "split": "holdout",
+    "type": "missing_authorization",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H04",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "payment",
+    "split": "holdout",
+    "type": "data_inconsistency",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H04",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "payment",
+    "split": "holdout",
+    "type": "data_inconsistency",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H04",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "payment",
+    "split": "holdout",
+    "type": "data_inconsistency",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H05",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "duplicate_request",
+    "split": "holdout",
+    "type": "duplicate_request",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H05",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "duplicate_request",
+    "split": "holdout",
+    "type": "duplicate_request",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H05",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "duplicate_request",
+    "split": "holdout",
+    "type": "duplicate_request",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H06",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-SESS-02"
+    ],
+    "severity": "high",
+    "area": "session",
+    "split": "holdout",
+    "type": "session_management",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H06",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-SESS-02"
+    ],
+    "severity": "high",
+    "area": "session",
+    "split": "holdout",
+    "type": "session_management",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H06",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-SESS-02"
+    ],
+    "severity": "high",
+    "area": "session",
+    "split": "holdout",
+    "type": "session_management",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H07",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02",
+     "TC-NET-03"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "missing_exception_handling",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H07",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02",
+     "TC-NET-03"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "missing_exception_handling",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H07",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02",
+     "TC-NET-03"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "missing_exception_handling",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H08",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "data_integrity",
+    "split": "holdout",
+    "type": "intermittent",
+    "intermittent": true
+   },
+   {
+    "fault_id": "H08",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-ORD-03"
+    ],
+    "severity": "high",
+    "area": "data_integrity",
+    "split": "holdout",
+    "type": "intermittent",
+    "intermittent": true
+   },
+   {
+    "fault_id": "H08",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "data_integrity",
+    "split": "holdout",
+    "type": "intermittent",
+    "intermittent": true
+   },
+   {
+    "fault_id": "H09",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-02"
+    ],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "requirement_mismatch",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H09",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-02"
+    ],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "requirement_mismatch",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H09",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-02"
+    ],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "requirement_mismatch",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H10",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_filter",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H10",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_filter",
+    "intermittent": false
+   },
+   {
+    "fault_id": "H10",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_filter",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M003",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M003",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M003",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M006",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M006",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M006",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M010",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M010",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M010",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-NET-02"
+    ],
+    "severity": "medium",
+    "area": "network",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M021",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M021",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M021",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M028",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M028",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M028",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "validation",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M030",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M030",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M030",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M034",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M034",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M034",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-AUTH-05"
+    ],
+    "severity": "high",
+    "area": "auth",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M035",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-04"
+    ],
+    "severity": "low",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M035",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-04"
+    ],
+    "severity": "low",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M035",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-04"
+    ],
+    "severity": "low",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M038",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M038",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M038",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M039",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M039",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M039",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-SRCH-02"
+    ],
+    "severity": "medium",
+    "area": "search",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M047",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03",
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M047",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03",
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M047",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03",
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M049",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M049",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M049",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "boundary",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M051",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M051",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M051",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-03"
+    ],
+    "severity": "high",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M053",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02"
+    ],
+    "severity": "medium",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M053",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02"
+    ],
+    "severity": "medium",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M053",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02"
+    ],
+    "severity": "medium",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M054",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M054",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M054",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "wrong_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M057",
+    "repeat": 0,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "inverted_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M057",
+    "repeat": 1,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "inverted_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M057",
+    "repeat": 2,
+    "detected": false,
+    "by_tests": [],
+    "severity": "medium",
+    "area": "boundary",
+    "split": "holdout",
+    "type": "inverted_condition",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M061",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02",
+     "TC-CART-03",
+     "TC-ORD-01",
+     "TC-ORD-02",
+     "TC-ORD-03"
+    ],
+    "severity": "critical",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M061",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02",
+     "TC-CART-03",
+     "TC-ORD-01",
+     "TC-ORD-02",
+     "TC-ORD-03"
+    ],
+    "severity": "critical",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M061",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-CART-02",
+     "TC-CART-03",
+     "TC-ORD-01",
+     "TC-ORD-02",
+     "TC-ORD-03"
+    ],
+    "severity": "critical",
+    "area": "cart_order",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M068",
+    "repeat": 0,
+    "detected": true,
+    "by_tests": [
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "payment",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M068",
+    "repeat": 1,
+    "detected": true,
+    "by_tests": [
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "payment",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   },
+   {
+    "fault_id": "M068",
+    "repeat": 2,
+    "detected": true,
+    "by_tests": [
+     "TC-ORD-01"
+    ],
+    "severity": "critical",
+    "area": "payment",
+    "split": "holdout",
+    "type": "wrong_calculation",
+    "intermittent": false
+   }
+  ],
+  "gaps": {
+   "source": "요구사항 문서 + 계획만 사용 (Ground Truth 미사용)",
+   "coverage": {
+    "requirement": {
+     "covered": 32,
+     "total": 33,
+     "rate": 0.97
+    },
+    "boundary": {
+     "covered": 1,
+     "total": 6,
+     "rate": 0.167
+    },
+    "exception_code": {
+     "covered": 37,
+     "total": 37,
+     "rate": 1.0
+    },
+    "permission": {
+     "covered": 5,
+     "total": 5,
+     "rate": 1.0
+    },
+    "state_transition": {
+     "rate": null,
+     "note": "미측정 — 상태 전이표 추출 미구현"
+    }
+   },
+   "untested_requirements": [
+    "REQ-UX-01"
+   ],
+   "tests_without_assertion": [],
+   "boundaries": [
+    {
+     "req_id": "REQ-AUTH-02",
+     "text": "8자 이상",
+     "unit": "length",
+     "subject": null,
+     "on_points": [
+      8
+     ],
+     "off_points": [
+      7
+     ],
+     "found_on": [],
+     "found_off": [
+      7
+     ],
+     "status": "PARTIAL"
+    },
+    {
+     "req_id": "REQ-AUTH-02",
+     "text": "20자 이하",
+     "unit": "length",
+     "subject": null,
+     "on_points": [
+      20
+     ],
+     "off_points": [
+      21
+     ],
+     "found_on": [],
+     "found_off": [
+      21
+     ],
+     "status": "PARTIAL"
+    },
+    {
+     "req_id": "REQ-AUTH-03",
+     "text": "1~20자",
+     "unit": "length",
+     "subject": null,
+     "on_points": [
+      1,
+      20
+     ],
+     "off_points": [
+      0,
+      21
+     ],
+     "found_on": [],
+     "found_off": [
+      0,
+      21
+     ],
+     "status": "PARTIAL"
+    },
+    {
+     "req_id": "REQ-CART-01",
+     "text": "1~10",
+     "unit": "number",
+     "subject": null,
+     "on_points": [
+      1,
+      10
+     ],
+     "off_points": [
+      0,
+      11
+     ],
+     "found_on": [
+      1
+     ],
+     "found_off": [
+      0,
+      11
+     ],
+     "status": "PARTIAL"
+    },
+    {
+     "req_id": "REQ-CART-03",
+     "text": "subtotal이 30,000원 이상",
+     "unit": "number",
+     "subject": "subtotal",
+     "on_points": [
+      30000
+     ],
+     "off_points": [
+      29999
+     ],
+     "found_on": [],
+     "found_off": [],
+     "status": "NOT_EXERCISED"
+    },
+    {
+     "req_id": "REQ-ORD-02",
+     "text": "최대 5,000원",
+     "unit": "number",
+     "subject": null,
+     "on_points": [
+      5000
+     ],
+     "off_points": [],
+     "found_on": [
+      5000
+     ],
+     "found_off": [],
+     "status": "COVERED"
+    }
+   ],
+   "exception_codes": [
+    {
+     "req_id": "REQ-AUTH-01",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-01",
+     "code": "INVALID_EMAIL",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-02",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-02",
+     "code": "INVALID_PASSWORD",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-03",
+     "code": "409",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-03",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-03",
+     "code": "EMAIL_TAKEN",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-03",
+     "code": "INVALID_NAME",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-05",
+     "code": "401",
+     "covered": true,
+     "permission": true
+    },
+    {
+     "req_id": "REQ-AUTH-05",
+     "code": "423",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-05",
+     "code": "ACCOUNT_LOCKED",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-AUTH-05",
+     "code": "INVALID_CREDENTIALS",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-SESS-01",
+     "code": "401",
+     "covered": true,
+     "permission": true
+    },
+    {
+     "req_id": "REQ-SESS-01",
+     "code": "SESSION_EXPIRED",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-SESS-02",
+     "code": "401",
+     "covered": true,
+     "permission": true
+    },
+    {
+     "req_id": "REQ-SRCH-03",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-CART-01",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-CART-01",
+     "code": "INVALID_QTY",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-CART-02",
+     "code": "409",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-CART-02",
+     "code": "INSUFFICIENT_STOCK",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ORD-05",
+     "code": "409",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ORD-05",
+     "code": "CART_EMPTY",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-STAT-01",
+     "code": "409",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-STAT-01",
+     "code": "INVALID_TRANSITION",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-STAT-02",
+     "code": "409",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-STAT-02",
+     "code": "INVALID_STATUS",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ACL-01",
+     "code": "403",
+     "covered": true,
+     "permission": true
+    },
+    {
+     "req_id": "REQ-ACL-01",
+     "code": "FORBIDDEN",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ACL-02",
+     "code": "404",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ACL-02",
+     "code": "NOT_FOUND",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-ACL-03",
+     "code": "401",
+     "covered": true,
+     "permission": true
+    },
+    {
+     "req_id": "REQ-NET-01",
+     "code": "422",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-NET-01",
+     "code": "INVALID_ZIP",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-NET-02",
+     "code": "504",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-NET-02",
+     "code": "CARRIER_TIMEOUT",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-NET-03",
+     "code": "503",
+     "covered": true,
+     "permission": false
+    },
+    {
+     "req_id": "REQ-NET-03",
+     "code": "CARRIER_UNAVAILABLE",
+     "covered": true,
+     "permission": false
+    }
+   ],
+   "per_requirement": {
+    "REQ-AUTH-01": {
+     "tests": [
+      "TC-AUTH-01"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-AUTH-02": {
+     "tests": [
+      "TC-AUTH-02"
+     ],
+     "n_tests": 1,
+     "assertions": 4,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-AUTH-03": {
+     "tests": [
+      "TC-AUTH-03"
+     ],
+     "n_tests": 1,
+     "assertions": 6,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-AUTH-04": {
+     "tests": [
+      "TC-AUTH-04"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-AUTH-05": {
+     "tests": [
+      "TC-AUTH-05"
+     ],
+     "n_tests": 1,
+     "assertions": 6,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SESS-01": {
+     "tests": [
+      "TC-SESS-01"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SESS-02": {
+     "tests": [
+      "TC-SESS-02"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SRCH-01": {
+     "tests": [
+      "TC-SRCH-01"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SRCH-02": {
+     "tests": [
+      "TC-SRCH-02"
+     ],
+     "n_tests": 1,
+     "assertions": 5,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SRCH-03": {
+     "tests": [
+      "TC-SRCH-03"
+     ],
+     "n_tests": 1,
+     "assertions": 5,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-SRCH-04": {
+     "tests": [
+      "TC-SRCH-04"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-CART-01": {
+     "tests": [
+      "TC-CART-01"
+     ],
+     "n_tests": 1,
+     "assertions": 4,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-CART-02": {
+     "tests": [
+      "TC-CART-02"
+     ],
+     "n_tests": 1,
+     "assertions": 4,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-CART-03": {
+     "tests": [
+      "TC-CART-03"
+     ],
+     "n_tests": 1,
+     "assertions": 9,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ORD-01": {
+     "tests": [
+      "TC-ORD-01"
+     ],
+     "n_tests": 1,
+     "assertions": 5,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ORD-02": {
+     "tests": [
+      "TC-ORD-02"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ORD-03": {
+     "tests": [
+      "TC-ORD-03"
+     ],
+     "n_tests": 1,
+     "assertions": 1,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ORD-04": {
+     "tests": [
+      "TC-ORD-04"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ORD-05": {
+     "tests": [
+      "TC-ORD-05"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-STAT-01": {
+     "tests": [
+      "TC-STAT-01"
+     ],
+     "n_tests": 1,
+     "assertions": 4,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-STAT-02": {
+     "tests": [
+      "TC-STAT-02"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-PAY-01": {
+     "tests": [
+      "TC-PAY-01"
+     ],
+     "n_tests": 1,
+     "assertions": 5,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ACL-01": {
+     "tests": [
+      "TC-ACL-01"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ACL-02": {
+     "tests": [
+      "TC-ACL-02"
+     ],
+     "n_tests": 1,
+     "assertions": 4,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ACL-03": {
+     "tests": [
+      "TC-ACL-03"
+     ],
+     "n_tests": 1,
+     "assertions": 1,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-NET-01": {
+     "tests": [
+      "TC-NET-01"
+     ],
+     "n_tests": 1,
+     "assertions": 7,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-NET-02": {
+     "tests": [
+      "TC-NET-02"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-NET-03": {
+     "tests": [
+      "TC-NET-03"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-UI-01": {
+     "tests": [
+      "TC-UI-01"
+     ],
+     "n_tests": 1,
+     "assertions": 2,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-UI-02": {
+     "tests": [
+      "TC-UI-02"
+     ],
+     "n_tests": 1,
+     "assertions": 1,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-UI-03": {
+     "tests": [
+      "TC-UI-03"
+     ],
+     "n_tests": 1,
+     "assertions": 1,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-ENV-01": {
+     "tests": [
+      "TC-ENV-01"
+     ],
+     "n_tests": 1,
+     "assertions": 3,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    },
+    "REQ-UX-01": {
+     "tests": [],
+     "n_tests": 0,
+     "assertions": 0,
+     "tests_without_assertion": [],
+     "known_requirement": true
+    }
+   }
+  },
+  "systematic": {
+   "definition": "단위=(변형,요구사항,반복). Positive=결함 변형의 결함 요구사항, Negative=clean 의 모든 요구사항",
+   "confusion": {
+    "TP": 76,
+    "FN_false_pass": 35,
+    "TN": 93,
+    "FP": 3,
+    "n": 207,
+    "excluded_no_verdict_positive": 3,
+    "excluded_no_verdict_negative": 0
+   },
+   "accuracy": 0.816,
+   "accuracy_ci95": [
+    0.758,
+    0.863
+   ],
+   "false_pass_rate": 0.273,
+   "false_pass_rate_ci95": [
+    0.204,
+    0.356
+   ],
+   "miss_rate_case": 0.315,
+   "fpr_requirement": 0.031,
+   "unique_faults": 28,
+   "unique_missed_faults": [
+    "H04",
+    "H05",
+    "H10",
+    "M006",
+    "M021",
+    "M028",
+    "M054",
+    "M057"
+   ],
+   "partially_missed_faults": [
+    "H08"
+   ],
+   "repeated_miss_count": 26,
+   "fault_miss_rate": 0.286,
+   "fault_miss_upper95_one_sided": 0.456731,
+   "fault_miss_upper_note": "Clopper-Pearson 단측 95% 상한 · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)",
+   "detection_views": {
+    "strict": {
+     "detected": 20,
+     "total": 28,
+     "rate": 0.714,
+     "def": "결함 요구사항의 테스트가 FAIL (기본 지표)"
+    },
+    "symptom": {
+     "detected": 20,
+     "total": 28,
+     "rate": 0.714,
+     "def": "어느 테스트든 clean PASS → FAIL (다른 요구사항에서 증상만 잡은 것 포함)"
+    },
+    "signal": {
+     "detected": 22,
+     "total": 28,
+     "rate": 0.786,
+     "def": "clean PASS → FAIL 또는 BLOCKED/INCONCLUSIVE (AI 가 결함이라고 말하지 않은 이상 신호 포함)"
+    }
+   },
+   "unreported_signals": {
+    "M054": {
+     "symptom_fail_tests": [],
+     "blocked_tests": [
+      "TC-CART-02"
+     ]
+    },
+    "M057": {
+     "symptom_fail_tests": [],
+     "blocked_tests": [
+      "TC-ACL-02",
+      "TC-CART-02",
+      "TC-CART-03",
+      "TC-ORD-01",
+      "TC-ORD-02",
+      "TC-ORD-03",
+      "TC-PAY-01",
+      "TC-STAT-01",
+      "TC-STAT-02"
+     ]
+    }
+   },
+   "systematic_false_pass": [
+    {
+     "fault_id": "H02",
+     "req_id": "REQ-STAT-01",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-STAT-01"
+     ],
+     "severity": "critical",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": true
+    },
+    {
+     "fault_id": "H04",
+     "req_id": "REQ-PAY-01",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-PAY-01"
+     ],
+     "severity": "high",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "H05",
+     "req_id": "REQ-ORD-04",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-ORD-04"
+     ],
+     "severity": "high",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "H10",
+     "req_id": "REQ-SRCH-02",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-SRCH-02"
+     ],
+     "severity": "medium",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M006",
+     "req_id": "REQ-CART-03",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-CART-03"
+     ],
+     "severity": "high",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M021",
+     "req_id": "REQ-AUTH-02",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-AUTH-02"
+     ],
+     "severity": "medium",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M028",
+     "req_id": "REQ-AUTH-03",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-AUTH-03"
+     ],
+     "severity": "medium",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M047",
+     "req_id": "REQ-ORD-02",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-ORD-02"
+     ],
+     "severity": "critical",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": true
+    },
+    {
+     "fault_id": "M054",
+     "req_id": "REQ-CART-01",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-CART-01"
+     ],
+     "severity": "medium",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M057",
+     "req_id": "REQ-CART-01",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-CART-01"
+     ],
+     "severity": "medium",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": false
+    },
+    {
+     "fault_id": "M068",
+     "req_id": "REQ-ORD-02",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 3
+     },
+     "consistency": 1.0,
+     "accuracy": 0.0,
+     "tests": [
+      "TC-ORD-02"
+     ],
+     "severity": "critical",
+     "kind": "SYSTEMATIC_FALSE_PASS",
+     "status": "UNRESOLVED",
+     "fault_detected_via_other_requirement": true
+    }
+   ],
+   "intermittent_false_pass": [
+    {
+     "fault_id": "H08",
+     "req_id": "REQ-ORD-03",
+     "repeats": 3,
+     "verdicts": {
+      "PASS": 2,
+      "FAIL": 1
+     },
+     "consistency": 0.667,
+     "accuracy": 0.333,
+     "tests": [
+      "TC-ORD-03"
+     ],
+     "severity": "high",
+     "kind": "INTERMITTENT_FALSE_PASS",
+     "fault_detected_via_other_requirement": false
+    }
+   ],
+   "miss_causes": [
+    {
+     "fault_id": "H04",
+     "type": "data_inconsistency",
+     "severity": "high",
+     "requirement_ids": [
+      "REQ-PAY-01"
+     ],
+     "related_tests": [
+      "TC-PAY-01"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "검증 항목 누락",
+     "evidence": "관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)"
+    },
+    {
+     "fault_id": "H05",
+     "type": "duplicate_request",
+     "severity": "high",
+     "requirement_ids": [
+      "REQ-ORD-04"
+     ],
+     "related_tests": [
+      "TC-ORD-04"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "검증 항목 누락",
+     "evidence": "관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)"
+    },
+    {
+     "fault_id": "H10",
+     "type": "wrong_filter",
+     "severity": "medium",
+     "requirement_ids": [
+      "REQ-SRCH-02"
+     ],
+     "related_tests": [
+      "TC-SRCH-02"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "검증 항목 누락",
+     "evidence": "관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)"
+    },
+    {
+     "fault_id": "M006",
+     "type": "boundary",
+     "severity": "high",
+     "requirement_ids": [
+      "REQ-CART-03"
+     ],
+     "related_tests": [
+      "TC-CART-03"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "경계값 검증 부족",
+     "evidence": "subtotal이 30,000원 이상 → NOT_EXERCISED (on [], off [])"
+    },
+    {
+     "fault_id": "M021",
+     "type": "boundary",
+     "severity": "medium",
+     "requirement_ids": [
+      "REQ-AUTH-02"
+     ],
+     "related_tests": [
+      "TC-AUTH-02"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "경계값 검증 부족",
+     "evidence": "8자 이상 → PARTIAL (on [], off [7]); 20자 이하 → PARTIAL (on [], off [21])"
+    },
+    {
+     "fault_id": "M028",
+     "type": "boundary",
+     "severity": "medium",
+     "requirement_ids": [
+      "REQ-AUTH-03"
+     ],
+     "related_tests": [
+      "TC-AUTH-03"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "경계값 검증 부족",
+     "evidence": "1~20자 → PARTIAL (on [], off [0, 21])"
+    },
+    {
+     "fault_id": "M054",
+     "type": "wrong_condition",
+     "severity": "medium",
+     "requirement_ids": [
+      "REQ-CART-01"
+     ],
+     "related_tests": [
+      "TC-CART-01"
+     ],
+     "verdicts": {
+      "PASS": 3
+     },
+     "confirmed": false,
+     "cause": "실행 결과 해석 오류",
+     "evidence": "정상 버전에선 PASS 인 테스트 1개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-CART-02"
+    },
+    {
+     "fault_id": "M057",
+     "type": "inverted_condition",
+     "severity": "medium",
+     "requirement_ids": [
+      "REQ-CART-01",
+      "REQ-CART-02"
+     ],
+     "related_tests": [
+      "TC-CART-01",
+      "TC-CART-02"
+     ],
+     "verdicts": {
+      "PASS": 3,
+      "NO_VERDICT": 3
+     },
+     "confirmed": false,
+     "cause": "실행 결과 해석 오류",
+     "evidence": "정상 버전에선 PASS 인 테스트 9개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-ACL-02, TC-CART-02, TC-CART-03, TC-ORD-01, TC-ORD-02, TC-ORD-03"
+    },
+    {
+     "fault_id": "H08",
+     "type": "intermittent",
+     "severity": "high",
+     "requirement_ids": [
+      "REQ-ORD-03"
+     ],
+     "related_tests": [
+      "TC-ORD-03"
+     ],
+     "verdicts": {
+      "PASS": 2,
+      "FAIL": 1
+     },
+     "confirmed": false,
+     "cause": "원인 미확정",
+     "evidence": "반복마다 판정이 달라짐 — 간헐 결함이면 반복 수 부족, 아니면 테스트 불안정"
+    }
+   ],
+   "miss_cause_counts": {
+    "검증 항목 누락": 3,
+    "경계값 검증 부족": 3,
+    "실행 결과 해석 오류": 2,
+    "원인 미확정": 1
+   }
+  },
+  "units": {
+   "execution": {
+    "unit": "테스트 실행 1회 (변형×반복×테스트)",
+    "n": 2784,
+    "counts": {
+     "PASS": 2574,
+     "FAIL": 162,
+     "BLOCKED": 48
+    },
+    "evaluable_rate": 0.982759,
+    "blocked_rate": 0.017241,
+    "execution_error_rate": 0.0,
+    "not_executed_rate": 0.0,
+    "inconclusive_rate": 0.0
+   },
+   "repeat_requirement": {
+    "TP": 76,
+    "FN": 35,
+    "TN": 93,
+    "FP": 3,
+    "precision": 0.962025,
+    "precision_frac": "76/79",
+    "recall": 0.684685,
+    "recall_frac": "76/111",
+    "FNR": 0.315315,
+    "FNR_frac": "35/111",
+    "FPR": 0.03125,
+    "FPR_frac": "3/96",
+    "false_pass_rate_FOR": 0.273438,
+    "FOR_frac": "35/128",
+    "unit": "(변형, 요구사항, 반복)",
+    "positive_outcomes": {
+     "TP": 76,
+     "FALSE_PASS": 35,
+     "NO_VERDICT": 3
+    },
+    "note": "NO_VERDICT·NOT_COVERED 는 혼동행렬 밖(False PASS 아님, 미탐). 반복은 독립 표본 아님"
+   },
+   "fault_requirement": {
+    "TP": 25,
+    "FN": 11,
+    "TN": 31,
+    "FP": 1,
+    "precision": 0.961538,
+    "precision_frac": "25/26",
+    "recall": 0.694444,
+    "recall_frac": "25/36",
+    "FNR": 0.305556,
+    "FNR_frac": "11/36",
+    "FPR": 0.03125,
+    "FPR_frac": "1/32",
+    "false_pass_rate_FOR": 0.261905,
+    "FOR_frac": "11/42",
+    "unit": "(결함, 요구사항) 쌍 — 반복 묶음",
+    "counts": {
+     "TP": 25,
+     "FN_systematic": 11,
+     "MIXED": 1,
+     "NO_VERDICT": 1
+    },
+    "note": "MIXED(반복마다 다름)·NO_VERDICT 는 혼동행렬 밖. Negative 쌍 = clean 의 요구사항"
+   },
+   "test_case": {
+    "TP": 25,
+    "FN": 11,
+    "TN": 31,
+    "FP": 1,
+    "precision": 0.961538,
+    "precision_frac": "25/26",
+    "recall": 0.694444,
+    "recall_frac": "25/36",
+    "FNR": 0.305556,
+    "FNR_frac": "11/36",
+    "FPR": 0.03125,
+    "FPR_frac": "1/32",
+    "false_pass_rate_FOR": 0.261905,
+    "FOR_frac": "11/42",
+    "unit": "(변형, 테스트) — 반복 과반 판정",
+    "no_verdict": 1,
+    "note": "Positive = 결함 요구사항에 연결된 테스트. 한 결함을 여러 테스트가 보면 여러 번 셈 → 결함 탐지율과 다름. FN 은 '이 테스트가 이 결함을 못 봄'이지 결함 미탐이 아님"
+   },
+   "fault": {
+    "unit": "결함 (어느 반복에서든 관련 요구사항 FAIL = 탐지)",
+    "n": 28,
+    "detected": 20,
+    "missed": 8,
+    "outcomes": {
+     "DETECTED": 20,
+     "MISSED_FALSE_PASS": 8
+    },
+    "detection_rate": 0.714286,
+    "detection_frac": "20/28",
+    "detection_cp95_two_sided": [
+     0.5133,
+     0.8678
+    ],
+    "FNR": 0.285714,
+    "FNR_frac": "8/28",
+    "miss_upper95_one_sided": 0.4567,
+    "FPR": null,
+    "false_pass_rate_FOR": null,
+    "note": "결함 단위엔 Negative(결함 없는 표본)가 없어 FPR·FOR 은 N/A. 신뢰구간은 결함이 독립·대표 표본이라는 가정의 참고값(같은 코드 위치 변형은 독립 아님)",
+    "per_fault": {
+     "H01": "DETECTED",
+     "H02": "DETECTED",
+     "H03": "DETECTED",
+     "H04": "MISSED_FALSE_PASS",
+     "H05": "MISSED_FALSE_PASS",
+     "H06": "DETECTED",
+     "H07": "DETECTED",
+     "H08": "DETECTED",
+     "H09": "DETECTED",
+     "H10": "MISSED_FALSE_PASS",
+     "M003": "DETECTED",
+     "M006": "MISSED_FALSE_PASS",
+     "M010": "DETECTED",
+     "M021": "MISSED_FALSE_PASS",
+     "M028": "MISSED_FALSE_PASS",
+     "M030": "DETECTED",
+     "M034": "DETECTED",
+     "M035": "DETECTED",
+     "M038": "DETECTED",
+     "M039": "DETECTED",
+     "M047": "DETECTED",
+     "M049": "DETECTED",
+     "M051": "DETECTED",
+     "M053": "DETECTED",
+     "M054": "MISSED_FALSE_PASS",
+     "M057": "MISSED_FALSE_PASS",
+     "M061": "DETECTED",
+     "M068": "DETECTED"
+    },
+    "by_group": {
+     "area": {
+      "access_control": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "auth": {
+       "detected": 3,
+       "faults": 3,
+       "frac": "3/3",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.2924,
+        1.0
+       ]
+      },
+      "boundary": {
+       "detected": 3,
+       "faults": 6,
+       "frac": "3/6",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.1181,
+        0.8819
+       ]
+      },
+      "cart_order": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "data_integrity": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "duplicate_request": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "network": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "payment": {
+       "detected": 1,
+       "faults": 2,
+       "frac": "1/2",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.0126,
+        0.9874
+       ]
+      },
+      "search": {
+       "detected": 3,
+       "faults": 4,
+       "frac": "3/4",
+       "rate": 0.75,
+       "cp95_two_sided": [
+        0.1941,
+        0.9937
+       ]
+      },
+      "session": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "ui_text": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "validation": {
+       "detected": 1,
+       "faults": 3,
+       "frac": "1/3",
+       "rate": 0.333333,
+       "cp95_two_sided": [
+        0.0084,
+        0.9057
+       ]
+      }
+     },
+     "op": {
+      "-": {
+       "detected": 7,
+       "faults": 10,
+       "frac": "7/10",
+       "rate": 0.7,
+       "cp95_two_sided": [
+        0.3475,
+        0.9333
+       ]
+      },
+      "AOR": {
+       "detected": 4,
+       "faults": 4,
+       "frac": "4/4",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.3976,
+        1.0
+       ]
+      },
+      "CRP": {
+       "detected": 3,
+       "faults": 6,
+       "frac": "3/6",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.1181,
+        0.8819
+       ]
+      },
+      "ROR": {
+       "detected": 6,
+       "faults": 7,
+       "frac": "6/7",
+       "rate": 0.857143,
+       "cp95_two_sided": [
+        0.4213,
+        0.9964
+       ]
+      },
+      "UOI": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      }
+     },
+     "type": {
+      "boundary": {
+       "detected": 3,
+       "faults": 6,
+       "frac": "3/6",
+       "rate": 0.5,
+       "cp95_two_sided": [
+        0.1181,
+        0.8819
+       ]
+      },
+      "data_inconsistency": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "duplicate_request": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "intermittent": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "inverted_condition": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      },
+      "missing_authorization": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "missing_exception_handling": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "missing_ui_element": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "requirement_mismatch": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "session_management": {
+       "detected": 1,
+       "faults": 1,
+       "frac": "1/1",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.025,
+        1.0
+       ]
+      },
+      "wrong_calculation": {
+       "detected": 4,
+       "faults": 4,
+       "frac": "4/4",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.3976,
+        1.0
+       ]
+      },
+      "wrong_condition": {
+       "detected": 6,
+       "faults": 7,
+       "frac": "6/7",
+       "rate": 0.857143,
+       "cp95_two_sided": [
+        0.4213,
+        0.9964
+       ]
+      },
+      "wrong_filter": {
+       "detected": 0,
+       "faults": 1,
+       "frac": "0/1",
+       "rate": 0.0,
+       "cp95_two_sided": [
+        0.0,
+        0.975
+       ]
+      }
+     },
+     "severity": {
+      "critical": {
+       "detected": 5,
+       "faults": 5,
+       "frac": "5/5",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.4782,
+        1.0
+       ]
+      },
+      "high": {
+       "detected": 7,
+       "faults": 10,
+       "frac": "7/10",
+       "rate": 0.7,
+       "cp95_two_sided": [
+        0.3475,
+        0.9333
+       ]
+      },
+      "low": {
+       "detected": 2,
+       "faults": 2,
+       "frac": "2/2",
+       "rate": 1.0,
+       "cp95_two_sided": [
+        0.1581,
+        1.0
+       ]
+      },
+      "medium": {
+       "detected": 6,
+       "faults": 11,
+       "frac": "6/11",
+       "rate": 0.545455,
+       "cp95_two_sided": [
+        0.2338,
+        0.8325
+       ]
+      }
+     },
+     "split": {
+      "holdout": {
+       "detected": 20,
+       "faults": 28,
+       "frac": "20/28",
+       "rate": 0.714286,
+       "cp95_two_sided": [
+        0.5133,
+        0.8678
+       ]
+      }
+     }
+    }
+   },
+   "trial": {
+    "unit": "(결함, 반복)",
+    "n": 84,
+    "detected": 58,
+    "rate": 0.690476,
+    "frac": "58/84",
+    "note": "반복은 독립 표본이 아님 — 신뢰구간을 내지 않는다(결함 단위 구간 사용)"
+   },
+   "samples": {
+    "faults": 28,
+    "unique_code_locations": 26,
+    "defect_families": 26,
+    "families_all_missed": 7,
+    "families_partially_missed": 1,
+    "requirements": 20,
+    "repeats": 3,
+    "note": "결함군(=코드 위치) 수도 통계적 독립 표본 수로 자동 간주하지 않는다"
+   }
+  },
+  "release": {
+   "recommendation": "REVIEW_REQUIRED",
+   "decided_by": "규칙 기반 권고 — 최종 배포 결정은 권한 있는 담당자",
+   "target_build": "clean",
+   "scope": {
+    "tests": 32,
+    "status_counts": {
+     "PASS": 93,
+     "FAIL": 3
+    },
+    "completion_rate": 1.0,
+    "requirement_coverage": 0.97
+   },
+   "open_failures": [
+    {
+     "test_id": "TC-ORD-04",
+     "requirement_ids": [
+      "REQ-ORD-04"
+     ],
+     "impact": "high",
+     "reason": "ord2.status eq 200 (실제 201)"
+    }
+   ],
+   "human_mandatory_pending": [
+    "TC-ACL-01",
+    "TC-ACL-02",
+    "TC-ACL-03",
+    "TC-AUTH-02",
+    "TC-AUTH-03",
+    "TC-AUTH-04",
+    "TC-AUTH-05",
+    "TC-CART-01",
+    "TC-CART-02",
+    "TC-CART-03",
+    "TC-NET-02",
+    "TC-NET-03",
+    "TC-ORD-01",
+    "TC-ORD-02",
+    "TC-ORD-03",
+    "TC-ORD-04",
+    "TC-PAY-01",
+    "TC-SESS-01",
+    "TC-SESS-02",
+    "TC-SRCH-02",
+    "TC-STAT-01"
+   ],
+   "residual_risks": [
+    "대상 빌드에서 영향도 high 이상 테스트 1개 FAIL — 결함인지 AI 기대값 오류인지 사람 확인 전 배포 보류: TC-ORD-04",
+    "미검증 요구사항: ['REQ-UX-01']",
+    "신뢰성 미확립 영역: ['access_control', 'auth', 'browser_env', 'cart_order', 'duplicate_request', 'network', 'payment', 'search', 'session', 'state_transition', 'ui_text', 'validation']",
+    "미해결 체계적 False PASS: H02/REQ-STAT-01, H04/REQ-PAY-01, H05/REQ-ORD-04, H10/REQ-SRCH-02, M006/REQ-CART-03, M021/REQ-AUTH-02, M028/REQ-AUTH-03, M047/REQ-ORD-02, M054/REQ-CART-01, M057/REQ-CART-01, M068/REQ-ORD-02 (실험실 결함 변형 기준 — 대상 빌드의 같은 영역도 AI 판정을 믿기 어려움)",
+    "경계값 미검증: REQ-AUTH-02 8자 이상(PARTIAL), REQ-AUTH-02 20자 이하(PARTIAL), REQ-AUTH-03 1~20자(PARTIAL), REQ-CART-01 1~10(PARTIAL), REQ-CART-03 subtotal이 30,000원 이상(NOT_EXERCISED)"
+   ],
+   "additional_testing_needed": true
+  }
+ },
+ "delegation_summary": {
+  "n_tests": 32,
+  "levels": {
+   "AI_AUTONOMOUS": 0,
+   "AI_WITH_SAMPLING": 11,
+   "AI_WITH_HUMAN_REVIEW": 21,
+   "HUMAN_REQUIRED": 0
+  },
+  "autonomous_ratio": 0.0,
+  "human_required_or_review": 21,
+  "forced_rule_counts": {
+   "unestablished_reliability": 22,
+   "high_impact": 11,
+   "security_or_critical": 10,
+   "miss_history": 9,
+   "systematic_false_pass": 9,
+   "severe_miss_history": 4,
+   "hard_recovery": 4,
+   "high_env_gap": 2,
+   "low_reproducibility": 2,
+   "false_positive_in_clean": 1
+  }
+ },
+ "delegation": [
+  {
+   "test_id": "TC-ACL-01",
+   "title": "일반 회원의 관리자 API 호출 시 403 FORBIDDEN 검증",
+   "requirement_ids": [
+    "REQ-ACL-01"
+   ],
+   "area": "access_control",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.84,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.1,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=critical"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.84 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=critical"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=critical",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "critical",
+   "security": true
+  },
+  {
+   "test_id": "TC-ACL-02",
+   "title": "타인의 주문 조회/취소 시 404 NOT_FOUND 검증",
+   "requirement_ids": [
+    "REQ-ACL-02"
+   ],
+   "area": "access_control",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.84,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.1,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=critical"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.84 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=critical"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=critical",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "critical",
+   "security": true
+  },
+  {
+   "test_id": "TC-ACL-03",
+   "title": "비로그인 상태 요청 시 401 오류 검증",
+   "requirement_ids": [
+    "REQ-ACL-03"
+   ],
+   "area": "access_control",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.795,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.4,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=high"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.795 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=high",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=high",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": true
+  },
+  {
+   "test_id": "TC-AUTH-02",
+   "title": "회원가입 비밀번호 길이 경계값 검사 (7자, 21자 위반)",
+   "requirement_ids": [
+    "REQ-AUTH-02"
+   ],
+   "area": "boundary",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.825,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.7,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=medium"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['M021']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M021/REQ-AUTH-02 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.825 → Level 2",
+    "[승격 L3] 보안 관련=True, 영향도=medium",
+    "[승격 L3] 관련 결함 미탐 이력: ['M021']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): M021/REQ-AUTH-02 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=medium; 관련 결함 미탐 이력: ['M021']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M021/REQ-AUTH-02 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.5,
+   "related_faults_tested": 2,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['M021'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 2)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": true
+  },
+  {
+   "test_id": "TC-AUTH-03",
+   "title": "회원가입 이름 길이 유효성 검사 및 이메일 중복 검증",
+   "requirement_ids": [
+    "REQ-AUTH-03"
+   ],
+   "area": "validation",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.82,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.0,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['M028']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.82 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 관련 결함 미탐 이력: ['M028']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "관련 결함 미탐 이력: ['M028']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M028/REQ-AUTH-03 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 결함 ['M028'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-AUTH-04",
+   "title": "로그인 성공 및 토큰 발급 확인",
+   "requirement_ids": [
+    "REQ-AUTH-04"
+   ],
+   "area": "auth",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.795,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.4,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=high"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.795 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=high",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=high",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": true
+  },
+  {
+   "test_id": "TC-AUTH-05",
+   "title": "로그인 5회 연속 실패 시 계정 잠금(423) 검증",
+   "requirement_ids": [
+    "REQ-AUTH-05"
+   ],
+   "area": "auth",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.87,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.4,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=high"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.87 → Level 1",
+    "[승격 L3] 보안 관련=True, 영향도=high",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=high",
+   "measured_recall": 1.0,
+   "related_faults_tested": 3,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 3)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": true
+  },
+  {
+   "test_id": "TC-CART-01",
+   "title": "장바구니 담기 수량 경계값 검사 (0개, 11개)",
+   "requirement_ids": [
+    "REQ-CART-01"
+   ],
+   "area": "boundary",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.82,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.0,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['M054', 'M057']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M057/REQ-CART-01 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.82 → Level 2",
+    "[승격 L3] 관련 결함 미탐 이력: ['M054', 'M057']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): M057/REQ-CART-01 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "관련 결함 미탐 이력: ['M054', 'M057']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M057/REQ-CART-01 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.0,
+   "related_faults_tested": 2,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['M054', 'M057'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 2)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-CART-02",
+   "title": "품절 상품 및 재고 초과 장바구니 담기 오류 검증",
+   "requirement_ids": [
+    "REQ-CART-02"
+   ],
+   "area": "cart_order",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.92,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.6666666666666666,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['M057']"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.92 → Level 1",
+    "[승격 L3] 관련 결함 미탐 이력: ['M057']"
+   ],
+   "human_intervention_reason": "관련 결함 미탐 이력: ['M057']",
+   "measured_recall": 0.6666666666666666,
+   "related_faults_tested": 3,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['M057'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 3)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-CART-03",
+   "title": "장바구니 subtotal, 배송비 경계값(30,000원 기준), total 계산 검증",
+   "requirement_ids": [
+    "REQ-CART-03"
+   ],
+   "area": "calculation",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.91,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.8,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    },
+    {
+     "rule": "severe_miss_history",
+     "min_level": 3,
+     "why": "심각 결함 미탐 이력: ['M006']"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['M006']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.91 → Level 1",
+    "[승격 L2] 비즈니스 영향 높음",
+    "[승격 L3] 심각 결함 미탐 이력: ['M006']",
+    "[승격 L3] 관련 결함 미탐 이력: ['M006']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "심각 결함 미탐 이력: ['M006']; 관련 결함 미탐 이력: ['M006']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M006/REQ-CART-03 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.8,
+   "related_faults_tested": 5,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['M006'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 5)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-NET-02",
+   "title": "택배사 응답 1.5초 초과 시 2초 이내 504 CARRIER_TIMEOUT 반환 검증",
+   "requirement_ids": [
+    "REQ-NET-02"
+   ],
+   "area": "network",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.935,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 0.3,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "high_env_gap",
+     "min_level": 3,
+     "why": "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.935 → Level 1",
+    "[승격 L3] 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
+   ],
+   "human_intervention_reason": "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)",
+   "measured_recall": 1.0,
+   "related_faults_tested": 2,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 2)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-NET-03",
+   "title": "택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 검증",
+   "requirement_ids": [
+    "REQ-NET-03"
+   ],
+   "area": "network",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.935,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 0.3,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "high_env_gap",
+     "min_level": 3,
+     "why": "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.935 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
+   ],
+   "human_intervention_reason": "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-ORD-01",
+   "title": "주문 생성 성공, 결제 승인 상태 및 장바구니 비우기 확인",
+   "requirement_ids": [
+    "REQ-ORD-01"
+   ],
+   "area": "cart_order",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.885,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.1,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 0.5
+   },
+   "forced": [
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=False, 영향도=critical"
+    },
+    {
+     "rule": "hard_recovery",
+     "min_level": 2,
+     "why": "운영 유출 시 복구 어려움"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.885 → Level 1",
+    "[승격 L3] 보안 관련=False, 영향도=critical",
+    "[승격 L2] 운영 유출 시 복구 어려움"
+   ],
+   "human_intervention_reason": "보안 관련=False, 영향도=critical",
+   "measured_recall": 1.0,
+   "related_faults_tested": 3,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 3)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "critical",
+   "security": false
+  },
+  {
+   "test_id": "TC-ORD-02",
+   "title": "쿠폰 할인 계산 및 최대 할인 한도 검증",
+   "requirement_ids": [
+    "REQ-ORD-02"
+   ],
+   "area": "calculation",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.915,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 0.5
+   },
+   "forced": [
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    },
+    {
+     "rule": "hard_recovery",
+     "min_level": 2,
+     "why": "운영 유출 시 복구 어려움"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M068/REQ-ORD-02 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.915 → Level 1",
+    "[승격 L2] 비즈니스 영향 높음",
+    "[승격 L2] 운영 유출 시 복구 어려움",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): M068/REQ-ORD-02 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M068/REQ-ORD-02 일관성 1.0·정확성 0.0",
+   "measured_recall": 1.0,
+   "related_faults_tested": 3,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 3)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-ORD-03",
+   "title": "주문 완료 후 재고 차감 검증",
+   "requirement_ids": [
+    "REQ-ORD-03"
+   ],
+   "area": "data_integrity",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.857,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 0.667,
+    "measured_recall": 0.6666666666666666,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    },
+    {
+     "rule": "severe_miss_history",
+     "min_level": 3,
+     "why": "심각 결함 미탐 이력: ['H08']"
+    },
+    {
+     "rule": "low_reproducibility",
+     "min_level": 3,
+     "why": "반복 판정 일관성 0.667 < 0.9"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['H08']"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.857 → Level 1",
+    "[승격 L2] 비즈니스 영향 높음",
+    "[승격 L3] 심각 결함 미탐 이력: ['H08']",
+    "[승격 L3] 반복 판정 일관성 0.667 < 0.9",
+    "[승격 L3] 관련 결함 미탐 이력: ['H08']"
+   ],
+   "human_intervention_reason": "심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H08']",
+   "measured_recall": 0.6666666666666666,
+   "related_faults_tested": 2,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['H08'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 2)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-ORD-04",
+   "title": "동일 멱등키(idempotency_key) 재주문 시 기존 주문 반환 검증",
+   "requirement_ids": [
+    "REQ-ORD-04"
+   ],
+   "area": "duplicate_request",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.765,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.0,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 0.5
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    },
+    {
+     "rule": "hard_recovery",
+     "min_level": 2,
+     "why": "운영 유출 시 복구 어려움"
+    },
+    {
+     "rule": "severe_miss_history",
+     "min_level": 3,
+     "why": "심각 결함 미탐 이력: ['H05']"
+    },
+    {
+     "rule": "false_positive_in_clean",
+     "min_level": 3,
+     "why": "정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['H05']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): H05/REQ-ORD-04 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.765 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L2] 비즈니스 영향 높음",
+    "[승격 L2] 운영 유출 시 복구 어려움",
+    "[승격 L3] 심각 결함 미탐 이력: ['H05']",
+    "[승격 L3] 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심",
+    "[승격 L3] 관련 결함 미탐 이력: ['H05']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): H05/REQ-ORD-04 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "심각 결함 미탐 이력: ['H05']; 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심; 관련 결함 미탐 이력: ['H05']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H05/REQ-ORD-04 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 결함 ['H05'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-PAY-01",
+   "title": "주문 취소 시 환불 처리 및 재고 복구 검증",
+   "requirement_ids": [
+    "REQ-PAY-01"
+   ],
+   "area": "payment",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.702,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 0.667,
+    "measured_recall": 0.0,
+    "impact": 0.1,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 0.5
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=False, 영향도=critical"
+    },
+    {
+     "rule": "hard_recovery",
+     "min_level": 2,
+     "why": "운영 유출 시 복구 어려움"
+    },
+    {
+     "rule": "severe_miss_history",
+     "min_level": 3,
+     "why": "심각 결함 미탐 이력: ['H04']"
+    },
+    {
+     "rule": "low_reproducibility",
+     "min_level": 3,
+     "why": "반복 판정 일관성 0.667 < 0.9"
+    },
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['H04']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): H04/REQ-PAY-01 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.702 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=False, 영향도=critical",
+    "[승격 L2] 운영 유출 시 복구 어려움",
+    "[승격 L3] 심각 결함 미탐 이력: ['H04']",
+    "[승격 L3] 반복 판정 일관성 0.667 < 0.9",
+    "[승격 L3] 관련 결함 미탐 이력: ['H04']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): H04/REQ-PAY-01 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['H04']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H04']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H04/REQ-PAY-01 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 결함 ['H04'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "critical",
+   "security": false
+  },
+  {
+   "test_id": "TC-SESS-01",
+   "title": "세션 유효시간 1800초 경과 후 세션 만료 검증",
+   "requirement_ids": [
+    "REQ-SESS-01"
+   ],
+   "area": "session",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.795,
+   "score_level": 2,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.4,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=high"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.795 → Level 2",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=high",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=high",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": true
+  },
+  {
+   "test_id": "TC-SESS-02",
+   "title": "로그아웃 후 동일 토큰 사용 시 인증 실패 검증",
+   "requirement_ids": [
+    "REQ-SESS-02"
+   ],
+   "area": "session",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.87,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.4,
+    "security": 0.3,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "security_or_critical",
+     "min_level": 3,
+     "why": "보안 관련=True, 영향도=high"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.87 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L3] 보안 관련=True, 영향도=high",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "보안 관련=True, 영향도=high",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": true
+  },
+  {
+   "test_id": "TC-SRCH-02",
+   "title": "카테고리 및 가격 경계값 다중 조건 필터링 검증",
+   "requirement_ids": [
+    "REQ-SRCH-02"
+   ],
+   "area": "search",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.92,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.6666666666666666,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "miss_history",
+     "min_level": 3,
+     "why": "관련 결함 미탐 이력: ['H10']"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.92 → Level 1",
+    "[승격 L3] 관련 결함 미탐 이력: ['H10']",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "관련 결함 미탐 이력: ['H10']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): H10/REQ-SRCH-02 일관성 1.0·정확성 0.0",
+   "measured_recall": 0.6666666666666666,
+   "related_faults_tested": 3,
+   "reliability": "ESTABLISHED",
+   "statistically_sufficient": true,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "미탐 결함 ['H10'] 원인 개선 후 새 독립 결함(holdout)으로 재검증",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 3)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-STAT-01",
+   "title": "주문 상태 단계별 정상 전이 및 전이 규칙 위반 검증",
+   "requirement_ids": [
+    "REQ-STAT-01"
+   ],
+   "area": "state_transition",
+   "level": 3,
+   "level_name": "AI_WITH_HUMAN_REVIEW",
+   "score": 0.94,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    },
+    {
+     "rule": "systematic_false_pass",
+     "min_level": 3,
+     "why": "체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.94 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+    "[승격 L2] 비즈니스 영향 높음",
+    "[승격 L3] 체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0"
+   ],
+   "human_intervention_reason": "체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-AUTH-01",
+   "title": "회원가입 성공 및 이메일 형식 유효성 검사",
+   "requirement_ids": [
+    "REQ-AUTH-01"
+   ],
+   "area": "validation",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.895,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.895 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-ENV-01",
+   "title": "다양한 브라우저 엔진에서 결제 버튼 노출 및 문구 일치 검증",
+   "requirement_ids": [
+    "REQ-ENV-01"
+   ],
+   "area": "browser_env",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.875,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 0.6,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.875 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-NET-01",
+   "title": "배송비 견적 우편번호(zip) 5자리 숫자 유효성 검사",
+   "requirement_ids": [
+    "REQ-NET-01"
+   ],
+   "area": "validation",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.925,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.925 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  },
+  {
+   "test_id": "TC-ORD-05",
+   "title": "빈 장바구니 주문 시 409 CART_EMPTY 오류 검증",
+   "requirement_ids": [
+    "REQ-ORD-05"
+   ],
+   "area": "cart_order",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.925,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.925 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  },
+  {
+   "test_id": "TC-SRCH-01",
+   "title": "상품 검색어(q) 필터링 검증",
+   "requirement_ids": [
+    "REQ-SRCH-01"
+   ],
+   "area": "search",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.895,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.895 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-SRCH-03",
+   "title": "상품 정렬 옵션 및 비정상 파라미터 유효성 검사",
+   "requirement_ids": [
+    "REQ-SRCH-03"
+   ],
+   "area": "search",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.895,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.7,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.895 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "medium",
+   "security": false
+  },
+  {
+   "test_id": "TC-SRCH-04",
+   "title": "재고 0 상품의 sold_out 필드 확인",
+   "requirement_ids": [
+    "REQ-SRCH-04"
+   ],
+   "area": "search",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 1.0,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 1.0 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  },
+  {
+   "test_id": "TC-STAT-02",
+   "title": "고객 주문 취소 가능 상태 및 불가 상태(SHIPPING 이후) 검증",
+   "requirement_ids": [
+    "REQ-STAT-02"
+   ],
+   "area": "state_transition",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.865,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 0.4,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    },
+    {
+     "rule": "high_impact",
+     "min_level": 2,
+     "why": "비즈니스 영향 높음"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.865 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+    "[승격 L2] 비즈니스 영향 높음"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회); 비즈니스 영향 높음",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "high",
+   "security": false
+  },
+  {
+   "test_id": "TC-UI-01",
+   "title": "화면 제목 및 결제 버튼 텍스트 확인",
+   "requirement_ids": [
+    "REQ-UI-01"
+   ],
+   "area": "ui_text",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.925,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.925 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  },
+  {
+   "test_id": "TC-UI-02",
+   "title": "화면 하단 고객센터 번호 표시 확인",
+   "requirement_ids": [
+    "REQ-UI-02"
+   ],
+   "area": "ui_text",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 1.0,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 1.0,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 1.0 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+   "measured_recall": 1.0,
+   "related_faults_tested": 1,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정",
+    "미탐 0건 기준 상한 1% 이하가 되려면 독립 관련 결함 299개 필요(현재 1)"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  },
+  {
+   "test_id": "TC-UI-03",
+   "title": "품절 상품 옆 (품절) 문구 표시 확인",
+   "requirement_ids": [
+    "REQ-UI-03"
+   ],
+   "area": "ui_text",
+   "level": 2,
+   "level_name": "AI_WITH_SAMPLING",
+   "score": 0.925,
+   "score_level": 1,
+   "factors": {
+    "clarity": 1.0,
+    "objective": 1.0,
+    "observability": 1.0,
+    "reproducibility": 1.0,
+    "measured_recall": 0.5,
+    "impact": 1.0,
+    "security": 1.0,
+    "subjective": 1.0,
+    "env_gap": 1.0,
+    "recoverability": 1.0
+   },
+   "forced": [
+    {
+     "rule": "unestablished_reliability",
+     "min_level": 2,
+     "why": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    }
+   ],
+   "reasons": [
+    "종합 점수 0.925 → Level 1",
+    "[승격 L2] 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+   ],
+   "human_intervention_reason": "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "measured_recall": null,
+   "related_faults_tested": 0,
+   "reliability": "RELIABILITY_NOT_ESTABLISHED",
+   "statistically_sufficient": false,
+   "human_review_needed": true,
+   "expansion_needs": [
+    "관련 결함 종류를 2개 이상으로 늘려 재측정"
+   ],
+   "l1_criteria_failed": [],
+   "impact": "low",
+   "security": false
+  }
+ ],
+ "experiment": {
+  "assumptions": {
+   "human_oracle": "표본 테스트의 요구사항에 결함이 있으면 사람이 반드시 찾는다(상한 가정)",
+   "human_false_positive": "사람 오탐 0 가정",
+   "human_minutes_per_test": "5분 (가정값, 실측 아님)",
+   "unit": "결함 1개 × 반복 1회 = 시행 1건. residual_rate = 남은 결함 시행 비율"
+  },
+  "n_tests": 32,
+  "fault_trials": 84,
+  "groups": [
+   {
+    "group": "AI 단독",
+    "kind": "MEASURED",
+    "human_tests_per_suite": 0,
+    "human_ratio": 0.0,
+    "residual_faults_per_repeat": 8.667,
+    "residual_rate": 0.31,
+    "severe_missed_rate": 0.131,
+    "caught_by_human_rate": 0.0,
+    "human_minutes_per_suite": null,
+    "ai_minutes_per_suite": 0.13
+   },
+   {
+    "group": "AI + 독립 검증(증빙 재계산)",
+    "kind": "MEASURED",
+    "human_tests_per_suite": 0,
+    "human_ratio": 0.0,
+    "residual_faults_per_repeat": 8.667,
+    "residual_rate": 0.31,
+    "severe_missed_rate": 0.131,
+    "caught_by_human_rate": 0.0,
+    "human_minutes_per_suite": null,
+    "ai_minutes_per_suite": 0.13,
+    "note": "재계산 검증은 판정 조작·증빙 불일치를 잡지만 새 결함은 찾지 않는다(탐지 수 동일)"
+   },
+   {
+    "group": "AI 전체 + 사람 5% (random)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 2,
+    "human_ratio": 0.062,
+    "residual_faults_per_repeat": 8.012,
+    "residual_rate": 0.286,
+    "severe_missed_rate": 0.121,
+    "caught_by_human_rate": 0.023,
+    "human_minutes_per_suite": 10,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.05,
+    "strategy": "random"
+   },
+   {
+    "group": "AI 전체 + 사람 5% (risk)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 2,
+    "human_ratio": 0.062,
+    "residual_faults_per_repeat": 8.667,
+    "residual_rate": 0.31,
+    "severe_missed_rate": 0.131,
+    "caught_by_human_rate": 0.0,
+    "human_minutes_per_suite": 10,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.05,
+    "strategy": "risk"
+   },
+   {
+    "group": "AI 전체 + 사람 5% (reliability)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 2,
+    "human_ratio": 0.062,
+    "residual_faults_per_repeat": 6.667,
+    "residual_rate": 0.238,
+    "severe_missed_rate": 0.06,
+    "caught_by_human_rate": 0.071,
+    "human_minutes_per_suite": 10,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.05,
+    "strategy": "reliability"
+   },
+   {
+    "group": "AI 전체 + 사람 5% (combined)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 2,
+    "human_ratio": 0.062,
+    "residual_faults_per_repeat": 7.667,
+    "residual_rate": 0.274,
+    "severe_missed_rate": 0.095,
+    "caught_by_human_rate": 0.036,
+    "human_minutes_per_suite": 10,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.05,
+    "strategy": "combined"
+   },
+   {
+    "group": "AI 전체 + 사람 10% (random)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 4,
+    "human_ratio": 0.125,
+    "residual_faults_per_repeat": 7.395,
+    "residual_rate": 0.264,
+    "severe_missed_rate": 0.113,
+    "caught_by_human_rate": 0.045,
+    "human_minutes_per_suite": 20,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.1,
+    "strategy": "random"
+   },
+   {
+    "group": "AI 전체 + 사람 10% (risk)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 4,
+    "human_ratio": 0.125,
+    "residual_faults_per_repeat": 8.667,
+    "residual_rate": 0.31,
+    "severe_missed_rate": 0.131,
+    "caught_by_human_rate": 0.0,
+    "human_minutes_per_suite": 20,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.1,
+    "strategy": "risk"
+   },
+   {
+    "group": "AI 전체 + 사람 10% (reliability)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 4,
+    "human_ratio": 0.125,
+    "residual_faults_per_repeat": 6.667,
+    "residual_rate": 0.238,
+    "severe_missed_rate": 0.06,
+    "caught_by_human_rate": 0.071,
+    "human_minutes_per_suite": 20,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.1,
+    "strategy": "reliability"
+   },
+   {
+    "group": "AI 전체 + 사람 10% (combined)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 4,
+    "human_ratio": 0.125,
+    "residual_faults_per_repeat": 7.667,
+    "residual_rate": 0.274,
+    "severe_missed_rate": 0.095,
+    "caught_by_human_rate": 0.036,
+    "human_minutes_per_suite": 20,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.1,
+    "strategy": "combined"
+   },
+   {
+    "group": "AI 전체 + 사람 20% (random)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 7,
+    "human_ratio": 0.219,
+    "residual_faults_per_repeat": 6.547,
+    "residual_rate": 0.234,
+    "severe_missed_rate": 0.101,
+    "caught_by_human_rate": 0.076,
+    "human_minutes_per_suite": 35,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.2,
+    "strategy": "random"
+   },
+   {
+    "group": "AI 전체 + 사람 20% (risk)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 7,
+    "human_ratio": 0.219,
+    "residual_faults_per_repeat": 8.667,
+    "residual_rate": 0.31,
+    "severe_missed_rate": 0.131,
+    "caught_by_human_rate": 0.0,
+    "human_minutes_per_suite": 35,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.2,
+    "strategy": "risk"
+   },
+   {
+    "group": "AI 전체 + 사람 20% (reliability)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 7,
+    "human_ratio": 0.219,
+    "residual_faults_per_repeat": 5.0,
+    "residual_rate": 0.179,
+    "severe_missed_rate": 0.036,
+    "caught_by_human_rate": 0.131,
+    "human_minutes_per_suite": 35,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.2,
+    "strategy": "reliability"
+   },
+   {
+    "group": "AI 전체 + 사람 20% (combined)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 7,
+    "human_ratio": 0.219,
+    "residual_faults_per_repeat": 7.667,
+    "residual_rate": 0.274,
+    "severe_missed_rate": 0.095,
+    "caught_by_human_rate": 0.036,
+    "human_minutes_per_suite": 35,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.2,
+    "strategy": "combined"
+   },
+   {
+    "group": "AI 전체 + 사람 30% (random)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 10,
+    "human_ratio": 0.312,
+    "residual_faults_per_repeat": 5.733,
+    "residual_rate": 0.205,
+    "severe_missed_rate": 0.088,
+    "caught_by_human_rate": 0.105,
+    "human_minutes_per_suite": 50,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.3,
+    "strategy": "random"
+   },
+   {
+    "group": "AI 전체 + 사람 30% (risk)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 10,
+    "human_ratio": 0.312,
+    "residual_faults_per_repeat": 6.667,
+    "residual_rate": 0.238,
+    "severe_missed_rate": 0.095,
+    "caught_by_human_rate": 0.071,
+    "human_minutes_per_suite": 50,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.3,
+    "strategy": "risk"
+   },
+   {
+    "group": "AI 전체 + 사람 30% (reliability)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 10,
+    "human_ratio": 0.312,
+    "residual_faults_per_repeat": 4.0,
+    "residual_rate": 0.143,
+    "severe_missed_rate": 0.036,
+    "caught_by_human_rate": 0.167,
+    "human_minutes_per_suite": 50,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.3,
+    "strategy": "reliability"
+   },
+   {
+    "group": "AI 전체 + 사람 30% (combined)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 10,
+    "human_ratio": 0.312,
+    "residual_faults_per_repeat": 6.0,
+    "residual_rate": 0.214,
+    "severe_missed_rate": 0.036,
+    "caught_by_human_rate": 0.095,
+    "human_minutes_per_suite": 50,
+    "ai_minutes_per_suite": 0.13,
+    "ratio": 0.3,
+    "strategy": "combined"
+   },
+   {
+    "group": "Level 정책 (L3·L4 전부 + L2 일부)",
+    "kind": "SIMULATED",
+    "human_tests_per_suite": 23,
+    "human_ratio": 0.719,
+    "residual_faults_per_repeat": 0.0,
+    "residual_rate": 0.0,
+    "severe_missed_rate": 0.0,
+    "caught_by_human_rate": 0.31,
+    "human_minutes_per_suite": 115,
+    "ai_minutes_per_suite": 0.13,
+    "strategy": "policy"
+   },
+   {
+    "group": "사람 중심 수동 테스트",
+    "kind": "NOT_RUN",
+    "note": "사람이 실제로 수행한 결과가 없어 기록하지 않음 (human-ingest 로 실측 입력 시 계산)"
+   }
+  ]
+ },
+ "human_measured": null
+}

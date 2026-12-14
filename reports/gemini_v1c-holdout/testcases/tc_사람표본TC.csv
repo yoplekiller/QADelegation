@@ -1,0 +1,8 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-ENV-01,REQ-ENV-01,browser_env,다양한 브라우저 엔진에서 결제 버튼 노출 및 문구 일치 검증,P3(표본),"1. 브라우저(chromium) /shop 열기
+2. 브라우저(firefox) /shop 열기
+3. 브라우저(webkit) /shop 열기","chrome_pg.testids.pay-button eq 결제하기
+firefox_pg.testids.pay-button eq 결제하기
+webkit_pg.testids.pay-button eq 결제하기","- chrome_pg.testids.pay-button eq 결제하기
+- firefox_pg.testids.pay-button eq 결제하기
+- webkit_pg.testids.pay-button eq 결제하기",브라우저·화면 크기별로 레이아웃이 깨지지 않는지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
