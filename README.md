@@ -41,10 +41,13 @@ python -m playwright install chromium firefox webkit
 python -m qadf run --plan plans/scripted_baseline.yaml --split dev --repeats 3 --run-id baseline-dev
 python -m qadf run --plan plans/scripted_baseline.yaml --split holdout --repeats 3 --run-id baseline-holdout
 
-# 2) 평가 + 위임 분류 + 사람 개입 실험 + 리포트(JSON/CSV/MD/HTML)
+# 2) 평가 + 누락 분석 + 체계적 False PASS + 위임 분류 + 사람 개입 실험 + 배포 권고
+#    + 리포트(JSON/CSV/MD/HTML) + TC 내보내기(reports/<name>/testcases/: CSV 5종 + testcases.xlsx)
+#    사람 TC 는 기본 블라인드(AI 판정·미탐 이력 숨김). 보이려면 --show-ai-history
 python -m qadf report --runs runs/baseline-dev runs/baseline-holdout --out reports/baseline
 
 # 3) LLM이 계획 생성 (mock: 파이프라인 확인용 / gemini: 실측, GEMINI_API_KEY 필요·유료)
+#    유료 호출 누적이 config llm.budget.max_total_krw(기본 1,000원)를 넘을 것 같으면 호출하지 않고 멈춤
 python -m qadf plan --provider mock --out plans/generated/mock.json
 python -m qadf plan --provider gemini --prompt-version v1 --out plans/generated/gemini_v1.json
 python -m qadf run --plan plans/generated/gemini_v1.json --split dev --repeats 3
@@ -62,7 +65,7 @@ python -m pytest
 
 ## 판정 상태
 
-판정은 `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `INCONCLUSIVE` 다섯 가지입니다. 실행하지 못했거나 검증 기준이 없는 테스트는 PASS가 되지 않습니다.
+판정은 `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `INCONCLUSIVE` 다섯 가지입니다. 실행하지 못했거나 검증 기준이 없는 테스트는 PASS가 되지 않습니다. 사람 검증이 필수인 테스트(L3·L4)는 TC 내보내기에서 `HUMAN_REVIEW_PENDING`으로 표시됩니다.
 
 ## 평가 지표
 
@@ -70,7 +73,10 @@ python -m pytest
 - 세부 탐지율: 심각도별, 영역별, dev/holdout별
 - 실행 품질: 요구사항 커버리지, 실행률, 반복 판정 일관성, 판정-증빙 일치율, 무결성 위반 수
 - 비용: 실행 시간, LLM 토큰·비용
-- 신뢰도 표시: 모든 비율에 Wilson 95% CI를 붙이고, 표본이 기준 미달이면 `UNESTABLISHED`로 표시합니다.
+- 판정 정확성(요구사항 단위): TP/TN/FP/FN, Accuracy, **False PASS Rate**, Miss Rate, 고유 결함 미탐률과 단측 95% 상한
+- 체계적 False PASS: 반복 전부 PASS인데 실제 결함 → 일관성 100%·정확성 0%로 따로 표시
+- 누락 분석(정답지 미사용): 요구사항·경계값·예외 코드·권한 커버리지
+- 신뢰도 표시: 모든 비율에 Wilson 95% CI를 붙이고, 표본이 기준 미달이면 `RELIABILITY_NOT_ESTABLISHED`로 표시합니다.
 
 ## 위임 분류 기준
 
@@ -83,7 +89,9 @@ python -m pytest
 
 - 종합 점수(가중치·임계값은 설정 파일)보다 **강제 승격 규칙이 우선**합니다.
 - 강제 승격 대상: 보안, critical 영향, 심각 결함 미탐 이력, 증빙 불일치, 신뢰성 미확립 등.
-- 테스트마다 판단 근거와 사람 개입 이유가 함께 출력됩니다.
+- 테스트마다 판단 근거와 사람 개입 이유, 위임 확대에 필요한 추가 검증이 함께 출력됩니다.
+- L1은 점수 외에 §21 후보 기준(탐지율 99%, 미탐 상한 1% 등)을 모두 채워야 합니다. 미탐 0건으로 상한 1%를 보이려면 독립 결함이 299개 필요해서, 지금 데이터로는 L1이 나오지 않습니다.
+- 명세 v2 대비 구현 현황: `docs/SPEC_V2_GAP.md`
 
 ## 제약 사항
 

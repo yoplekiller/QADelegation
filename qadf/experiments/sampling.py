@@ -36,7 +36,7 @@ def _unreliability(row: dict, cons: dict, classes: dict) -> float:
     u += 1 - cons.get(row["test_id"], 1.0)
     c = classes.get(row["test_id"])
     if c:
-        u += (1 - c["score"]) + (0.3 if c["reliability"] == "UNESTABLISHED" else 0)
+        u += (1 - c["score"]) + (0.3 if c["reliability"] != "ESTABLISHED" else 0)
     return u
 
 

@@ -15,7 +15,7 @@ def _worst(vals: list[str], order: list[str]) -> str:
     return max(vals, key=order.index) if vals else order[0]
 
 
-def classify(evaluation: dict, tests: dict, cfg: dict) -> list[dict]:
+def classify(evaluation: dict, tests: dict, cfg: dict, systematic: dict | None = None) -> list[dict]:
     dc = cfg["delegation"]
     ev_cfg = cfg["evaluation"]
     fv = dc["factor_values"]
@@ -26,6 +26,10 @@ def classify(evaluation: dict, tests: dict, cfg: dict) -> list[dict]:
     trials = evaluation["fault_trials"]
     clean_bad = set(evaluation["clean_failing_tests"])
     cons = evaluation["per_test_consistency"]
+    l1c = dc.get("l1_criteria") or {}
+    sys_reqs = {x["req_id"]: x for x in (systematic or {}).get("systematic_false_pass", [])
+                if x.get("status") == "UNRESOLVED"}
+    overall = evaluation["overall"]
 
     rows_by_test = defaultdict(list)
     for r in rows:
@@ -61,6 +65,8 @@ def classify(evaluation: dict, tests: dict, cfg: dict) -> list[dict]:
         meas_recall = (sum(x["detected"] for x in rel) / len(rel)) if rel else None
         established = rel_distinct >= ev_cfg["min_distinct_faults"] and rel_reps >= ev_cfg["min_repeats"]
         severe_miss = [x["fault_id"] for x in rel if not x["detected"] and x["severity"] in SEVERE]
+        any_miss = sorted({x["fault_id"] for x in rel if not x["detected"]})
+        sys_hit = [sys_reqs[q] for q in t["requirement_ids"] if q in sys_reqs]
 
         factors = {
             "clarity": fv["clarity"][clarity],
@@ -105,7 +111,47 @@ def classify(evaluation: dict, tests: dict, cfg: dict) -> list[dict]:
               f"반복 판정 일관성 {repro} < {dc['reproducibility_min']}")
         force("high_env_gap", env_gap == "high", "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)")
         force("false_positive_in_clean", tid in clean_bad, "정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심")
+        force("miss_history", bool(any_miss), f"관련 결함 미탐 이력: {any_miss}")
+        force("systematic_false_pass", bool(sys_hit),
+              "체계적 False PASS(반복 전부 PASS인데 실제 결함): "
+              + ", ".join(f"{x['fault_id']}/{x['req_id']} 일관성 {x['consistency']}·정확성 {x['accuracy']}" for x in sys_hit))
 
+        # §21 L1 후보 기준: 점수로 L1 이 나와도 전부 충족해야 L1 유지(아니면 L2 로 제한)
+        l1_fail = []
+        if l1c.get("enabled") and level == 1:
+            n_rel = rel_distinct
+            n_miss = len(any_miss)
+            upper = (1 - 0.05 ** (1 / n_rel)) if (n_rel and n_miss == 0) else (1.0 if n_rel == 0 else None)
+            checks = [
+                ("탐지율", meas_recall is not None and meas_recall >= l1c["min_recall"], f"{meas_recall} ≥ {l1c['min_recall']}"),
+                ("미탐률 95% 상한", upper is not None and upper <= l1c["max_miss_upper95"],
+                 f"관련 결함 {n_rel}개·미탐 {n_miss} → 상한 {None if upper is None else round(upper, 4)} ≤ {l1c['max_miss_upper95']}"),
+                ("오탐률", (overall.get("false_positive_rate") or 0) <= l1c["max_fpr"],
+                 f"{overall.get('false_positive_rate')} ≤ {l1c['max_fpr']}"),
+                ("판정 일관성", repro is not None and repro >= l1c["min_consistency"], f"{repro} ≥ {l1c['min_consistency']}"),
+                ("요구사항 커버리지", (overall.get("requirement_coverage_executed") or 0) >= l1c["min_requirement_coverage"],
+                 f"{overall.get('requirement_coverage_executed')} ≥ {l1c['min_requirement_coverage']}"),
+                ("증빙 일치율", not evidence_bad, "증빙 재계산 불일치 없음"),
+                ("심각 결함 미탐", not severe_miss, "0건"),
+                ("미해결 체계적 False PASS", not sys_hit, "0건"),
+            ]
+            l1_fail = [f"{name}: {cond}" for name, ok, cond in checks if not ok]
+            if l1_fail:
+                forced.append({"rule": "l1_criteria", "min_level": 2, "why": "L1 후보 기준 미충족 — " + "; ".join(l1_fail)})
+                level = 2
+
+        needs = []
+        if not established:
+            needs.append(f"관련 결함 종류를 {ev_cfg['min_distinct_faults']}개 이상으로 늘려 재측정")
+        if any_miss:
+            needs.append(f"미탐 결함 {any_miss} 원인 개선 후 새 독립 결함(holdout)으로 재검증")
+        if rel_distinct and l1c.get("max_miss_upper95"):
+            import math as _m
+            need_n = _m.ceil(_m.log(0.05) / _m.log(1 - l1c["max_miss_upper95"]))
+            if rel_distinct < need_n:
+                needs.append(f"미탐 0건 기준 상한 {l1c['max_miss_upper95']:.0%} 이하가 되려면 독립 관련 결함 {need_n}개 필요(현재 {rel_distinct})")
+        if n_assert == 0:
+            needs.append("객관적 Assertion 정의")
         reasons = [f"종합 점수 {score} → Level {score_level}"] + [f"[승격 L{f['min_level']}] {f['why']}" for f in forced]
         human_need = None
         if level >= 2:
@@ -116,7 +162,10 @@ def classify(evaluation: dict, tests: dict, cfg: dict) -> list[dict]:
             "area": t.get("area", ""), "level": level, "level_name": LEVELS[level], "score": score,
             "score_level": score_level, "factors": factors, "forced": forced, "reasons": reasons,
             "human_intervention_reason": human_need, "measured_recall": meas_recall,
-            "related_faults_tested": rel_distinct, "reliability": "ESTABLISHED" if established else "UNESTABLISHED",
+            "related_faults_tested": rel_distinct,
+            "reliability": "ESTABLISHED" if established else "RELIABILITY_NOT_ESTABLISHED",
+            "statistically_sufficient": established,
+            "human_review_needed": level >= 2, "expansion_needs": needs, "l1_criteria_failed": l1_fail,
             "impact": impact, "security": security,
         })
     return sorted(out, key=lambda x: (-x["level"], x["test_id"]))

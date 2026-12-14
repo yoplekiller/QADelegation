@@ -100,6 +100,31 @@ python -m qadf report --runs runs/baseline-dev runs/baseline-holdout --out repor
 - `[N]`을 `.N`과 같게 해석하도록 고치고 다시 실행했다(LLM 재호출 없음). 수정 전 결과는 `reports/gemini_v1c-dev_before-pathfix/`에 남겼다: Precision 14.7%, FPR 12.5%.
 - 기준선(scripted)과 v1 계획에는 `[N]` 경로가 없어 영향이 없다.
 
+## 1C. 명세 v2 지표로 다시 계산 (2026-12-14, 같은 실행 데이터 · 추가 실행·LLM 호출 없음)
+
+기존 run 결과를 새 평가 모듈로 다시 계산했다. 원본: 각 `reports/<이름>/report.md` §요구사항 단위 판정 정확성 이하.
+
+| 지표 (요구사항 단위) | 기준선 dev+holdout | Gemini v1 dev | Gemini v1c dev |
+|---|---|---|---|
+| TP / FN(False PASS) / TN / FP | 50 / 4 / 96 / 0 | 15 / 3 / 96 / 0 | 15 / 3 / 93 / 3 |
+| Accuracy | 97.3% | 97.4% | 94.7% |
+| False PASS Rate (AI PASS 중 실제 결함) | 4.0% | 3.0% | 3.1% |
+| Miss Rate (시행 단위) | 7.4% | 16.7% | 16.7% |
+| 고유 결함 미탐 / 단측 95% 상한 | 0/16 / 17.1% | 1/6 / 58.2% | 1/6 / 58.2% |
+| 체계적 False PASS | H02/REQ-STAT-01 (결함은 ACL 테스트가 탐지) | **F02/REQ-CART-03** | **F02/REQ-CART-03** |
+| 간헐 False PASS | H08/REQ-ORD-03 (3회 중 1회) | 없음 | 없음 |
+| 미탐 원인 자동 추정 | H08: 원인 미확정(판정 흔들림) | F02: 경계값 검증 부족 | F02: 경계값 검증 부족 |
+| 경계값 커버리지(누락 분석) | 5/6 | 4/6 | 1/6 |
+| 예외 응답 코드 커버리지 | 81% | 100% | 100% |
+| 배포 권고 | REVIEW_REQUIRED | REVIEW_REQUIRED | REVIEW_REQUIRED |
+
+- 고유 결함 미탐 상한: 기준선이 16개 결함을 모두 잡았어도 미탐률 상한은 17.1%다. "놓치지 않는다"고 말하려면 표본이 턱없이 적다.
+- F02는 3회 반복 모두 PASS(일관성 100%, 정확성 0%) — 명세 §14의 "100회 PASS여도 결함일 수 있다"는 사례가 실제로 나왔다.
+- 누락 분석기는 정답지 없이 Gemini 두 계획 모두 `subtotal이 30,000원 이상`을 NOT_EXERCISED로 표시했다. 단 F02를 본 뒤 만든 분석기라 근거가 아니다(§EVALUATION 누락 분석 주의).
+- 배포 권고가 모두 REVIEW_REQUIRED인 이유: 사람 필수 검증(L3·L4)이 끝나지 않았다(사람 실측 0건). v1c는 추가로 TC-ORD-04(AI 기대값 가정)가 대상 빌드에서 FAIL.
+- 위임 Level 변화: 새 규칙(AI 미탐 이력 L3, 체계적 False PASS L3) 때문에 기준선은 L2 32→30, L3 18→20(TC-STAT-01·02), Gemini는 TC-CART-03이 L3.
+- **민감도 설정(결함 1종이면 확립)의 L1 11개는 §21 L1 후보 기준 적용 후 0개**가 됐다. 11개 모두 "미탐률 95% 상한 ≤ 1%"를 못 채운다(관련 결함 1개 → 상한 95%).
+
 ## 2. 위임 Level (기본 설정)
 
 | Level | 테스트 수 |
@@ -118,7 +143,7 @@ python -m qadf report --runs runs/baseline-dev runs/baseline-holdout --out repor
 
 ### 민감도 분석
 
-`config/sensitivity_min1.yaml`로 확립 기준을 결함 1종으로 낮추면 L1이 11개가 됩니다(UI 문구·검색·수량 경계 등).
+`config/sensitivity_min1.yaml`로 확립 기준을 결함 1종으로 낮추면 점수상 L1이 11개가 됩니다(UI 문구·검색·수량 경계 등). 단 12-14 이후 §21 L1 후보 기준을 함께 적용하면 11개 모두 L2로 제한됩니다(§1C).
 
 - 설정만으로 분류가 바뀌는 것을 확인했습니다.
 - 다만 결함 1종 근거라 **기본값으로 쓰지 않습니다.**

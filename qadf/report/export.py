@@ -133,6 +133,68 @@ def render_markdown(ev, classes, cs, exp, human) -> str:
         L.append("## AI 자기 확신도 vs 실제\n")
         L.append(f"- 기대값이 맞은 테스트 평균 확신도 {c['mean_conf_correct_expectation']}, "
                  f"틀린 테스트({c['n_wrong']}개) 평균 확신도 {c['mean_conf_wrong_expectation']}\n")
+    sy = ev.get("systematic")
+    if sy:
+        c = sy["confusion"]
+        L.append("## 요구사항 단위 판정 정확성 (§20)\n")
+        L.append(f"> {sy['definition']}. 결함 변형의 무관한 요구사항과 판정 없음(NOT_RUN 등)은 제외\n")
+        L.append("| 지표 | 값 | 95% CI | 분모 |\n|---|---|---|---|")
+        L.append(f"| TP / FN(False PASS) / TN / FP | {c['TP']} / {c['FN_false_pass']} / {c['TN']} / {c['FP']} | | {c['n']} |")
+        L.append(f"| Accuracy | {_pct(sy['accuracy'])} | {_ci(sy['accuracy_ci95'])} | TP+TN+FP+FN |")
+        L.append(f"| False PASS Rate (AI PASS 중 실제 결함) | {_pct(sy['false_pass_rate'])} | {_ci(sy['false_pass_rate_ci95'])} | FN+TN |")
+        L.append(f"| Miss Rate (실제 결함 중 놓침, 시행 단위) | {_pct(sy['miss_rate_case'])} | | TP+FN |")
+        L.append(f"| 고유 결함 미탐률 | {_pct(sy['fault_miss_rate'])} | 단측 95% 상한 {_pct(sy['fault_miss_upper95_one_sided'])} | 고유 결함 {sy['unique_faults']} |")
+        L.append(f"| 반복 미탐 횟수(결함×반복) / 고유 미탐 결함 | {sy['repeated_miss_count']} / {len(sy['unique_missed_faults'])} | | |")
+        L.append(f"\n- 상한 계산: {sy['fault_miss_upper_note']}\n")
+        L.append("## 체계적 False PASS (§14)\n")
+        if sy["systematic_false_pass"] or sy["intermittent_false_pass"]:
+            L.append("| 결함 | 요구사항 | 반복 | 판정 | 일관성 | 정확성 | 종류 |\n|---|---|---|---|---|---|---|")
+            for x in sy["systematic_false_pass"] + sy["intermittent_false_pass"]:
+                L.append(f"| {x['fault_id']} | {x['req_id']} | {x['repeats']} | {x['verdicts']} | "
+                         f"{_pct(x['consistency'])} | {_pct(x['accuracy'])} | {x['kind']}"
+                         + (" (결함은 다른 요구사항 테스트가 탐지)" if x.get("fault_detected_via_other_requirement") else "") + " |")
+            L.append("\n> 일관성이 높아도 정확성이 0이면 신뢰할 수 있는 테스트가 아니다. 해당 요구사항 테스트는 L3 로 승격된다.\n")
+        else:
+            L.append("- 없음\n")
+        L.append("## 미탐 원인 (§16, 자동 추정 — 사람 확정 전)\n")
+        if sy["miss_causes"]:
+            for m in sy["miss_causes"]:
+                L.append(f"- {m['fault_id']} ({m['type']}, {m['severity']}) → **{m['cause']}** — {m['evidence']}")
+            L.append("")
+        else:
+            L.append("- 미탐 없음\n")
+    g = ev.get("gaps")
+    if g:
+        cv = g["coverage"]
+        L.append("## 테스트 누락 분석 (§6, Ground Truth 미사용)\n")
+        L.append("| 커버리지 | 값 | 표본 |\n|---|---|---|")
+        for k, name in (("requirement", "요구사항"), ("boundary", "경계값"), ("exception_code", "예외 응답 코드"),
+                        ("permission", "권한 조건(401/403)"), ("state_transition", "상태 전이")):
+            v = cv[k]
+            L.append(f"| {name} | {_pct(v.get('rate'))} | {str(v.get('covered', '')) + '/' + str(v.get('total', '')) if 'total' in v else v.get('note', '')} |")
+        L.append("")
+        nb = [b for b in g["boundaries"] if b["status"] != "COVERED"]
+        if nb:
+            L.append("| 요구사항 | 경계 조건 | 상태 | 확인한 경계값 | 확인한 바깥값 |\n|---|---|---|---|---|")
+            for b in nb:
+                L.append(f"| {b['req_id']} | {b['text']} | {b['status']} | {b['found_on'] or '-'} | {b['found_off'] or '-'} |")
+            L.append("")
+        miss_exc = [x for x in g["exception_codes"] if not x["covered"]]
+        if miss_exc:
+            L.append("- 검증 안 된 예외 코드: " + ", ".join(f"{x['req_id']} {x['code']}" for x in miss_exc))
+        if g["untested_requirements"]:
+            L.append(f"- 테스트 없는 요구사항: {g['untested_requirements']}")
+        if g["tests_without_assertion"]:
+            L.append(f"- Assertion 없는 테스트: {g['tests_without_assertion']}")
+        L.append("")
+    rl = ev.get("release")
+    if rl:
+        L.append("## 최종 품질 평가 · 배포 권고 (§27)\n")
+        L.append(f"**{rl['recommendation']}** — {rl['decided_by']}\n")
+        L.append(f"- 범위: {rl['scope']}")
+        for r in rl["residual_risks"]:
+            L.append(f"- {r}")
+        L.append(f"- 추가 테스트 필요: {'예' if rl['additional_testing_needed'] else '아니오'}\n")
     L.append("## 위임 Level\n")
     L.append("| Level | 테스트 수 |\n|---|---|")
     for k, v in cs["levels"].items():

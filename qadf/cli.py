@@ -49,6 +49,35 @@ def make_llm(name: str, model: str | None, ledger: Path | None, cfg: dict):
     return make_provider(name, model, ledger, cfg["llm"]["prices"].get(name), mock)
 
 
+def spent_krw() -> tuple[float, int]:
+    """지금까지 기록된 실제(LLM, mock 제외) 호출 비용 합계(원, 추정)."""
+    total, n = 0.0, 0
+    for led in list((ROOT / "plans").rglob("*.ledger.jsonl")) + list((ROOT / "runs").rglob("llm_ledger.jsonl")):
+        for line in led.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            c = json.loads(line)
+            if c.get("is_mock"):
+                continue
+            n += 1
+            total += c.get("cost_krw_est") or 0.0
+    return round(total, 1), n
+
+
+def _check_budget(cfg, provider):
+    """§31 유료 API 비용 상한. 상한을 넘을 것 같으면 호출하지 않는다."""
+    if provider == "mock":
+        return
+    b = cfg.get("llm", {}).get("budget", {})
+    cap, est = b.get("max_total_krw"), b.get("est_krw_per_plan_call", 0)
+    if cap is None:
+        return
+    spent, n = spent_krw()
+    print(f"유료 호출 누적 {n}회 약 {spent}원 / 상한 {cap}원 (이번 호출 예상 약 {est}원)")
+    if spent + est > cap:
+        sys.exit(f"비용 상한 초과 예상 — 호출 안 함. config llm.budget.max_total_krw 를 사용자가 올려야 진행")
+
+
 def cmd_plan(a, cfg):
     out = Path(a.out)
     ledger = out.with_suffix(".ledger.jsonl")
@@ -61,6 +90,7 @@ def cmd_plan(a, cfg):
             if h.get("prompt_version") == a.prompt_version and h.get("prompt_sha") not in (None, sha):
                 print(f"⚠ holdout 오염 경고: {a.prompt_version} 프롬프트가 holdout 평가({h['at']}) 이후 수정됨. "
                       "새 버전 이름(v2 등)으로 저장하고 holdout 은 다시 평가할 것.")
+    _check_budget(cfg, a.provider)
     prov = make_llm(a.provider, a.model, ledger, cfg)
     plan = planner_mod.plan_with_llm(prov, a.prompt_version)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -102,10 +132,16 @@ def _evaluate_all(a, cfg):
     from .evaluate.metrics import evaluate, load_runs
     from .experiments import sampling
 
+    from .analysis.gaps import analyze
+    from .evaluate.systematic import evaluate_systematic
+    from .runner import load_faults
+
     run_dirs = [Path(r) if Path(r).is_absolute() else ROOT / r for r in a.runs]
     ev = evaluate(run_dirs, cfg)
     _, _, tests = load_runs(run_dirs)
-    classes = classify(ev, tests, cfg)
+    ev["gaps"] = analyze({"tests": list(tests.values())})
+    ev["systematic"] = evaluate_systematic(ev, {f["id"]: f for f in load_faults()}, ev["gaps"], cfg["evaluation"]["ci_z"])
+    classes = classify(ev, tests, cfg, ev["systematic"])
     cs = summarize(classes)
     exp = sampling.run(ev, tests, classes, cfg)
     return ev, tests, classes, cs, exp
@@ -122,12 +158,21 @@ def cmd_report(a, cfg):
         with open(a.human, encoding="utf-8-sig") as f:
             hrows = [r | {"variant": key[r["variant"]]} for r in csv.DictReader(f)]
         human = sampling.ingest_human(ev, tests, hrows)
+    from .report.release import recommend
+    from .report.tcs import write_tc_exports
+
     out = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
+    ev["release"] = recommend(ev, classes, ev["systematic"], ev["gaps"], human)
     files = write_all(out, ev, classes, cs, exp, human)
+    files += write_tc_exports(out / "testcases", tests, classes, ev, cfg, ev["systematic"],
+                              blind=not getattr(a, "show_ai_history", False))
     o = ev["overall"]
     print(f"[{ev['label']}] Recall {o['recall']} Precision {o['precision']} FPR {o['false_positive_rate']} "
           f"일관성 {o['verdict_consistency']} 증빙일치 {o['evidence_agreement']}")
     print(f"Level: {cs['levels']}")
+    sy = ev["systematic"]
+    print(f"Accuracy {sy['accuracy']} False PASS Rate {sy['false_pass_rate']} 고유 미탐 {sy['unique_missed_faults']} "
+          f"체계적 False PASS {len(sy['systematic_false_pass'])}건 → 배포 권고 {ev['release']['recommendation']}")
     for p in files:
         print(f"  {p}")
 
@@ -199,6 +244,8 @@ def main(argv=None):
         s.add_argument("--out", required=True)
         if name == "report":
             s.add_argument("--human", help="사람이 채운 human-sheet CSV")
+            s.add_argument("--show-ai-history", action="store_true",
+                           help="사람 TC 에 과거 미탐 원인 표시(기본은 블라인드: 독립 검증용으로 숨김)")
         else:
             s.add_argument("--ratio", type=float, default=0.1)
             s.add_argument("--strategy", default="combined", choices=["random", "risk", "reliability", "combined"])

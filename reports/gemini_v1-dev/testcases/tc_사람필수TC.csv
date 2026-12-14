@@ -1,0 +1,120 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-UX-01,REQ-UX-01,usability,결제 버튼의 시각적 식별 용이성 평가,P2,1. 브라우저(chromium) /shop 열기,[주관 판정] 결제하기 버튼이 화면 내에서 두드러지고 사용자가 쉽게 찾을 수 있는 위치와 스타일로 배치되어 있는가?,- [주관 판정] 결제하기 버튼이 화면 내에서 두드러지고 사용자가 쉽게 찾을 수 있는 위치와 스타일로 배치되어 있는가?,처음 보는 사용자가 망설임 없이 다음 행동을 찾는지,(독립 검증 실험 중 숨김),코드로 비교할 검증 기준(Assertion)이 없음; 주관적 사용성 판단이 필요한 요구사항; 요구사항 기준이 모호함,5,,,,
+TC-ACL-01,REQ-ACL-01,access_control,비관리자 사용자의 관리자 API 접근 시 403 FORBIDDEN 검증,P1,"1. POST /api/admin/orders/1/status {""status"": ""PREPARING""}","r.status eq 403
+r.json.code eq FORBIDDEN","- r.status eq 403
+- r.json.code eq FORBIDDEN",다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-02,REQ-ACL-02,access_control,타 사용자의 주문 조회 및 취소 시도 시 404 NOT_FOUND 검증,P1,"1. POST /api/orders {}
+2. buyer2@test.com 로그인
+3. GET /api/orders/{{buyer1_order.json.id}}
+4. POST /api/orders/{{buyer1_order.json.id}}/cancel","r_get.status eq 404
+r_get.json.code eq NOT_FOUND
+r_cancel.status eq 404
+r_cancel.json.code eq NOT_FOUND","- r_get.status eq 404
+- r_get.json.code eq NOT_FOUND
+- r_cancel.status eq 404
+- r_cancel.json.code eq NOT_FOUND",다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-03,REQ-ACL-03,access_control,비인증 요청 시 401 응답 검증,P1,"1. GET /api/cart
+2. POST /api/orders {}","r_cart.status eq 401
+r_order.status eq 401","- r_cart.status eq 401
+- r_order.status eq 401",다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-02,REQ-AUTH-02,validation,비밀번호 길이 경계값 검사 (8자~20자),P2,"1. POST /api/signup {""email"": ""pw_short@test.com"", ""password"": ""Pass12!"", ""name"": ""단문자""}
+2. POST /api/signup {""email"": ""pw_long@test.com"", ""password"": ""Password1234567890123"", ""name"": ""장문자…
+3. POST /api/signup {""email"": ""pw_min@test.com"", ""password"": ""Pass8ch!"", ""name"": ""최소경계""}
+4. POST /api/signup {""email"": ""pw_max@test.com"", ""password"": ""Passw0rd123456789012"", ""name"": ""최대경계""}","r_short.status eq 422
+r_short.json.code eq INVALID_PASSWORD
+r_long.status eq 422
+r_long.json.code eq INVALID_PASSWORD
+r_min.status eq 201
+r_max.status eq 201","- r_short.status eq 422
+- r_short.json.code eq INVALID_PASSWORD
+- r_long.status eq 422
+- r_long.json.code eq INVALID_PASSWORD
+- r_min.status eq 201
+- r_max.status eq 201",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=medium",5,,,,
+TC-AUTH-04,REQ-AUTH-04,auth,로그인 성공 및 Bearer 토큰 인증 확인,P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}
+2. buyer1@test.com 로그인
+3. GET /api/cart","login_res.status eq 200
+cart_res.status eq 200","- login_res.status eq 200
+- cart_res.status eq 200","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-05,REQ-AUTH-05,auth,로그인 실패 5회 초과 시 계정 잠금 (ACCOUNT_LOCKED),P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+6. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","f1.status eq 401
+f1.json.code eq INVALID_CREDENTIALS
+f2.status eq 401
+f3.status eq 401
+f4.status eq 401
+f5.status eq 401
+f6.status eq 423
+f6.json.code eq ACCOUNT_LOCKED","- f1.status eq 401
+- f1.json.code eq INVALID_CREDENTIALS
+- f2.status eq 401
+- f3.status eq 401
+- f4.status eq 401
+- f5.status eq 401
+- f6.status eq 423
+- f6.json.code eq ACCOUNT_LOCKED","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-CART-03,REQ-CART-03,boundary,"장바구니 금액 및 배송비 계산 검증 (빈 장바구니, 30,000원 미만, 30,000원 이상)",P1,"1. GET /api/cart
+2. POST /api/cart/items {""product_id"": 1, ""qty"": 3}
+3. GET /api/cart
+4. POST /api/cart/items {""product_id"": 5, ""qty"": 2}
+5. GET /api/cart","r_empty.json.subtotal eq 0
+r_empty.json.shipping_fee eq 0
+r_empty.json.total eq 0
+r_under30k.json.subtotal eq 27000
+r_under30k.json.shipping_fee eq 3000
+r_under30k.json.total eq 30000
+r_over30k.json.subtotal eq 32600
+r_over30k.json.shipping_fee eq 0
+r_over30k.json.total eq 32600","- r_empty.json.subtotal eq 0
+- r_empty.json.shipping_fee eq 0
+- r_empty.json.total eq 0
+- r_under30k.json.subtotal eq 27000
+- r_under30k.json.shipping_fee eq 3000
+- r_under30k.json.total eq 30000
+- r_over30k.json.subtotal eq 32600
+- r_over30k.json.shipping_fee eq 0
+- r_over30k.json.total eq 32600",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),관련 결함 미탐 이력: ['F02']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): F02/REQ-CART-03 일관성 1.0·정확성 0.0,5,,,,
+TC-NET-02,REQ-NET-02,network,택배사 응답 지연 시 2초 이내 타임아웃(504 CARRIER_TIMEOUT) 반환,P2,"1. 택배사 응답 설정 delay=1.6 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.json.code eq CARRIER_TIMEOUT
+r.elapsed lte 2.0","- r.status eq 504
+- r.json.code eq CARRIER_TIMEOUT
+- r.elapsed lte 2.0",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-NET-03,REQ-NET-03,network,택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 (500 금지),P2,"1. 택배사 응답 설정 delay=0 fail=True
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 503
+r.json.code eq CARRIER_UNAVAILABLE
+r.status ne 500","- r.status eq 503
+- r.json.code eq CARRIER_UNAVAILABLE
+- r.status ne 500",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-ORD-01,REQ-ORD-01,payment,"주문 생성 및 결제 승인, 장바구니 비움 처리 확인",P1,"1. POST /api/orders {}
+2. GET /api/cart","order_res.status eq 201
+order_res.json.status eq PAID
+order_res.json.payment.status eq APPROVED
+order_res.json.payment.amount eq 12000
+cart_res.json.items len_eq 0","- order_res.status eq 201
+- order_res.json.status eq PAID
+- order_res.json.payment.status eq APPROVED
+- order_res.json.payment.amount eq 12000
+- cart_res.json.items len_eq 0","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical",5,,,,
+TC-PAY-01,REQ-PAY-01 REQ-STAT-02,payment,고객 주문 취소 시 환불 처리 및 재고 복구 검증,P1,"1. POST /api/orders {}
+2. POST /api/orders/{{order_res.json.id}}/cancel
+3. GET /api/products ?{""q"": ""사과""}","cancel_res.status eq 200
+cancel_res.json.status eq CANCELED
+cancel_res.json.payment.status eq REFUNDED
+cancel_res.json.refund_amount eq {{order_res.json.total}}
+prod_res.json.items.0.stock eq 50","- cancel_res.status eq 200
+- cancel_res.json.status eq CANCELED
+- cancel_res.json.payment.status eq REFUNDED
+- cancel_res.json.refund_amount eq {{order_res.json.total}}
+- prod_res.json.items.0.stock eq 50","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical",5,,,,
+TC-SESS-01,REQ-SESS-01,session,세션 유효시간 만료(1800초 경과) 시 401 SESSION_EXPIRED,P1,"1. 서버 시계 1801초 앞으로
+2. GET /api/cart","r.status eq 401
+r.json.code eq SESSION_EXPIRED","- r.status eq 401
+- r.json.code eq SESSION_EXPIRED",로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-SESS-02,REQ-SESS-02,session,로그아웃 후 기존 토큰으로 요청 시 401 응답,P1,"1. POST /api/logout
+2. GET /api/cart","r_logout.status eq 200
+r_after.status eq 401","- r_logout.status eq 200
+- r_after.status eq 401",로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,

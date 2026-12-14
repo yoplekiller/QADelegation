@@ -90,7 +90,7 @@ def test_forced_rules(tmp_path, cfg):
     assert c["T-ACL"]["level"] >= 3                                   # 보안 + 심각 결함(H03) 미탐
     assert any(f["rule"] == "severe_miss_history" for f in c["T-ACL"]["forced"])
     assert c["T-UI"]["level"] >= 2                                    # 결함 1종뿐 → 신뢰성 미확립
-    assert c["T-UI"]["reliability"] == "UNESTABLISHED"
+    assert c["T-UI"]["reliability"] == "RELIABILITY_NOT_ESTABLISHED"
     assert all(x["human_intervention_reason"] for x in c.values() if x["level"] >= 2)
 
 
@@ -101,6 +101,7 @@ def test_thresholds_from_config(tmp_path, cfg):
     _, _, c1 = _classes(tmp_path / "a", cfg, outcomes)
     relaxed = copy.deepcopy(cfg)
     relaxed["evaluation"]["min_distinct_faults"] = 1
+    relaxed["delegation"]["l1_criteria"]["enabled"] = False
     _, _, c2 = _classes(tmp_path / "b", relaxed, outcomes)
     assert c1["T-UI"]["level"] >= 2 and c2["T-UI"]["level"] == 1    # 설정만 바꿔 결과가 바뀜
     assert summarize(list(c2.values()))["levels"]["AI_AUTONOMOUS"] >= 1
@@ -124,3 +125,48 @@ def test_ingest_human_counts_only_filled_rows(tmp_path, cfg):
     h = sampling.ingest_human(ev, tests, rows)
     assert h == {"kind": "MEASURED_HUMAN", "reviewed": 1, "human_minutes": 4.0,
                  "faults_caught_that_ai_missed": 1, "human_false_positives": 0}
+
+
+def test_l1_criteria_caps_level_when_sample_small(tmp_path, cfg):
+    relaxed = copy.deepcopy(cfg)
+    relaxed["evaluation"]["min_distinct_faults"] = 1      # 점수상 L1 이 나오는 설정
+    _, _, c = _classes(tmp_path, relaxed, {"clean": {}, "F01": {"T-UI": "FAIL"}})
+    ui = c["T-UI"]
+    assert ui["level"] == 2 and ui["score_level"] == 1
+    assert any(f["rule"] == "l1_criteria" for f in ui["forced"])
+    assert any("미탐률 95% 상한" in x for x in ui["l1_criteria_failed"])
+    assert any("299" in x for x in ui["expansion_needs"])   # 미탐 0건 기준 1% 상한에 필요한 결함 수
+
+
+def test_systematic_false_pass_forces_l3_and_release_exports(tmp_path, cfg):
+    from qadf.evaluate.systematic import evaluate_systematic
+    from qadf.report.release import recommend
+    from qadf.report.tcs import write_tc_exports
+    from qadf.runner import load_faults
+
+    rd = make_run(tmp_path, "r", {"clean": {}, "F02": {}}, repeats=3)   # F02 를 3번 다 놓침
+    ev = evaluate([rd], cfg)
+    _, _, tests = load_runs([rd])
+    sy = evaluate_systematic(ev, {f["id"]: f for f in load_faults()}, None)
+    assert [x["fault_id"] for x in sy["systematic_false_pass"]] == ["F02"]
+    cl = {c["test_id"]: c for c in classify(ev, tests, cfg, sy)}
+    f02_tests = [t for t, x in tests.items() if "REQ-CART-03" in x["requirement_ids"]]
+    assert f02_tests and all(cl[t]["level"] >= 3 for t in f02_tests)
+    assert any(f["rule"] == "systematic_false_pass" for f in cl[f02_tests[0]]["forced"])
+
+    rel = recommend(ev, list(cl.values()), sy, None)
+    assert rel["recommendation"] == "REVIEW_REQUIRED"        # 사람 필수 검증 대기
+    assert "담당자" in rel["decided_by"]
+
+    files = write_tc_exports(tmp_path / "tc", tests, list(cl.values()), ev, cfg, sy, blind=True)
+    names = {f.name for f in files}
+    assert {"tc_전체TC.csv", "tc_사람필수TC.csv", "tc_사람표본TC.csv", "tc_탐색결함등록.csv", "testcases.xlsx"} <= names
+    import csv
+    with open(tmp_path / "tc" / "tc_전체TC.csv", encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows[0]) == 21
+    assert any("HUMAN_REVIEW_PENDING" in r["실행 결과"] for r in rows)
+    with open(tmp_path / "tc" / "tc_사람필수TC.csv", encoding="utf-8-sig") as f:
+        hum = list(csv.DictReader(f))
+    assert hum and all("숨김" in r["과거 미탐 원인"] for r in hum)        # 블라인드
+    assert not any("AI PASS" in " ".join(r.values()) for r in hum)        # AI 판정 비노출

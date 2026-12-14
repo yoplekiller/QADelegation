@@ -140,7 +140,7 @@ def evaluate(run_dirs: list[Path], cfg: dict) -> dict:
             reps = len({t["repeat"] for t in ts})
             est = distinct >= ev_cfg["min_distinct_faults"] and reps >= ev_cfg["min_repeats"]
             out[g] = {"detected": k, "trials": len(ts), "distinct_faults": distinct, "recall": ratio(k, len(ts)),
-                      "ci95": wilson(k, len(ts), z), "reliability": "ESTABLISHED" if est else "UNESTABLISHED"}
+                      "ci95": wilson(k, len(ts), z), "reliability": "ESTABLISHED" if est else "RELIABILITY_NOT_ESTABLISHED"}
         return out
 
     # 테스트 영역별 FPR

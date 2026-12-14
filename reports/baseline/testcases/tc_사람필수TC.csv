@@ -1,0 +1,76 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-UX-01,REQ-UX-01,usability,결제 버튼을 쉽게 찾을 수 있는가 (주관),P2,1. 브라우저(chromium) /shop 열기,[주관 판정] 결제 버튼을 사용자가 쉽게 찾을 수 있는가? 기준은 요구사항에 정의되지 않았다.,- [주관 판정] 결제 버튼을 사용자가 쉽게 찾을 수 있는가? 기준은 요구사항에 정의되지 않았다.,처음 보는 사용자가 망설임 없이 다음 행동을 찾는지,(독립 검증 실험 중 숨김),코드로 비교할 검증 기준(Assertion)이 없음; 주관적 사용성 판단이 필요한 요구사항; 요구사항 기준이 모호함,5,,,,
+TC-ACL-01,REQ-ACL-01,access_control,구매자가 관리자 API 호출 시 403,P1,"1. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""PREPARING""}",s.status eq 403,- s.status eq 403,다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-02,REQ-ACL-02,access_control,타인 주문 조회 404,P1,1. None /api/orders/{{o.json.id}},g.status eq 404,- g.status eq 404,다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-03,REQ-ACL-02,access_control,타인 주문 취소 404,P1,1. POST /api/orders/{{o.json.id}}/cancel,c.status eq 404,- c.status eq 404,다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=critical",5,,,,
+TC-ACL-04,REQ-ACL-03,access_control,비로그인 장바구니 401,P1,1. None /api/cart,r.status eq 401,- r.status eq 401,다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-03,REQ-AUTH-02,validation,비밀번호 7자(최소-1) 거절,P2,"1. POST /api/signup {""email"": ""pw7@test.com"", ""password"": ""Abc123!"", ""name"": ""신규""}","r.status eq 422
+r.json.code eq INVALID_PASSWORD","- r.status eq 422
+- r.json.code eq INVALID_PASSWORD",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=medium",5,,,,
+TC-AUTH-04,REQ-AUTH-02,validation,"비밀번호 8자(최소) 허용, 20자(최대) 허용",P2,"1. POST /api/signup {""email"": ""pw8@test.com"", ""password"": ""Abcd123!"", ""name"": ""신규""}
+2. POST /api/signup {""email"": ""pw20@test.com"", ""password"": ""Abcdefgh1234567890!!"", ""name"": ""신규""}","r8.status eq 201
+r20.status eq 201","- r8.status eq 201
+- r20.status eq 201",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=medium",5,,,,
+TC-AUTH-05,REQ-AUTH-02,validation,비밀번호 21자(최대+1) 거절,P2,"1. POST /api/signup {""email"": ""pw21@test.com"", ""password"": ""Abcdefgh1234567890!!!"", ""name"": ""신규""}",r.status eq 422,- r.status eq 422,요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=medium",5,,,,
+TC-AUTH-07,REQ-AUTH-04,auth,로그인 후 토큰으로 내 정보 조회,P1,1. None /api/me,"me.status eq 200
+me.json.email eq buyer1@test.com","- me.status eq 200
+- me.json.email eq buyer1@test.com","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-08,REQ-AUTH-05,auth,5회 실패 후 올바른 비밀번호도 423 잠금,P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+6. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","w1.json.code eq INVALID_CREDENTIALS
+r.status eq 423
+r.json.code eq ACCOUNT_LOCKED","- w1.json.code eq INVALID_CREDENTIALS
+- r.status eq 423
+- r.json.code eq ACCOUNT_LOCKED","잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-AUTH-09,REQ-AUTH-05,auth,4회 실패 후 올바른 비밀번호는 성공(경계),P1,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""wrong""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}",r.status eq 200,- r.status eq 200,"잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지",(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-NET-02,REQ-NET-02,network,택배사 3초 지연 시 2초 안 504,P2,"1. 택배사 응답 설정 delay=3 fail=None
+2. None /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.elapsed lt 2","- r.status eq 504
+- r.elapsed lt 2",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-NET-03,REQ-NET-03,network,택배사 연결 실패 시 503,P2,"1. 택배사 응답 설정 delay=None fail=True
+2. None /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 503
+r.json.code eq CARRIER_UNAVAILABLE","- r.status eq 503
+- r.json.code eq CARRIER_UNAVAILABLE",느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지,(독립 검증 실험 중 숨김),테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),5,,,,
+TC-ORD-01,REQ-ORD-01,payment,주문 성공 시 PAID·결제 승인·장바구니 비움,P1,"1. POST /api/orders {}
+2. None /api/cart","o.status eq 201
+o.json.status eq PAID
+o.json.payment.status eq APPROVED
+o.json.payment.amount eq {{o.json.total}}
+o.json.total eq 12000
+c.json.items len_eq 0","- o.status eq 201
+- o.json.status eq PAID
+- o.json.payment.status eq APPROVED
+- o.json.payment.amount eq {{o.json.total}}
+- o.json.total eq 12000
+- c.json.items len_eq 0","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical",5,,,,
+TC-ORD-05,REQ-ORD-03,data_integrity,주문 후 재고 차감,P1,1. None /api/products/3,p.json.stock eq 8,- p.json.stock eq 8,주문·취소 후 재고·내역 화면이 서로 맞는지,(독립 검증 실험 중 숨김),심각 결함 미탐 이력: ['H08']; 반복 판정 일관성 0.667 < 0.9; 관련 결함 미탐 이력: ['H08'],5,,,,
+TC-PAY-01,REQ-PAY-01,payment,취소 시 배송비 포함 전액 환불·재고 복구,P1,"1. POST /api/orders/{{o.json.id}}/cancel
+2. None /api/products/1","c.json.payment.status eq REFUNDED
+c.json.refund_amount eq {{o.json.total}}
+p.json.stock eq 50","- c.json.payment.status eq REFUNDED
+- c.json.refund_amount eq {{o.json.total}}
+- p.json.stock eq 50","화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지",(독립 검증 실험 중 숨김),"보안 관련=False, 영향도=critical",5,,,,
+TC-SESS-01,REQ-SESS-01,session,1799초 경과 시 세션 유효,P1,"1. 서버 시계 1799초 앞으로
+2. None /api/me",me.status eq 200,- me.status eq 200,로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-SESS-02,REQ-SESS-01,session,1801초 경과 시 SESSION_EXPIRED,P1,"1. 서버 시계 1801초 앞으로
+2. None /api/me","me.status eq 401
+me.json.code eq SESSION_EXPIRED","- me.status eq 401
+- me.json.code eq SESSION_EXPIRED",로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-SESS-03,REQ-SESS-02,session,로그아웃 후 같은 토큰 401,P1,1. None /api/me,me.status eq 401,- me.status eq 401,로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지,(독립 검증 실험 중 숨김),"보안 관련=True, 영향도=high",5,,,,
+TC-STAT-01,REQ-STAT-01,state_transition,관리자 정상 상태 전이 PAID→PREPARING→SHIPPING→DELIVERED,P1,"1. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""PREPARING""}
+2. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""SHIPPING""}
+3. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""DELIVERED""}","s1.json.status eq PREPARING
+s2.json.status eq SHIPPING
+s3.json.status eq DELIVERED","- s1.json.status eq PREPARING
+- s2.json.status eq SHIPPING
+- s3.json.status eq DELIVERED","주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지",(독립 검증 실험 중 숨김),체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0,5,,,,
+TC-STAT-02,REQ-STAT-01,state_transition,단계 건너뛰기 409,P1,"1. POST /api/admin/orders/{{o.json.id}}/status {""status"": ""SHIPPING""}","s.status eq 409
+s.json.code eq INVALID_TRANSITION","- s.status eq 409
+- s.json.code eq INVALID_TRANSITION","주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지",(독립 검증 실험 중 숨김),체계적 False PASS(반복 전부 PASS인데 실제 결함): H02/REQ-STAT-01 일관성 1.0·정확성 0.0,5,,,,

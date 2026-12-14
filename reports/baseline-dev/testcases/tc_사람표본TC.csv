@@ -1,0 +1,10 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-CART-03,REQ-CART-02,cart_order,품절 상품 담기 409 SOLD_OUT,P3(표본),"1. POST /api/cart/items {""product_id"": 6, ""qty"": 1}",r.json.code eq SOLD_OUT,- r.json.code eq SOLD_OUT,요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
+TC-SRCH-01,REQ-SRCH-01,search,이름 검색,P3(표본),"1. None /api/products ?{""q"": ""사과""}","r.json.count eq 1
+r.json.items[*].name all contains 사과","- r.json.count eq 1
+- r.json.items[*].name all contains 사과",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
+TC-SRCH-03,REQ-SRCH-02,search,가격 범위 경계값 포함,P3(표본),"1. None /api/products ?{""min_price"": 9000, ""max_price"": 15000}","r.json.count eq 3
+r.json.items[*].price all gte 9000
+r.json.items[*].price all lte 15000","- r.json.count eq 3
+- r.json.items[*].price all gte 9000
+- r.json.items[*].price all lte 15000",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
