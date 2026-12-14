@@ -1,0 +1,341 @@
+# QADF 리포트 — gemini_v1c-mutdev
+
+> 결과 성격: **실측** · 계획: `llm` gemini-3.8-flash · 분할: dev · 반복 3회 · 테스트 32개 · 결함 57개
+
+## 전체 지표
+
+| 지표 | 값 | 95% CI | 표본 |
+|---|---|---|---|
+| Recall (결함 단위, 과반 반복 탐지) | 71.9% | [59–82%] | 결함 41/57 |
+| Recall (결함×반복 시행) | 71.9% | [65–78%] | 결함×반복 171 |
+| Precision | 51.6% | [47–57%] | FAIL 보고 378 |
+| F1 | 0.601 | | |
+| False Positive Rate (정상 버전 FAIL) | 3.1% | [1–9%] | |
+| False Negative Rate | 28.1% | | |
+| 요구사항 커버리지(실행 기준) | 97.0% | | 미커버: REQ-UX-01 |
+| 테스트 실행률 (PASS+FAIL) | 94.6% | | {'PASS': 4890, 'FAIL': 378, 'BLOCKED': 300} |
+| 판정 일관성 (반복 간) | 100.0% | | 불일치 0건 |
+| 판정-증빙 일치율 (독립 재계산) | 100.0% | | |
+| 무결성 위반 | 0 | | |
+| 실행 시간 | 1595.0초 | | 테스트당 평균 0.205초 |
+| LLM 호출 / 토큰 | 1회 / 입력 2,798 · 출력 13,273 | | 비용 0.051872 |
+
+## 심각도별 탐지율
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| critical | 21/30 | 70.0% | [52–83%] | 10 | ESTABLISHED |
+| high | 45/57 | 78.9% | [67–88%] | 19 | ESTABLISHED |
+| low | 15/15 | 100.0% | [80–100%] | 5 | ESTABLISHED |
+| medium | 42/69 | 60.9% | [49–72%] | 23 | ESTABLISHED |
+
+## 결함 영역별 탐지율
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| access_control | 15/15 | 100.0% | [80–100%] | 5 | ESTABLISHED |
+| auth | 18/21 | 85.7% | [65–95%] | 7 | ESTABLISHED |
+| boundary | 18/27 | 66.7% | [48–81%] | 9 | ESTABLISHED |
+| calculation | 6/6 | 100.0% | [61–100%] | 2 | ESTABLISHED |
+| cart_order | 9/15 | 60.0% | [36–80%] | 5 | ESTABLISHED |
+| data_integrity | 0/3 | 0.0% | [0–56%] | 1 | RELIABILITY_NOT_ESTABLISHED |
+| network | 0/3 | 0.0% | [0–56%] | 1 | RELIABILITY_NOT_ESTABLISHED |
+| payment | 3/3 | 100.0% | [44–100%] | 1 | RELIABILITY_NOT_ESTABLISHED |
+| search | 15/18 | 83.3% | [61–94%] | 6 | ESTABLISHED |
+| session | 0/6 | 0.0% | [0–39%] | 2 | ESTABLISHED |
+| state_transition | 9/9 | 100.0% | [70–100%] | 3 | ESTABLISHED |
+| ui_text | 9/9 | 100.0% | [70–100%] | 3 | ESTABLISHED |
+| validation | 21/36 | 58.3% | [42–73%] | 12 | ESTABLISHED |
+
+## 분할별
+
+| 구분 | 탐지/시행 | Recall | 95% CI | 결함 종류 수 | 신뢰성 |
+|---|---|---|---|---|---|
+| dev | 123/171 | 71.9% | [65–78%] | 57 | ESTABLISHED |
+
+## 결함별 탐지
+
+| 결함 | 분할 | 유형 | 심각도 | 탐지/반복 | 잡은 테스트 |
+|---|---|---|---|---|---|
+| M001 | dev | boundary | high | 0/3 | — (미탐) |
+| M002 | dev | boundary | high | 0/3 | — (미탐) |
+| M004 | dev | boundary | high | 3/3 | TC-AUTH-05 |
+| M007 | dev | boundary | critical | 3/3 | TC-CART-03, TC-ORD-01 |
+| M008 | dev | boundary | critical | 3/3 | TC-CART-03, TC-ORD-01 |
+| M009 | dev | boundary | medium | 0/3 | — (미탐) |
+| M011 | dev | inverted_condition | high | 3/3 | TC-ACL-03, TC-CART-01, TC-ORD-05, TC-SESS-01 |
+| M012 | dev | wrong_logic | high | 3/3 | TC-ACL-03 |
+| M013 | dev | inverted_condition | high | 3/3 | TC-CART-01, TC-ORD-05, TC-SESS-01 |
+| M014 | dev | inverted_condition | high | 3/3 | TC-CART-01, TC-ORD-05, TC-SESS-01 |
+| M015 | dev | wrong_calculation | high | 3/3 | TC-CART-01, TC-ORD-05 |
+| M017 | dev | inverted_condition | medium | 3/3 | TC-AUTH-01, TC-AUTH-02, TC-AUTH-03 |
+| M018 | dev | inverted_condition | medium | 3/3 | TC-AUTH-01, TC-AUTH-02, TC-AUTH-03 |
+| M019 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M020 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M022 | dev | boundary | medium | 3/3 | TC-AUTH-02 |
+| M023 | dev | inverted_condition | medium | 3/3 | TC-AUTH-01, TC-AUTH-03 |
+| M024 | dev | boundary | medium | 3/3 | TC-AUTH-03 |
+| M025 | dev | boundary | medium | 0/3 | — (미탐) |
+| M026 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M027 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M029 | dev | boundary | medium | 3/3 | TC-AUTH-03 |
+| M031 | dev | inverted_condition | high | 0/3 | — (미탐) |
+| M032 | dev | wrong_logic | high | 3/3 | TC-AUTH-05 |
+| M033 | dev | wrong_condition | high | 3/3 | TC-AUTH-05 |
+| M036 | dev | boundary | low | 3/3 | TC-SRCH-04 |
+| M037 | dev | boundary | low | 3/3 | TC-SRCH-04 |
+| M040 | dev | wrong_condition | medium | 3/3 | TC-SRCH-02 |
+| M041 | dev | wrong_condition | medium | 3/3 | TC-SRCH-03 |
+| M042 | dev | wrong_condition | medium | 3/3 | TC-SRCH-03 |
+| M043 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M044 | dev | inverted_condition | critical | 0/3 | — (미탐) |
+| M046 | dev | wrong_condition | high | 0/3 | — (미탐) |
+| M048 | dev | boundary | high | 3/3 | TC-CART-03 |
+| M050 | dev | wrong_logic | high | 3/3 | TC-CART-03, TC-ORD-02 |
+| M052 | dev | inverted_condition | medium | 3/3 | TC-CART-01 |
+| M055 | dev | boundary | medium | 3/3 | TC-CART-01 |
+| M056 | dev | boundary | medium | 0/3 | — (미탐) |
+| M058 | dev | wrong_condition | medium | 0/3 | — (미탐) |
+| M059 | dev | boundary | medium | 3/3 | TC-CART-02 |
+| M060 | dev | boundary | medium | 3/3 | TC-CART-02 |
+| M062 | dev | wrong_condition | critical | 0/3 | — (미탐) |
+| M063 | dev | inverted_condition | critical | 3/3 | TC-ORD-01, TC-ORD-02, TC-ORD-05 |
+| M064 | dev | inverted_condition | high | 3/3 | TC-ORD-02 |
+| M066 | dev | wrong_condition | critical | 0/3 | — (미탐) |
+| M069 | dev | wrong_calculation | high | 3/3 | TC-ORD-02 |
+| M070 | dev | inverted_condition | critical | 3/3 | TC-PAY-01, TC-STAT-02 |
+| M071 | dev | wrong_condition | critical | 3/3 | TC-ACL-02, TC-PAY-01, TC-STAT-02 |
+| M072 | dev | wrong_condition | critical | 3/3 | TC-ACL-02 |
+| M073 | dev | wrong_condition | critical | 3/3 | TC-ACL-01, TC-STAT-01 |
+| M074 | dev | inverted_condition | high | 3/3 | TC-STAT-01 |
+| M075 | dev | wrong_logic | high | 3/3 | TC-STAT-01 |
+| M076 | dev | wrong_condition | high | 3/3 | TC-STAT-01 |
+| M077 | dev | inverted_condition | medium | 3/3 | TC-NET-01, TC-NET-02, TC-NET-03 |
+| M078 | dev | wrong_condition | low | 3/3 | TC-UI-03 |
+| M079 | dev | boundary | low | 3/3 | TC-UI-03 |
+| M080 | dev | boundary | low | 3/3 | TC-UI-03 |
+
+## 오탐(FP) 목록 (엄격 기준: 결함의 요구사항과 다른 테스트의 FAIL)
+
+- 분류: 결함의 다른 증상(clean 에선 FAIL 없음) 33건 · 헛경보 150건 — Precision 수치는 엄격 기준 그대로
+
+- [헛경보] clean r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] clean r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] clean r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M001 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M001 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M001 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M002 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M002 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M002 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M004 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M004 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M004 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M007 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M007 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M007 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M008 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M008 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M008 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M009 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M009 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M009 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [다른 증상] M011 r0 `TC-SESS-02` — logout_res.status eq 200 (실제 401)
+- [다른 증상] M011 r0 `TC-ACL-01` — r.status eq 403 (실제 401); r.json.code eq 'FORBIDDEN' (실제 'UNAUTHORIZED')
+- [다른 증상] M011 r1 `TC-SESS-02` — logout_res.status eq 200 (실제 401)
+- [다른 증상] M011 r1 `TC-ACL-01` — r.status eq 403 (실제 401); r.json.code eq 'FORBIDDEN' (실제 'UNAUTHORIZED')
+- [다른 증상] M011 r2 `TC-SESS-02` — logout_res.status eq 200 (실제 401)
+- [다른 증상] M011 r2 `TC-ACL-01` — r.status eq 403 (실제 401); r.json.code eq 'FORBIDDEN' (실제 'UNAUTHORIZED')
+- [헛경보] M012 r0 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M012 r1 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+- [헛경보] M012 r2 `TC-ORD-04` — ord2.status eq 200 (실제 201)
+
+## AI 자기 확신도 vs 실제
+
+- 기대값이 맞은 테스트 평균 확신도 1.0, 틀린 테스트(1개) 평균 확신도 1.0
+
+## 요구사항 단위 판정 정확성 (§20)
+
+> 단위=(변형,요구사항,반복). Positive=결함 변형의 결함 요구사항, Negative=clean 의 모든 요구사항. 결함 변형의 무관한 요구사항과 판정 없음(NOT_RUN 등)은 제외
+
+| 지표 | 값 | 95% CI | 분모 |
+|---|---|---|---|
+| TP / FN(False PASS) / TN / FP | 195 / 93 / 93 / 3 | | 384 |
+| Accuracy | 75.0% | [70–79%] | TP+TN+FP+FN |
+| False PASS Rate (AI PASS 중 실제 결함) | 50.0% | [43–57%] | FN+TN |
+| Miss Rate (실제 결함 중 놓침, 시행 단위) | 32.3% | | TP+FN |
+| 고유 결함 미탐률 | 28.1% | 단측 95% 상한 39.5% | 고유 결함 57 |
+| 반복 미탐 횟수(결함×반복) / 고유 미탐 결함 | 48 / 16 | | |
+
+- 상한 계산: Clopper-Pearson 단측 95% 상한 · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)
+
+| 탐지 기준 (결함 단위) | 탐지 | 비율 | 정의 |
+|---|---|---|---|
+| 엄격(기본) | 41/57 | 71.9% | 결함 요구사항의 테스트가 FAIL (기본 지표) |
+| 증상 | 42/57 | 73.7% | 어느 테스트든 clean PASS → FAIL (다른 요구사항에서 증상만 잡은 것 포함) |
+| 이상 신호 | 45/57 | 78.9% | clean PASS → FAIL 또는 BLOCKED/INCONCLUSIVE (AI 가 결함이라고 말하지 않은 이상 신호 포함) |
+
+> 엄격과 신호의 차이 = AI 실행 중 이상이 보였는데 결함으로 보고되지 않은 결함. 사람 검토 대상.
+
+## 체계적 False PASS (§14)
+
+| 결함 | 요구사항 | 반복 | 판정 | 일관성 | 정확성 | 종류 |
+|---|---|---|---|---|---|---|
+| M001 | REQ-SESS-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M002 | REQ-SESS-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M007 | REQ-ORD-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M008 | REQ-ORD-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M009 | REQ-NET-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M011 | REQ-AUTH-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M013 | REQ-AUTH-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M014 | REQ-AUTH-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M015 | REQ-AUTH-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M015 | REQ-SESS-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M019 | REQ-AUTH-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M019 | REQ-AUTH-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M019 | REQ-AUTH-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M020 | REQ-AUTH-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M023 | REQ-AUTH-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M025 | REQ-AUTH-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M026 | REQ-AUTH-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M027 | REQ-AUTH-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M031 | REQ-AUTH-05 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M043 | REQ-SRCH-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M044 | REQ-ORD-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M044 | REQ-PAY-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M044 | REQ-SRCH-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M046 | REQ-CART-03 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M056 | REQ-CART-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M058 | REQ-CART-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M062 | REQ-ORD-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M063 | REQ-CART-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M063 | REQ-ORD-04 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS (결함은 다른 요구사항 테스트가 탐지) |
+| M066 | REQ-CART-02 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+| M066 | REQ-ORD-01 | 3 | {'PASS': 3} | 100.0% | 0.0% | SYSTEMATIC_FALSE_PASS |
+
+> 일관성이 높아도 정확성이 0이면 신뢰할 수 있는 테스트가 아니다. 해당 요구사항 테스트는 L3 로 승격된다.
+
+## 미탐 원인 (§16, 자동 추정 — 사람 확정 전)
+
+- M001 (boundary, high) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+- M002 (boundary, high) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+- M009 (boundary, medium) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+- M019 (wrong_condition, medium) → **경계값 검증 부족** — 8자 이상 → PARTIAL (on [], off [7]); 20자 이하 → PARTIAL (on [], off [21]); 1~20자 → PARTIAL (on [], off [0, 21])
+- M020 (wrong_condition, medium) → **경계값 검증 부족** — 8자 이상 → PARTIAL (on [], off [7]); 20자 이하 → PARTIAL (on [], off [21])
+- M025 (boundary, medium) → **경계값 검증 부족** — 1~20자 → PARTIAL (on [], off [0, 21])
+- M026 (wrong_condition, medium) → **경계값 검증 부족** — 1~20자 → PARTIAL (on [], off [0, 21])
+- M027 (wrong_condition, medium) → **경계값 검증 부족** — 1~20자 → PARTIAL (on [], off [0, 21])
+- M031 (inverted_condition, high) → **실행 결과 해석 오류** — 정상 버전에선 PASS 인 테스트 14개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-ACL-01, TC-ACL-02, TC-CART-01, TC-CART-02, TC-CART-03, TC-ORD-01
+- M043 (wrong_condition, medium) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+- M044 (inverted_condition, critical) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+- M046 (wrong_condition, high) → **경계값 검증 부족** — subtotal이 30,000원 이상 → NOT_EXERCISED (on [], off [])
+- M056 (boundary, medium) → **실행 결과 해석 오류** — 정상 버전에선 PASS 인 테스트 1개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-CART-02
+- M058 (wrong_condition, medium) → **실행 결과 해석 오류** — 정상 버전에선 PASS 인 테스트 9개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-ACL-02, TC-CART-02, TC-CART-03, TC-ORD-01, TC-ORD-02, TC-ORD-03
+- M062 (wrong_condition, critical) → **실행 결과 해석 오류** — 정상 버전에선 PASS 인 테스트 1개가 BLOCKED/INCONCLUSIVE — 전제조건 실패를 결함으로 보고하지 않음: TC-CART-02
+- M066 (wrong_condition, critical) → **검증 항목 누락** — 관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)
+
+## 테스트 누락 분석 (§6, Ground Truth 미사용)
+
+| 커버리지 | 값 | 표본 |
+|---|---|---|
+| 요구사항 | 97.0% | 32/33 |
+| 경계값 | 16.7% | 1/6 |
+| 예외 응답 코드 | 100.0% | 37/37 |
+| 권한 조건(401/403) | 100.0% | 5/5 |
+| 상태 전이 | - | 미측정 — 상태 전이표 추출 미구현 |
+
+| 요구사항 | 경계 조건 | 상태 | 확인한 경계값 | 확인한 바깥값 |
+|---|---|---|---|---|
+| REQ-AUTH-02 | 8자 이상 | PARTIAL | - | [7] |
+| REQ-AUTH-02 | 20자 이하 | PARTIAL | - | [21] |
+| REQ-AUTH-03 | 1~20자 | PARTIAL | - | [0, 21] |
+| REQ-CART-01 | 1~10 | PARTIAL | [1] | [0, 11] |
+| REQ-CART-03 | subtotal이 30,000원 이상 | NOT_EXERCISED | - | - |
+
+- 테스트 없는 요구사항: ['REQ-UX-01']
+
+## 최종 품질 평가 · 배포 권고 (§27)
+
+**REVIEW_REQUIRED** — 규칙 기반 권고 — 최종 배포 결정은 권한 있는 담당자
+
+- 범위: {'tests': 32, 'status_counts': {'PASS': 93, 'FAIL': 3}, 'completion_rate': 1.0, 'requirement_coverage': 0.97}
+- 대상 빌드에서 영향도 high 이상 테스트 1개 FAIL — 결함인지 AI 기대값 오류인지 사람 확인 전 배포 보류: TC-ORD-04
+- 미검증 요구사항: ['REQ-UX-01']
+- 신뢰성 미확립 영역: ['access_control', 'browser_env', 'data_integrity', 'duplicate_request', 'network', 'search', 'session', 'ui_text', 'validation']
+- 미해결 체계적 False PASS: M001/REQ-SESS-01, M002/REQ-SESS-01, M007/REQ-ORD-02, M008/REQ-ORD-02, M009/REQ-NET-02, M011/REQ-AUTH-04, M013/REQ-AUTH-04, M014/REQ-AUTH-04, M015/REQ-AUTH-04, M015/REQ-SESS-01, M019/REQ-AUTH-01, M019/REQ-AUTH-02, M019/REQ-AUTH-03, M020/REQ-AUTH-02, M023/REQ-AUTH-02, M025/REQ-AUTH-03, M026/REQ-AUTH-03, M027/REQ-AUTH-03, M031/REQ-AUTH-05, M043/REQ-SRCH-03, M044/REQ-ORD-03, M044/REQ-PAY-01, M044/REQ-SRCH-04, M046/REQ-CART-03, M056/REQ-CART-01, M058/REQ-CART-01, M062/REQ-ORD-01, M063/REQ-CART-02, M063/REQ-ORD-04, M066/REQ-CART-02, M066/REQ-ORD-01 (실험실 결함 변형 기준 — 대상 빌드의 같은 영역도 AI 판정을 믿기 어려움)
+- 경계값 미검증: REQ-AUTH-02 8자 이상(PARTIAL), REQ-AUTH-02 20자 이하(PARTIAL), REQ-AUTH-03 1~20자(PARTIAL), REQ-CART-01 1~10(PARTIAL), REQ-CART-03 subtotal이 30,000원 이상(NOT_EXERCISED)
+- 추가 테스트 필요: 예
+
+## 위임 Level
+
+| Level | 테스트 수 |
+|---|---|
+| AI_AUTONOMOUS | 0 |
+| AI_WITH_SAMPLING | 10 |
+| AI_WITH_HUMAN_REVIEW | 22 |
+| HUMAN_REQUIRED | 0 |
+
+- AI 완전 위임 비율: 0.0%
+- 강제 승격 규칙 적용 횟수: {'systematic_false_pass': 17, 'miss_history': 14, 'unestablished_reliability': 11, 'high_impact': 11, 'security_or_critical': 10, 'severe_miss_history': 8, 'hard_recovery': 4, 'high_env_gap': 2, 'l1_criteria': 2, 'false_positive_in_clean': 1}
+
+| 테스트 | Level | 점수 | 신뢰성 | 사람 개입 이유 |
+|---|---|---|---|---|
+| TC-ACL-01 일반 회원의 관리자 API 호출 시 403 FORBIDDEN 검증 | AI_WITH_HUMAN_REVIEW | 0.84 | RELIABILITY_NOT_ESTABLISHED | 보안 관련=True, 영향도=critical |
+| TC-ACL-02 타인의 주문 조회/취소 시 404 NOT_FOUND 검증 | AI_WITH_HUMAN_REVIEW | 0.84 | ESTABLISHED | 보안 관련=True, 영향도=critical |
+| TC-ACL-03 비로그인 상태 요청 시 401 오류 검증 | AI_WITH_HUMAN_REVIEW | 0.87 | ESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-AUTH-01 회원가입 성공 및 이메일 형식 유효성 검사 | AI_WITH_HUMAN_REVIEW | 0.932 | ESTABLISHED | 관련 결함 미탐 이력: ['M019']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0 |
+| TC-AUTH-02 회원가입 비밀번호 길이 경계값 검사 (7자, 21자 위반) | AI_WITH_HUMAN_REVIEW | 0.85 | ESTABLISHED | 보안 관련=True, 영향도=medium; 관련 결함 미탐 이력: ['M019', 'M020']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M023/REQ-AUTH-02 일관성 1.0·정확성 0.0 |
+| TC-AUTH-03 회원가입 이름 길이 유효성 검사 및 이메일 중복 검증 | AI_WITH_HUMAN_REVIEW | 0.903 | ESTABLISHED | 관련 결함 미탐 이력: ['M019', 'M025', 'M026', 'M027']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M027/REQ-AUTH-03 일관성 1.0·정확성 0.0 |
+| TC-AUTH-04 로그인 성공 및 토큰 발급 확인 | AI_WITH_HUMAN_REVIEW | 0.87 | ESTABLISHED | 보안 관련=True, 영향도=high; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0 |
+| TC-AUTH-05 로그인 5회 연속 실패 시 계정 잠금(423) 검증 | AI_WITH_HUMAN_REVIEW | 0.832 | ESTABLISHED | 보안 관련=True, 영향도=high; 심각 결함 미탐 이력: ['M031']; 관련 결함 미탐 이력: ['M031']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH-05 일관성 1.0·정확성 0.0 |
+| TC-CART-01 장바구니 담기 수량 경계값 검사 (0개, 11개) | AI_WITH_HUMAN_REVIEW | 0.932 | ESTABLISHED | 관련 결함 미탐 이력: ['M056', 'M058']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M058/REQ-CART-01 일관성 1.0·정확성 0.0 |
+| TC-CART-02 품절 상품 및 재고 초과 장바구니 담기 오류 검증 | AI_WITH_HUMAN_REVIEW | 0.929 | ESTABLISHED | 심각 결함 미탐 이력: ['M062', 'M066']; 관련 결함 미탐 이력: ['M058', 'M062', 'M066']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0 |
+| TC-CART-03 장바구니 subtotal, 배송비 경계값(30,000원 기준), total 계산 검증 | AI_WITH_HUMAN_REVIEW | 0.923 | ESTABLISHED | 심각 결함 미탐 이력: ['M046']; 관련 결함 미탐 이력: ['M046']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M046/REQ-CART-03 일관성 1.0·정확성 0.0 |
+| TC-NET-02 택배사 응답 1.5초 초과 시 2초 이내 504 CARRIER_TIMEOUT 반환 검증 | AI_WITH_HUMAN_REVIEW | 0.86 | ESTABLISHED | 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등); 관련 결함 미탐 이력: ['M009']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M009/REQ-NET-02 일관성 1.0·정확성 0.0 |
+| TC-NET-03 택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 검증 | AI_WITH_HUMAN_REVIEW | 0.935 | RELIABILITY_NOT_ESTABLISHED | 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) |
+| TC-ORD-01 주문 생성 성공, 결제 승인 상태 및 장바구니 비우기 확인 | AI_WITH_HUMAN_REVIEW | 0.825 | ESTABLISHED | 보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['M062', 'M066']; 관련 결함 미탐 이력: ['M062', 'M066']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0 |
+| TC-ORD-02 쿠폰 할인 계산 및 최대 할인 한도 검증 | AI_WITH_HUMAN_REVIEW | 0.915 | ESTABLISHED | 체계적 False PASS(반복 전부 PASS인데 실제 결함): M008/REQ-ORD-02 일관성 1.0·정확성 0.0 |
+| TC-ORD-03 주문 완료 후 재고 차감 검증 | AI_WITH_HUMAN_REVIEW | 0.79 | RELIABILITY_NOT_ESTABLISHED | 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0 |
+| TC-ORD-04 동일 멱등키(idempotency_key) 재주문 시 기존 주문 반환 검증 | AI_WITH_HUMAN_REVIEW | 0.915 | RELIABILITY_NOT_ESTABLISHED | 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M063/REQ-ORD-04 일관성 1.0·정확성 0.0 |
+| TC-PAY-01 주문 취소 시 환불 처리 및 재고 복구 검증 | AI_WITH_HUMAN_REVIEW | 0.835 | ESTABLISHED | 보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0 |
+| TC-SESS-01 세션 유효시간 1800초 경과 후 세션 만료 검증 | AI_WITH_HUMAN_REVIEW | 0.82 | ESTABLISHED | 보안 관련=True, 영향도=high; 심각 결함 미탐 이력: ['M001', 'M002']; 관련 결함 미탐 이력: ['M001', 'M002']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-SESS-01 일관성 1.0·정확성 0.0 |
+| TC-SESS-02 로그아웃 후 동일 토큰 사용 시 인증 실패 검증 | AI_WITH_HUMAN_REVIEW | 0.795 | RELIABILITY_NOT_ESTABLISHED | 보안 관련=True, 영향도=high |
+| TC-SRCH-03 상품 정렬 옵션 및 비정상 파라미터 유효성 검사 | AI_WITH_HUMAN_REVIEW | 0.92 | ESTABLISHED | 관련 결함 미탐 이력: ['M043']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0 |
+| TC-SRCH-04 재고 0 상품의 sold_out 필드 확인 | AI_WITH_HUMAN_REVIEW | 0.95 | ESTABLISHED | 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0 |
+| TC-ENV-01 다양한 브라우저 엔진에서 결제 버튼 노출 및 문구 일치 검증 | AI_WITH_SAMPLING | 0.875 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-NET-01 배송비 견적 우편번호(zip) 5자리 숫자 유효성 검사 | AI_WITH_SAMPLING | 1.0 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-ORD-05 빈 장바구니 주문 시 409 CART_EMPTY 오류 검증 | AI_WITH_SAMPLING | 1.0 | ESTABLISHED | L1 후보 기준 미충족 — 미탐률 95% 상한: 관련 결함 5개·미탐 0 → 상한 0.4507 ≤ 0.01; 오탐률: 0.031 ≤ 0.02; 요구사항 커버리지: 0.97 ≥ 1.0 |
+| TC-SRCH-01 상품 검색어(q) 필터링 검증 | AI_WITH_SAMPLING | 0.895 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-SRCH-02 카테고리 및 가격 경계값 다중 조건 필터링 검증 | AI_WITH_SAMPLING | 0.97 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) |
+| TC-STAT-01 주문 상태 단계별 정상 전이 및 전이 규칙 위반 검증 | AI_WITH_SAMPLING | 0.94 | ESTABLISHED | 비즈니스 영향 높음 |
+| TC-STAT-02 고객 주문 취소 가능 상태 및 불가 상태(SHIPPING 이후) 검증 | AI_WITH_SAMPLING | 0.94 | ESTABLISHED | 비즈니스 영향 높음 |
+| TC-UI-01 화면 제목 및 결제 버튼 텍스트 확인 | AI_WITH_SAMPLING | 0.925 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-UI-02 화면 하단 고객센터 번호 표시 확인 | AI_WITH_SAMPLING | 0.925 | RELIABILITY_NOT_ESTABLISHED | 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) |
+| TC-UI-03 품절 상품 옆 (품절) 문구 표시 확인 | AI_WITH_SAMPLING | 1.0 | ESTABLISHED | L1 후보 기준 미충족 — 미탐률 95% 상한: 관련 결함 3개·미탐 0 → 상한 0.6316 ≤ 0.01; 오탐률: 0.031 ≤ 0.02; 요구사항 커버리지: 0.97 ≥ 1.0 |
+
+## 사람 개입 비율별 실험
+
+가정: human_oracle: 표본 테스트의 요구사항에 결함이 있으면 사람이 반드시 찾는다(상한 가정) / human_false_positive: 사람 오탐 0 가정 / human_minutes_per_test: 5분 (가정값, 실측 아님) / unit: 결함 1개 × 반복 1회 = 시행 1건. residual_rate = 남은 결함 시행 비율
+
+| 실험군 | 성격 | 사람 검증 수/회 | 잔존 결함 비율 | 심각 결함 미탐 비율 | 사람 시간(분, 가정) |
+|---|---|---|---|---|---|
+| AI 단독 | MEASURED | 0 | 28.1% | 12.3% | - |
+| AI + 독립 검증(증빙 재계산) | MEASURED | 0 | 28.1% | 12.3% | - |
+| AI 전체 + 사람 5% (random) | SIMULATED | 2 | 25.4% | 10.9% | 10 |
+| AI 전체 + 사람 5% (risk) | SIMULATED | 2 | 28.1% | 12.3% | 10 |
+| AI 전체 + 사람 5% (reliability) | SIMULATED | 2 | 24.6% | 8.8% | 10 |
+| AI 전체 + 사람 5% (combined) | SIMULATED | 2 | 28.1% | 12.3% | 10 |
+| AI 전체 + 사람 10% (random) | SIMULATED | 4 | 23.0% | 9.8% | 20 |
+| AI 전체 + 사람 10% (risk) | SIMULATED | 4 | 28.1% | 12.3% | 20 |
+| AI 전체 + 사람 10% (reliability) | SIMULATED | 4 | 24.6% | 8.8% | 20 |
+| AI 전체 + 사람 10% (combined) | SIMULATED | 4 | 24.6% | 8.8% | 20 |
+| AI 전체 + 사람 20% (random) | SIMULATED | 7 | 20.0% | 8.4% | 35 |
+| AI 전체 + 사람 20% (risk) | SIMULATED | 7 | 22.8% | 7.0% | 35 |
+| AI 전체 + 사람 20% (reliability) | SIMULATED | 7 | 24.6% | 8.8% | 35 |
+| AI 전체 + 사람 20% (combined) | SIMULATED | 7 | 21.1% | 5.3% | 35 |
+| AI 전체 + 사람 30% (random) | SIMULATED | 10 | 17.1% | 7.1% | 50 |
+| AI 전체 + 사람 30% (risk) | SIMULATED | 10 | 14.0% | 1.8% | 50 |
+| AI 전체 + 사람 30% (reliability) | SIMULATED | 10 | 22.8% | 8.8% | 50 |
+| AI 전체 + 사람 30% (combined) | SIMULATED | 10 | 19.3% | 3.5% | 50 |
+| Level 정책 (L3·L4 전부 + L2 일부) | SIMULATED | 23 | 0.0% | 0.0% | 115 |
+| 사람 중심 수동 테스트 | 미실시 | - | - | - | 사람이 실제로 수행한 결과가 없어 기록하지 않음 (human-ingest 로 실측 입력 시 계산) |

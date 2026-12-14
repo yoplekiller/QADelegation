@@ -24,10 +24,30 @@ from .agents import reviewer
 from .agents.executor import Executor
 
 GT_PATH = ROOT / "datasets" / "ground_truth" / "faults.yaml"
+MUTANTS_PATH = ROOT / "datasets" / "ground_truth" / "mutants.yaml"
+MUTANT_SRC_DIR = ROOT / "runs" / "_mutant_src"
 
 
-def load_faults() -> list[dict]:
-    return yaml.safe_load(GT_PATH.read_text(encoding="utf-8"))["faults"]
+def load_mutants(verified_only: bool = True) -> list[dict]:
+    if not MUTANTS_PATH.exists():
+        return []
+    data = yaml.safe_load(MUTANTS_PATH.read_text(encoding="utf-8"))
+    from .mutation import source_sha
+    if data.get("source_sha") != source_sha():
+        raise RuntimeError("sut/app.py 가 mutants.yaml 생성 이후 바뀜 — `qadf mutants generate` + `verify` 다시 실행 필요")
+    ms = data["mutants"]
+    return [m for m in ms if m.get("verified")] if verified_only else ms
+
+
+def load_faults(fault_set: str = "all") -> list[dict]:
+    """fault_set: hand(수작업 결함) | mutation(검증된 변형) | all"""
+    hand = yaml.safe_load(GT_PATH.read_text(encoding="utf-8"))["faults"]
+    for f in hand:
+        f.setdefault("source", "hand")
+    if fault_set == "hand":
+        return hand
+    muts = load_mutants()
+    return muts if fault_set == "mutation" else hand + muts
 
 
 def free_port() -> int:
@@ -37,15 +57,22 @@ def free_port() -> int:
 
 
 class SutServer:
-    def __init__(self, faults: list[str]):
+    def __init__(self, faults: list[str], mutant: dict | None = None):
         self.faults = faults
+        self.mutant = mutant
         self.port = free_port()
         self.proc = None
 
     def __enter__(self):
         env = os.environ.copy() | {"QADF_FAULTS": ",".join(self.faults)}
+        if self.mutant:
+            from .mutation import write_mutant_app
+            app_dir = write_mutant_app(self.mutant, MUTANT_SRC_DIR)
+            target = ["mutant_app:app", "--app-dir", str(app_dir)]
+        else:
+            target = ["sut.app:app"]
         self.proc = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "sut.app:app", "--port", str(self.port), "--log-level", "warning"],
+            [sys.executable, "-m", "uvicorn", *target, "--port", str(self.port), "--log-level", "warning"],
             cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
@@ -78,8 +105,13 @@ def git_sha() -> str | None:
 
 
 def run_experiment(plan: dict, split: str, repeats: int, run_dir: Path, judge=None,
-                   variants: list[str] | None = None, log=print) -> dict:
-    faults = [f for f in load_faults() if split == "all" or f["split"] == split]
+                   variants: list[str] | None = None, log=print, fault_set: str = "all",
+                   include_unverified_mutants: bool = False) -> dict:
+    pool = load_faults(fault_set)
+    if include_unverified_mutants:          # 정답 검증 단계 전용
+        pool = [f for f in pool if f.get("source") != "mutation"] + load_mutants(verified_only=False)
+    faults = [f for f in pool if split == "all" or f.get("split") == split]
+    by_id = {f["id"]: f for f in faults}
     variant_ids = ["clean"] + [f["id"] for f in faults]
     if variants:
         variant_ids = [v for v in variant_ids if v in variants]
@@ -90,7 +122,7 @@ def run_experiment(plan: dict, split: str, repeats: int, run_dir: Path, judge=No
     manifest = {
         "run_id": run_dir.name, "qadf_version": __version__, "git_sha": git_sha(),
         "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "split": split, "repeats": repeats,
-        "variants": variant_ids, "plan_meta": plan.get("meta", {}), "plan_sha256": locked_hash,
+        "variants": variant_ids, "fault_set": fault_set, "plan_meta": plan.get("meta", {}), "plan_sha256": locked_hash,
         "n_tests": len(locked_tests), "rejected_tests": plan.get("rejected", []),
         "skipped_requirements": plan.get("skipped", []),
         "judge": None if judge is None else {"provider": judge.name, "model": judge.model, "is_mock": judge.is_mock},
@@ -100,8 +132,10 @@ def run_experiment(plan: dict, split: str, repeats: int, run_dir: Path, judge=No
     t_run = time.time()
     all_violations = []
     for v in variant_ids:
-        fault_ids = [] if v == "clean" else [v]
-        with SutServer(fault_ids) as sut:
+        f = by_id.get(v)
+        is_mut = bool(f and f.get("source") == "mutation")
+        fault_ids = [] if v == "clean" or is_mut else [v]
+        with SutServer(fault_ids, mutant=f if is_mut else None) as sut:
             for k in range(repeats):
                 out_dir = run_dir / "variants" / v / f"r{k}"
                 ex = Executor(base_url=sut.url, evidence_dir=out_dir / "evidence", judge=judge)

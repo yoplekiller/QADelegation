@@ -2081,6 +2081,27 @@
    "fault_miss_rate": 0.0,
    "fault_miss_upper95_one_sided": 0.1707,
    "fault_miss_upper_note": "미탐 0건 → 1-0.05^(1/n) · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)",
+   "detection_views": {
+    "strict": {
+     "detected": 16,
+     "total": 16,
+     "rate": 1.0,
+     "def": "결함 요구사항의 테스트가 FAIL (기본 지표)"
+    },
+    "symptom": {
+     "detected": 16,
+     "total": 16,
+     "rate": 1.0,
+     "def": "어느 테스트든 clean PASS → FAIL (다른 요구사항에서 증상만 잡은 것 포함)"
+    },
+    "signal": {
+     "detected": 16,
+     "total": 16,
+     "rate": 1.0,
+     "def": "clean PASS → FAIL 또는 BLOCKED/INCONCLUSIVE (AI 가 결함이라고 말하지 않은 이상 신호 포함)"
+    }
+   },
+   "unreported_signals": {},
    "systematic_false_pass": [
     {
      "fault_id": "H02",

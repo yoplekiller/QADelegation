@@ -146,6 +146,13 @@ def render_markdown(ev, classes, cs, exp, human) -> str:
         L.append(f"| 고유 결함 미탐률 | {_pct(sy['fault_miss_rate'])} | 단측 95% 상한 {_pct(sy['fault_miss_upper95_one_sided'])} | 고유 결함 {sy['unique_faults']} |")
         L.append(f"| 반복 미탐 횟수(결함×반복) / 고유 미탐 결함 | {sy['repeated_miss_count']} / {len(sy['unique_missed_faults'])} | | |")
         L.append(f"\n- 상한 계산: {sy['fault_miss_upper_note']}\n")
+        dv = sy.get("detection_views")
+        if dv:
+            L.append("| 탐지 기준 (결함 단위) | 탐지 | 비율 | 정의 |\n|---|---|---|---|")
+            for k, name in (("strict", "엄격(기본)"), ("symptom", "증상"), ("signal", "이상 신호")):
+                x = dv[k]
+                L.append(f"| {name} | {x['detected']}/{x['total']} | {_pct(x['rate'])} | {x['def']} |")
+            L.append("\n> 엄격과 신호의 차이 = AI 실행 중 이상이 보였는데 결함으로 보고되지 않은 결함. 사람 검토 대상.\n")
         L.append("## 체계적 False PASS (§14)\n")
         if sy["systematic_false_pass"] or sy["intermittent_false_pass"]:
             L.append("| 결함 | 요구사항 | 반복 | 판정 | 일관성 | 정확성 | 종류 |\n|---|---|---|---|---|---|---|")

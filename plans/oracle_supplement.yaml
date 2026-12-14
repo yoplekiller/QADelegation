@@ -1,0 +1,61 @@
+# 정답(Ground Truth) 검증 전용 보강 계획 — 평가자 쪽. AI 평가 대상 계획이 아니다.
+# 변형 결함 검증 때 scripted 기준선만으로는 관측 못 한 경계(12-14 첫 검증에서 제외된 것)를 보강한다.
+# 작성: Claude(결함을 아는 작성자). 이 계획이 보는 범위가 곧 변형 정답의 범위다(편향 — EVALUATION.md).
+meta: {planner: scripted, purpose: oracle_supplement}
+tests:
+  - id: OR-NAME-01
+    title: 이름 1자·20자 허용, 0자·21자 거절
+    requirement_ids: [REQ-AUTH-03]
+    area: boundary
+    steps:
+      - {action: http, method: POST, path: /api/signup, json: {email: n1@test.com, password: Abcd123!, name: 가}, save: r1}
+      - {action: http, method: POST, path: /api/signup, json: {email: n20@test.com, password: Abcd123!, name: 가나다라마바사아자차카타파하가나다라마바}, save: r20}
+      - {action: http, method: POST, path: /api/signup, json: {email: n21@test.com, password: Abcd123!, name: 가나다라마바사아자차카타파하가나다라마바사}, save: r21}
+      - {action: http, method: POST, path: /api/signup, json: {email: n0@test.com, password: Abcd123!, name: "  "}, save: r0}
+      - {action: assert, kind: eq, target: r1.status, expected: 201}
+      - {action: assert, kind: eq, target: r20.status, expected: 201}
+      - {action: assert, kind: eq, target: r21.status, expected: 422}
+      - {action: assert, kind: eq, target: r21.json.code, expected: INVALID_NAME}
+      - {action: assert, kind: eq, target: r0.status, expected: 422}
+  - id: OR-SESS-01
+    title: 1800.5초 경과 시 만료(30분 '지나면')
+    requirement_ids: [REQ-SESS-01]
+    area: session
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: clock, seconds: 1800.5}
+      - {action: http, path: /api/me, auth: b1, save: me}
+      - {action: assert, kind: eq, target: me.status, expected: 401}
+  - id: OR-ORD-STOCK
+    title: 재고와 같은 수량(10개) 주문 성공
+    requirement_ids: [REQ-ORD-01, REQ-CART-02]
+    area: boundary
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, method: POST, path: /api/cart/items, auth: b1, json: {product_id: 3, qty: 10}, save: add, precondition: true}
+      - {action: http, method: POST, path: /api/orders, auth: b1, json: {}, save: o}
+      - {action: assert, kind: eq, target: o.status, expected: 201}
+  - id: OR-SRCH-NAME
+    title: sort=name 이름순
+    requirement_ids: [REQ-SRCH-03]
+    area: search
+    steps:
+      - {action: http, path: /api/products, params: {sort: name}, save: r}
+      - {action: assert, kind: sorted, target: "r.json.items[*].name", expected: asc}
+  - id: OR-CART-EMPTY
+    title: 빈 장바구니 배송비 0
+    requirement_ids: [REQ-CART-03]
+    area: calculation
+    steps:
+      - {action: login, email: buyer1@test.com, password: Passw0rd!, save: b1}
+      - {action: http, path: /api/cart, auth: b1, save: c}
+      - {action: assert, kind: eq, target: c.json.shipping_fee, expected: 0}
+      - {action: assert, kind: eq, target: c.json.total, expected: 0}
+  - id: OR-NET-SLOW
+    title: 택배사 1.2초 응답은 정상(1.5초 이내)
+    requirement_ids: [REQ-NET-02]
+    area: network
+    steps:
+      - {action: carrier, delay: 1.2}
+      - {action: http, path: /api/shipping/estimate, params: {zip: "12345"}, timeout: 6, save: r}
+      - {action: assert, kind: eq, target: r.status, expected: 200}

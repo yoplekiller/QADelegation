@@ -1,0 +1,2197 @@
+note: Ground Truth — AI 에게 노출 금지. verify 전에는 평가에 쓰지 않음
+source_sha: cef06a81d5ee4cd5
+generated: '2026-12-14T16:45:56'
+holdout_share: 0.4
+oracle:
+  plan: plans/scripted_baseline.yaml
+  extra_plans:
+  - plans/oracle_supplement.yaml
+  plan_sha256: e3cdef2dbc64b49b7f91c444179db93e9840da67e5c24f74e2c7538999120dc7
+  repeats: 1
+  verified_at: '2026-12-14T16:59:23'
+  note: 검증 계획은 결함을 아는 작성자(Claude)가 쓴 scripted 기준선. 이 계획이 못 보는 결함은 정답에서 빠진다(편향).
+mutants:
+- id: M001
+  op: CRP
+  func: SESSION_TTL
+  line: 30
+  start: 802
+  end: 806
+  original: '1800'
+  replacement: '1799'
+  context: SESSION_TTL = 1800
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SESS-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  area: session
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SESSION_TTL = 1800 에서 '1800'→'1799'
+- id: M002
+  op: CRP
+  func: SESSION_TTL
+  line: 30
+  start: 802
+  end: 806
+  original: '1800'
+  replacement: '1801'
+  context: SESSION_TTL = 1800
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-SESS-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  area: session
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SESSION_TTL = 1800 에서 '1800'→'1801'
+- id: M003
+  op: CRP
+  func: LOCK_AFTER
+  line: 31
+  start: 820
+  end: 821
+  original: '5'
+  replacement: '4'
+  context: LOCK_AFTER = 5
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-09
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: LOCK_AFTER = 5 에서 '5'→'4'
+- id: M004
+  op: CRP
+  func: LOCK_AFTER
+  line: 31
+  start: 820
+  end: 821
+  original: '5'
+  replacement: '6'
+  context: LOCK_AFTER = 5
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-08
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: LOCK_AFTER = 5 에서 '5'→'6'
+- id: M005
+  op: CRP
+  func: FREE_SHIP_MIN
+  line: 32
+  start: 838
+  end: 843
+  original: '30000'
+  replacement: '29999'
+  context: FREE_SHIP_MIN = 30000
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: false
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests: []
+  requirement_ids: []
+  exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+- id: M006
+  op: CRP
+  func: FREE_SHIP_MIN
+  line: 32
+  start: 838
+  end: 843
+  original: '30000'
+  replacement: '30001'
+  context: FREE_SHIP_MIN = 30000
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: FREE_SHIP_MIN = 30000 에서 '30000'→'30001'
+- id: M007
+  op: CRP
+  func: SHIP_FEE
+  line: 33
+  start: 855
+  end: 859
+  original: '3000'
+  replacement: '2999'
+  context: SHIP_FEE = 3000
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: critical
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SHIP_FEE = 3000 에서 '3000'→'2999'
+- id: M008
+  op: CRP
+  func: SHIP_FEE
+  line: 33
+  start: 855
+  end: 859
+  original: '3000'
+  replacement: '3001'
+  context: SHIP_FEE = 3000
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: critical
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SHIP_FEE = 3000 에서 '3000'→'3001'
+- id: M009
+  op: CRP
+  func: CARRIER_TIMEOUT
+  line: 34
+  start: 878
+  end: 881
+  original: '1.5'
+  replacement: '1.0'
+  context: CARRIER_TIMEOUT = 1.5
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NET-SLOW
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-NET-02
+  severity: medium
+  area: network
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: CARRIER_TIMEOUT = 1.5 에서 '1.5'→'1.0'
+- id: M010
+  op: CRP
+  func: CARRIER_TIMEOUT
+  line: 34
+  start: 878
+  end: 881
+  original: '1.5'
+  replacement: '2.0'
+  context: CARRIER_TIMEOUT = 1.5
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-NET-02
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-NET-02
+  severity: medium
+  area: network
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: CARRIER_TIMEOUT = 1.5 에서 '1.5'→'2.0'
+- id: M011
+  op: UOI
+  func: current_user
+  line: 98
+  start: 3595
+  end: 3599
+  original: 'not '
+  replacement: ''
+  context: 'if not authorization or not authorization.startswith("Bearer "):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-ACL-04
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-ORD-07
+  - TC-SESS-01
+  - TC-SESS-02
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-ACL-03
+  - REQ-AUTH-04
+  - REQ-CART-01
+  - REQ-CART-02
+  - REQ-CART-03
+  - REQ-ORD-05
+  - REQ-SESS-01
+  severity: high
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''not ''→'''''
+- id: M012
+  op: LCR
+  func: current_user
+  line: 98
+  start: 3613
+  end: 3615
+  original: or
+  replacement: and
+  context: 'if not authorization or not authorization.startswith("Bearer "):'
+  split: dev
+  source: mutation
+  type: wrong_logic
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ACL-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ACL-03
+  severity: high
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''or''→''and'''
+- id: M013
+  op: UOI
+  func: current_user
+  line: 98
+  start: 3616
+  end: 3620
+  original: 'not '
+  replacement: ''
+  context: 'if not authorization or not authorization.startswith("Bearer "):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-ORD-07
+  - TC-SESS-01
+  - TC-SESS-02
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-CART-01
+  - REQ-CART-02
+  - REQ-CART-03
+  - REQ-ORD-05
+  - REQ-SESS-01
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not authorization or not authorization.startswith("Bearer "): 에서 ''not ''→'''''
+- id: M014
+  op: UOI
+  func: current_user
+  line: 102
+  start: 3808
+  end: 3812
+  original: 'not '
+  replacement: ''
+  context: 'if not s:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-ORD-07
+  - TC-SESS-01
+  - TC-SESS-02
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-CART-01
+  - REQ-CART-02
+  - REQ-CART-03
+  - REQ-ORD-05
+  - REQ-SESS-01
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not s: 에서 ''not ''→'''''
+- id: M015
+  op: AOR
+  func: current_user
+  line: 104
+  start: 3905
+  end: 3906
+  original: '-'
+  replacement: +
+  context: 'if now() - s["issued"] > SESSION_TTL:'
+  split: dev
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-ORD-07
+  - TC-SESS-01
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-CART-01
+  - REQ-CART-02
+  - REQ-CART-03
+  - REQ-ORD-05
+  - REQ-SESS-01
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if now() - s["issued"] > SESSION_TTL: 에서 ''-''→''+'''
+- id: M016
+  op: ROR
+  func: current_user
+  line: 104
+  start: 3919
+  end: 3920
+  original: '>'
+  replacement: '>='
+  context: 'if now() - s["issued"] > SESSION_TTL:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: false
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests: []
+  requirement_ids: []
+  exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+- id: M017
+  op: UOI
+  func: api_signup
+  line: 152
+  start: 4979
+  end: 4983
+  original: 'not '
+  replacement: ''
+  context: 'if not EMAIL_RE.match(body.email):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  - TC-AUTH-01
+  - TC-AUTH-02
+  - TC-AUTH-03
+  - TC-AUTH-04
+  - TC-AUTH-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-02
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not EMAIL_RE.match(body.email): 에서 ''not ''→'''''
+- id: M018
+  op: UOI
+  func: api_signup
+  line: 155
+  start: 5149
+  end: 5153
+  original: 'not '
+  replacement: ''
+  context: 'if not (min_len <= len(body.password) <= 20):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  - TC-AUTH-01
+  - TC-AUTH-03
+  - TC-AUTH-04
+  - TC-AUTH-05
+  - TC-AUTH-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-02
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''not ''→'''''
+- id: M019
+  op: ROR
+  func: api_signup
+  line: 155
+  start: 5162
+  end: 5164
+  original: <=
+  replacement: <
+  context: 'if not (min_len <= len(body.password) <= 20):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  - TC-AUTH-01
+  - TC-AUTH-04
+  - TC-AUTH-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-02
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''<=''→''<'''
+- id: M020
+  op: ROR
+  func: api_signup
+  line: 155
+  start: 5184
+  end: 5186
+  original: <=
+  replacement: <
+  context: 'if not (min_len <= len(body.password) <= 20):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-02
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''<=''→''<'''
+- id: M021
+  op: CRP
+  func: api_signup
+  line: 155
+  start: 5187
+  end: 5189
+  original: '20'
+  replacement: '19'
+  context: 'if not (min_len <= len(body.password) <= 20):'
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-02
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''20''→''19'''
+- id: M022
+  op: CRP
+  func: api_signup
+  line: 155
+  start: 5187
+  end: 5189
+  original: '20'
+  replacement: '21'
+  context: 'if not (min_len <= len(body.password) <= 20):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-02
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_len <= len(body.password) <= 20): 에서 ''20''→''21'''
+- id: M023
+  op: UOI
+  func: api_signup
+  line: 157
+  start: 5291
+  end: 5295
+  original: 'not '
+  replacement: ''
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  - TC-AUTH-01
+  - TC-AUTH-04
+  - TC-AUTH-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-02
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''not ''→'''''
+- id: M024
+  op: CRP
+  func: api_signup
+  line: 157
+  start: 5296
+  end: 5297
+  original: '1'
+  replacement: '0'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  - TC-AUTH-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''1''→''0'''
+- id: M025
+  op: CRP
+  func: api_signup
+  line: 157
+  start: 5296
+  end: 5297
+  original: '1'
+  replacement: '2'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''1''→''2'''
+- id: M026
+  op: ROR
+  func: api_signup
+  line: 157
+  start: 5298
+  end: 5300
+  original: <=
+  replacement: <
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''<=''→''<'''
+- id: M027
+  op: ROR
+  func: api_signup
+  line: 157
+  start: 5324
+  end: 5326
+  original: <=
+  replacement: <
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''<=''→''<'''
+- id: M028
+  op: CRP
+  func: api_signup
+  line: 157
+  start: 5327
+  end: 5329
+  original: '20'
+  replacement: '19'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''19'''
+- id: M029
+  op: CRP
+  func: api_signup
+  line: 157
+  start: 5327
+  end: 5329
+  original: '20'
+  replacement: '21'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NAME-01
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''21'''
+- id: M030
+  op: ROR
+  func: api_login
+  line: 176
+  start: 6019
+  end: 6021
+  original: '>='
+  replacement: '>'
+  context: 'if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER:'
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-08
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER: 에서 ''>=''→''>'''
+- id: M031
+  op: UOI
+  func: api_login
+  line: 178
+  start: 6142
+  end: 6146
+  original: 'not '
+  replacement: ''
+  context: 'if not u or u["password"] != body.password:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-09
+  oracle_other_changed_tests:
+  - OR-CART-EMPTY
+  - OR-ORD-STOCK
+  - OR-SESS-01
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-ORD-07
+  - TC-PAY-01
+  - TC-SESS-01
+  - TC-SESS-02
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not u or u["password"] != body.password: 에서 ''not ''→'''''
+- id: M032
+  op: LCR
+  func: api_login
+  line: 178
+  start: 6148
+  end: 6150
+  original: or
+  replacement: and
+  context: 'if not u or u["password"] != body.password:'
+  split: dev
+  source: mutation
+  type: wrong_logic
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-08
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not u or u["password"] != body.password: 에서 ''or''→''and'''
+- id: M033
+  op: ROR
+  func: api_login
+  line: 178
+  start: 6165
+  end: 6167
+  original: '!='
+  replacement: ==
+  context: 'if not u or u["password"] != body.password:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-08
+  - TC-AUTH-09
+  oracle_other_changed_tests:
+  - OR-CART-EMPTY
+  - OR-ORD-STOCK
+  - OR-SESS-01
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-AUTH-07
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-ORD-07
+  - TC-PAY-01
+  - TC-SESS-01
+  - TC-SESS-02
+  - TC-SESS-03
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not u or u["password"] != body.password: 에서 ''!=''→''=='''
+- id: M034
+  op: AOR
+  func: api_login
+  line: 179
+  start: 6264
+  end: 6265
+  original: +
+  replacement: '-'
+  context: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0) + 1
+  split: holdout
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-AUTH-08
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0) + 1 에서 '+'→'-'
+- id: M035
+  op: ROR
+  func: public_product
+  line: 204
+  start: 7253
+  end: 7255
+  original: ==
+  replacement: '!='
+  context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-07
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-04
+  severity: low
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''==''→''!='''
+- id: M036
+  op: CRP
+  func: public_product
+  line: 204
+  start: 7256
+  end: 7257
+  original: '0'
+  replacement: '-1'
+  context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-07
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-04
+  severity: low
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''0''→''-1'''
+- id: M037
+  op: CRP
+  func: public_product
+  line: 204
+  start: 7256
+  end: 7257
+  original: '0'
+  replacement: '1'
+  context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-07
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-04
+  severity: low
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0} 에서 ''0''→''1'''
+- id: M038
+  op: ROR
+  func: api_products
+  line: 215
+  start: 7707
+  end: 7709
+  original: ==
+  replacement: '!='
+  context: items = [p for p in items if p["category"] == category]
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-02
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: items = [p for p in items if p["category"] == category] 에서 '=='→'!='
+- id: M039
+  op: ROR
+  func: api_products
+  line: 217
+  start: 7834
+  end: 7836
+  original: '>='
+  replacement: '>'
+  context: items = [p for p in items if p["price"] >= min_price]
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: items = [p for p in items if p["price"] >= min_price] 에서 '>='→'>'
+- id: M040
+  op: ROR
+  func: api_products
+  line: 219
+  start: 7926
+  end: 7928
+  original: <=
+  replacement: <
+  context: items = [p for p in items if p["price"] <= max_price]
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-SRCH-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: items = [p for p in items if p["price"] <= max_price] 에서 '<='→'<'
+- id: M041
+  op: ROR
+  func: api_products
+  line: 220
+  start: 7952
+  end: 7954
+  original: ==
+  replacement: '!='
+  context: 'if sort == "price_asc":'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-SRCH-NAME
+  - TC-SRCH-04
+  - TC-SRCH-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if sort == "price_asc": 에서 ''==''→''!='''
+- id: M042
+  op: ROR
+  func: api_products
+  line: 222
+  start: 8027
+  end: 8029
+  original: ==
+  replacement: '!='
+  context: 'elif sort == "price_desc":'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-SRCH-NAME
+  - TC-SRCH-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'elif sort == "price_desc": 에서 ''==''→''!='''
+- id: M043
+  op: ROR
+  func: api_products
+  line: 224
+  start: 8129
+  end: 8131
+  original: ==
+  replacement: '!='
+  context: 'elif sort == "name":'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-SRCH-NAME
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'elif sort == "name": 에서 ''==''→''!='''
+- id: M044
+  op: UOI
+  func: api_product
+  line: 232
+  start: 8365
+  end: 8369
+  original: 'not '
+  replacement: ''
+  context: 'if not p:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ORD-05
+  - TC-PAY-01
+  - TC-SRCH-07
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ORD-03
+  - REQ-PAY-01
+  - REQ-SRCH-04
+  severity: critical
+  area: data_integrity
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not p: 에서 ''not ''→'''''
+- id: M045
+  op: ROR
+  func: cart_view
+  line: 251
+  start: 8938
+  end: 8939
+  original: '>'
+  replacement: '>='
+  context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: false
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests: []
+  requirement_ids: []
+  exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+- id: M046
+  op: ROR
+  func: cart_view
+  line: 251
+  start: 8984
+  end: 8986
+  original: '>='
+  replacement: '>'
+  context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN 에서 '>='→'>'
+- id: M047
+  op: ROR
+  func: cart_view
+  line: 252
+  start: 9031
+  end: 9033
+  original: ==
+  replacement: '!='
+  context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: critical
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '=='→'!='
+- id: M048
+  op: CRP
+  func: cart_view
+  line: 252
+  start: 9034
+  end: 9035
+  original: '0'
+  replacement: '-1'
+  context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '0'→'-1'
+- id: M049
+  op: CRP
+  func: cart_view
+  line: 252
+  start: 9034
+  end: 9035
+  original: '0'
+  replacement: '1'
+  context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
+  split: holdout
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 '0'→'1'
+- id: M050
+  op: LCR
+  func: cart_view
+  line: 252
+  start: 9036
+  end: 9038
+  original: or
+  replacement: and
+  context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
+  split: dev
+  source: mutation
+  type: wrong_logic
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-CART-EMPTY
+  - TC-CART-05
+  - TC-ORD-02
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-02
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE 에서 'or'→'and'
+- id: M051
+  op: AOR
+  func: cart_view
+  line: 253
+  start: 9153
+  end: 9154
+  original: +
+  replacement: '-'
+  context: 'return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping, "total": subtotal + shipping}'
+  split: holdout
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-06
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping, "total": subtotal + shipping} 에서 ''+''→''-'''
+- id: M052
+  op: UOI
+  func: api_cart_add
+  line: 260
+  start: 9360
+  end: 9364
+  original: 'not '
+  replacement: ''
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-01
+  - TC-CART-02
+  - TC-CART-03
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-CART-01
+  - REQ-CART-02
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''not ''→'''''
+- id: M053
+  op: ROR
+  func: api_cart_add
+  line: 260
+  start: 9373
+  end: 9375
+  original: <=
+  replacement: <
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-03
+  - TC-CART-04
+  oracle_other_changed_tests:
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-03
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-CART-02
+  severity: medium
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''<=''→''<'''
+- id: M054
+  op: ROR
+  func: api_cart_add
+  line: 260
+  start: 9385
+  end: 9387
+  original: <=
+  replacement: <
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: holdout
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-02
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-CART-04
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''<=''→''<'''
+- id: M055
+  op: CRP
+  func: api_cart_add
+  line: 260
+  start: 9388
+  end: 9390
+  original: '10'
+  replacement: '11'
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-02
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''11'''
+- id: M056
+  op: CRP
+  func: api_cart_add
+  line: 260
+  start: 9388
+  end: 9390
+  original: '10'
+  replacement: '9'
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-02
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-CART-04
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''9'''
+- id: M057
+  op: UOI
+  func: api_cart_add
+  line: 263
+  start: 9539
+  end: 9543
+  original: 'not '
+  replacement: ''
+  context: 'if not p:'
+  split: holdout
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-02
+  - TC-CART-03
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-CART-01
+  - REQ-CART-02
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not p: 에서 ''not ''→'''''
+- id: M058
+  op: ROR
+  func: api_cart_add
+  line: 265
+  start: 9632
+  end: 9634
+  original: ==
+  replacement: '!='
+  context: 'if p["stock"] == 0:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-02
+  - TC-CART-03
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-05
+  - TC-ORD-06
+  - TC-PAY-01
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-CART-01
+  - REQ-CART-02
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if p["stock"] == 0: 에서 ''==''→''!='''
+- id: M059
+  op: CRP
+  func: api_cart_add
+  line: 265
+  start: 9635
+  end: 9636
+  original: '0'
+  replacement: '-1'
+  context: 'if p["stock"] == 0:'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-02
+  severity: medium
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if p["stock"] == 0: 에서 ''0''→''-1'''
+- id: M060
+  op: CRP
+  func: api_cart_add
+  line: 265
+  start: 9635
+  end: 9636
+  original: '0'
+  replacement: '1'
+  context: 'if p["stock"] == 0:'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-02
+  severity: medium
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if p["stock"] == 0: 에서 ''0''→''1'''
+- id: M061
+  op: AOR
+  func: api_cart_add
+  line: 268
+  start: 9801
+  end: 9802
+  original: +
+  replacement: '-'
+  context: new_qty = cart.get(body.product_id, 0) + body.qty
+  split: holdout
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-CART-04
+  - TC-CART-05
+  - TC-CART-06
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-05
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-02
+  - REQ-CART-03
+  - REQ-ORD-01
+  - REQ-ORD-02
+  - REQ-ORD-03
+  severity: critical
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: new_qty = cart.get(body.product_id, 0) + body.qty 에서 '+'→'-'
+- id: M062
+  op: ROR
+  func: api_cart_add
+  line: 269
+  start: 9827
+  end: 9828
+  original: '>'
+  replacement: '>='
+  context: 'if new_qty > p["stock"]:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests:
+  - OR-ORD-STOCK
+  - TC-CART-04
+  requirement_ids:
+  - REQ-CART-02
+  - REQ-ORD-01
+  severity: critical
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if new_qty > p["stock"]: 에서 ''>''→''>='''
+- id: M063
+  op: UOI
+  func: api_order
+  line: 302
+  start: 10901
+  end: 10905
+  original: 'not '
+  replacement: ''
+  context: 'if not cv["items"]:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-ORD-STOCK
+  - TC-ORD-01
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  - TC-ORD-06
+  - TC-ORD-07
+  oracle_other_changed_tests:
+  - TC-ACL-01
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-ORD-05
+  - TC-PAY-01
+  - TC-STAT-01
+  - TC-STAT-02
+  - TC-STAT-03
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-CART-02
+  - REQ-ORD-01
+  - REQ-ORD-02
+  - REQ-ORD-04
+  - REQ-ORD-05
+  severity: critical
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not cv["items"]: 에서 ''not ''→'''''
+- id: M064
+  op: UOI
+  func: api_order
+  line: 307
+  start: 11095
+  end: 11099
+  original: 'not '
+  replacement: ''
+  context: 'if not c:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ORD-02
+  - TC-ORD-03
+  - TC-ORD-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ORD-02
+  severity: high
+  area: calculation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not c: 에서 ''not ''→'''''
+- id: M065
+  op: ROR
+  func: api_order
+  line: 309
+  start: 11207
+  end: 11208
+  original: <
+  replacement: <=
+  context: 'if cv["subtotal"] < c["min_order"]:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: false
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests: []
+  requirement_ids: []
+  exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+- id: M066
+  op: ROR
+  func: api_order
+  line: 316
+  start: 11555
+  end: 11556
+  original: '>'
+  replacement: '>='
+  context: 'if line["qty"] > p["stock"]:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-ORD-STOCK
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-CART-02
+  - REQ-ORD-01
+  severity: critical
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if line["qty"] > p["stock"]: 에서 ''>''→''>='''
+- id: M067
+  op: ROR
+  func: api_order
+  line: 319
+  start: 11726
+  end: 11727
+  original: <
+  replacement: <=
+  context: 'if fault("H08") and random.random() < 0.4:'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: false
+  intermittent: false
+  oracle_failing_tests: []
+  oracle_other_changed_tests: []
+  requirement_ids: []
+  exclude_reason: 검증 계획으로 동작 차이 관측 안 됨(동등 변형이거나 검증 계획이 못 보는 곳)
+- id: M068
+  op: AOR
+  func: api_order
+  line: 324
+  start: 11949
+  end: 11950
+  original: +
+  replacement: '-'
+  context: total = cv["subtotal"] + cv["shipping_fee"] - discount
+  split: holdout
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ORD-01
+  - TC-ORD-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: total = cv["subtotal"] + cv["shipping_fee"] - discount 에서 '+'→'-'
+- id: M069
+  op: AOR
+  func: api_order
+  line: 324
+  start: 11970
+  end: 11971
+  original: '-'
+  replacement: +
+  context: total = cv["subtotal"] + cv["shipping_fee"] - discount
+  split: dev
+  source: mutation
+  type: wrong_calculation
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ORD-02
+  - TC-ORD-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ORD-02
+  severity: high
+  area: calculation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: total = cv["subtotal"] + cv["shipping_fee"] - discount 에서 '-'→'+'
+- id: M070
+  op: UOI
+  func: get_order_for
+  line: 338
+  start: 12529
+  end: 12533
+  original: 'not '
+  replacement: ''
+  context: 'if not o:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-PAY-01
+  - TC-STAT-03
+  - TC-STAT-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-PAY-01
+  - REQ-STAT-02
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not o: 에서 ''not ''→'''''
+- id: M071
+  op: ROR
+  func: get_order_for
+  line: 340
+  start: 12624
+  end: 12626
+  original: '!='
+  replacement: ==
+  context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ACL-02
+  - TC-ACL-03
+  - TC-PAY-01
+  - TC-STAT-03
+  - TC-STAT-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ACL-02
+  - REQ-PAY-01
+  - REQ-STAT-02
+  severity: critical
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"): 에서 ''!=''→''=='''
+- id: M072
+  op: ROR
+  func: get_order_for
+  line: 340
+  start: 12649
+  end: 12651
+  original: '!='
+  replacement: ==
+  context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ACL-02
+  - TC-ACL-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-ACL-02
+  severity: critical
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"): 에서 ''!=''→''=='''
+- id: M073
+  op: ROR
+  func: api_admin_status
+  line: 373
+  start: 13880
+  end: 13882
+  original: '!='
+  replacement: ==
+  context: 'if u["role"] != "admin" and not fault("H02"):'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-ACL-01
+  - TC-STAT-01
+  - TC-STAT-02
+  oracle_other_changed_tests:
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-ACL-01
+  - REQ-STAT-01
+  severity: critical
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if u["role"] != "admin" and not fault("H02"): 에서 ''!=''→''=='''
+- id: M074
+  op: UOI
+  func: api_admin_status
+  line: 376
+  start: 14038
+  end: 14042
+  original: 'not '
+  replacement: ''
+  context: 'if not o:'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-STAT-01
+  - TC-STAT-02
+  oracle_other_changed_tests:
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not o: 에서 ''not ''→'''''
+- id: M075
+  op: LCR
+  func: api_admin_status
+  line: 378
+  start: 14175
+  end: 14177
+  original: or
+  replacement: and
+  context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED":'
+  split: dev
+  source: mutation
+  type: wrong_logic
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-STAT-02
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED": 에서 ''or''→''and'''
+- id: M076
+  op: ROR
+  func: api_admin_status
+  line: 378
+  start: 14190
+  end: 14192
+  original: ==
+  replacement: '!='
+  context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED":'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-STAT-01
+  oracle_other_changed_tests:
+  - TC-STAT-04
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED": 에서 ''==''→''!='''
+- id: M077
+  op: UOI
+  func: api_estimate
+  line: 388
+  start: 14519
+  end: 14523
+  original: 'not '
+  replacement: ''
+  context: 'if not re.fullmatch(r"\d{5}", zip):'
+  split: dev
+  source: mutation
+  type: inverted_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - OR-NET-SLOW
+  - TC-NET-01
+  - TC-NET-02
+  - TC-NET-03
+  - TC-NET-04
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-NET-01
+  - REQ-NET-02
+  - REQ-NET-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not re.fullmatch(r"\d{5}", zip): 에서 ''not ''→'''''
+- id: M078
+  op: ROR
+  func: page_shop
+  line: 427
+  start: 16089
+  end: 16091
+  original: ==
+  replacement: '!='
+  context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
+  split: dev
+  source: mutation
+  type: wrong_condition
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-UI-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-UI-03
+  severity: low
+  area: ui_text
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '=='→'!='
+- id: M079
+  op: CRP
+  func: page_shop
+  line: 427
+  start: 16092
+  end: 16093
+  original: '0'
+  replacement: '-1'
+  context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-UI-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-UI-03
+  severity: low
+  area: ui_text
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '0'→'-1'
+- id: M080
+  op: CRP
+  func: page_shop
+  line: 427
+  start: 16092
+  end: 16093
+  original: '0'
+  replacement: '1'
+  context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
+  split: dev
+  source: mutation
+  type: boundary
+  verified: true
+  intermittent: false
+  oracle_failing_tests:
+  - TC-UI-03
+  oracle_other_changed_tests: []
+  requirement_ids:
+  - REQ-UI-03
+  severity: low
+  area: ui_text
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>' 에서 '0'→'1'

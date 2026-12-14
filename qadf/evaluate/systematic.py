@@ -142,7 +142,32 @@ def evaluate_systematic(ev: dict, faults: dict, gaps: dict | None = None, z: flo
     repeated_miss_count = sum(1 for d in per_fault_rep.values() for x in d.values() if not x)
     n_faults = len(per_fault_rep)
 
-    causes = [classify_miss(fid, faults[fid], [c for c in pos_cases if c["fault_id"] == fid], rows, gaps)
+    # 보조 지표: 결함 변형에서 clean 과 달라진 테스트(요구사항 무관). 엄격 지표(관련 요구사항 FAIL)는 그대로 둔다.
+    clean_st = defaultdict(Counter)
+    for r in rows:
+        if r["variant"] == "clean":
+            clean_st[r["test_id"]][r["status"]] += 1
+    clean_pass = {t for t, c in clean_st.items() if c["PASS"] * 2 > sum(c.values())}
+    signal = {}
+    for fid in per_fault_rep:
+        vr = [r for r in rows if r["variant"] == fid and r["test_id"] in clean_pass]
+        fail_t = sorted({r["test_id"] for r in vr if r["status"] == "FAIL"})
+        block_t = sorted({r["test_id"] for r in vr if r["status"] in ("BLOCKED", "NOT_RUN", "INCONCLUSIVE")})
+        signal[fid] = {"symptom_fail_tests": fail_t, "blocked_tests": block_t}
+    n_strict = n_faults - len(unique_missed)
+    n_symptom = sum(1 for f, x in signal.items() if x["symptom_fail_tests"] or f not in unique_missed)
+    n_signal = sum(1 for f, x in signal.items() if x["symptom_fail_tests"] or x["blocked_tests"] or f not in unique_missed)
+    detection_views = {
+        "strict": {"detected": n_strict, "total": n_faults, "rate": ratio(n_strict, n_faults),
+                   "def": "결함 요구사항의 테스트가 FAIL (기본 지표)"},
+        "symptom": {"detected": n_symptom, "total": n_faults, "rate": ratio(n_symptom, n_faults),
+                    "def": "어느 테스트든 clean PASS → FAIL (다른 요구사항에서 증상만 잡은 것 포함)"},
+        "signal": {"detected": n_signal, "total": n_faults, "rate": ratio(n_signal, n_faults),
+                   "def": "clean PASS → FAIL 또는 BLOCKED/INCONCLUSIVE (AI 가 결함이라고 말하지 않은 이상 신호 포함)"},
+    }
+
+    causes = [classify_miss(fid, faults[fid], [c for c in pos_cases if c["fault_id"] == fid], rows, gaps,
+                            signal.get(fid))
               for fid in unique_missed + partially_missed]
 
     return {
@@ -162,6 +187,9 @@ def evaluate_systematic(ev: dict, faults: dict, gaps: dict | None = None, z: flo
         "fault_miss_upper95_one_sided": clopper_pearson_upper(len(unique_missed), n_faults),
         "fault_miss_upper_note": ("미탐 0건 → 1-0.05^(1/n)" if not unique_missed else "Clopper-Pearson 단측 95% 상한")
                                  + " · 결함이 독립·대표 표본이라는 가정 (현재 소수 수작업 결함이라 가정 약함)",
+        "detection_views": detection_views,
+        "unreported_signals": {f: x for f, x in signal.items() if f in unique_missed
+                               and (x["symptom_fail_tests"] or x["blocked_tests"])},
         "systematic_false_pass": systematic,
         "intermittent_false_pass": intermittent,
         "miss_causes": causes,
@@ -170,7 +198,8 @@ def evaluate_systematic(ev: dict, faults: dict, gaps: dict | None = None, z: flo
 
 
 # 명세 §16 분류 중 자동으로 추정 가능한 것만. 나머지는 사람이 확정(confirmed=False).
-def classify_miss(fid: str, f: dict, cases: list[dict], rows: list[dict], gaps: dict | None) -> dict:
+def classify_miss(fid: str, f: dict, cases: list[dict], rows: list[dict], gaps: dict | None,
+                  signal: dict | None = None) -> dict:
     tests = sorted({t for c in cases for t in c["tests"]})
     verdicts = Counter(c["verdict"] for c in cases)
     base = {"fault_id": fid, "type": f["type"], "severity": f["severity"], "requirement_ids": f["requirement_ids"],
@@ -179,17 +208,26 @@ def classify_miss(fid: str, f: dict, cases: list[dict], rows: list[dict], gaps: 
         return base | {"cause": "테스트 시나리오 누락", "evidence": "결함 요구사항에 연결된 테스트 없음"}
     if verdicts.get("NO_VERDICT", 0) == sum(verdicts.values()):
         return base | {"cause": "도구 실행 실패", "evidence": "관련 테스트가 실행되지 않음(BLOCKED/NOT_RUN/INCONCLUSIVE)"}
+    signal = signal or {}
+    if signal.get("blocked_tests") and not verdicts.get("FAIL"):
+        return base | {"cause": "실행 결과 해석 오류",
+                       "evidence": f"정상 버전에선 PASS 인 테스트 {len(signal['blocked_tests'])}개가 BLOCKED/INCONCLUSIVE — "
+                                   "전제조건 실패를 결함으로 보고하지 않음: " + ", ".join(signal["blocked_tests"][:6])}
     if verdicts.get("FAIL") and verdicts.get("PASS"):
         return base | {"cause": "원인 미확정",
                        "evidence": "반복마다 판정이 달라짐 — 간헐 결함이면 반복 수 부족, 아니면 테스트 불안정"}
     if gaps:
         nb = [b for b in gaps.get("boundaries", []) if b["req_id"] in f["requirement_ids"] and b["status"] != "COVERED"]
-        if nb and f["type"] in ("boundary",):
+        if nb and (f["type"] == "boundary" or f.get("op") in ("ROR", "CRP")):
             return base | {"cause": "경계값 검증 부족",
                            "evidence": "; ".join(f"{b['text']} → {b['status']} (on {b['found_on']}, off {b['found_off']})"
                                                  for b in nb)}
         noassert = [t for t in tests if t in gaps.get("tests_without_assertion", [])]
         if noassert:
             return base | {"cause": "Assertion 부족", "evidence": f"Assertion 없는 테스트: {noassert}"}
+    if signal.get("symptom_fail_tests"):
+        return base | {"cause": "검증 항목 누락",
+                       "evidence": "결함 요구사항 테스트는 PASS, 다른 요구사항 테스트에서 증상만 FAIL: "
+                                   + ", ".join(signal["symptom_fail_tests"][:6])}
     return base | {"cause": "검증 항목 누락",
                    "evidence": "관련 테스트는 실행·PASS 했지만 결함이 드러나는 값/필드를 확인하지 않음(자동 추정)"}

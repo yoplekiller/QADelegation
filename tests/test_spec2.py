@@ -111,3 +111,23 @@ def test_budget_cap_blocks_paid_call(tmp_path, monkeypatch):
     cli._check_budget(cfg, "mock")            # mock 은 상한과 무관
     cfg["llm"]["budget"]["max_total_krw"] = 2000
     cli._check_budget(cfg, "gemini")          # 여유 있으면 통과
+
+
+def test_blocked_storm_is_unreported_signal_not_silent_pass():
+    """12-14 M031: 로그인이 통째로 깨졌는데 AI 테스트는 BLOCKED 로만 끝남 → 엄격 미탐이지만 신호로 드러나야 한다."""
+    rows = []
+    for k in range(2):
+        rows += [_row("clean", k, "T1", "REQ-A", "PASS"), _row("clean", k, "T2", "REQ-B", "PASS"),
+                 _row("clean", k, "T3", "REQ-C", "PASS"),
+                 _row("FX", k, "T1", "REQ-A", "PASS"),          # 결함 요구사항 테스트는 PASS
+                 _row("FX", k, "T2", "REQ-B", "BLOCKED"),       # 다른 테스트는 전제조건 실패
+                 _row("FX", k, "T3", "REQ-C", "BLOCKED"),
+                 _row("FY", k, "T1", "REQ-A", "PASS"), _row("FY", k, "T2", "REQ-B", "PASS"),
+                 _row("FY", k, "T3", "REQ-C", "FAIL")]          # 결함 요구사항(B)은 PASS, 다른 곳 증상만
+    s = evaluate_systematic(_ev(rows), FAULTS, None)
+    dv = s["detection_views"]
+    assert (dv["strict"]["detected"], dv["symptom"]["detected"], dv["signal"]["detected"]) == (0, 1, 2)
+    causes = {m["fault_id"]: m for m in s["miss_causes"]}
+    assert causes["FX"]["cause"] == "실행 결과 해석 오류"
+    assert causes["FY"]["cause"] == "검증 항목 누락" and "T3" in causes["FY"]["evidence"]
+    assert set(s["unreported_signals"]) == {"FX", "FY"}
