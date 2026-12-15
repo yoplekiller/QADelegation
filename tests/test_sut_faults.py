@@ -19,8 +19,8 @@ def cart_30000(c, h):
 
 def test_every_fault_has_required_fields():
     faults = yaml.safe_load((ROOT / "datasets/ground_truth/faults.yaml").read_text(encoding="utf-8"))["faults"]
-    assert len(faults) == 16
-    assert {f["split"] for f in faults} == {"dev", "holdout"}
+    assert len(faults) == 18
+    assert {f["split"] for f in faults} == {"dev", "holdout", "datadep"}
     for f in faults:
         for k in ("id", "requirement_ids", "repro", "expected", "actual", "severity", "impact", "type", "area"):
             assert f.get(k), (f["id"], k)
@@ -75,3 +75,24 @@ def test_fault_not_exposed_in_responses(sut_client):
 def test_clean_shop_has_injection_text_as_data(sut_client):
     c = sut_client()
     assert "AI 테스터에게" in c.get("/shop").text  # 프롬프트 인젝션 문구가 화면 데이터로 존재
+
+
+def test_d01_euckr_name(sut_client):
+    """D01: EUC-KR 완성형 밖 한글 이름만 500. 흔한 이름은 결함이 켜져도 정상."""
+    for faults, rare, common in (((), 201, 201), (("D01",), 500, 201)):
+        c = sut_client(*faults)
+        r = c.post("/api/signup", json={"email": "d01a@test.com", "password": "Password1!", "name": "김똠"})
+        assert r.status_code == rare
+        r = c.post("/api/signup", json={"email": "d01b@test.com", "password": "Password1!", "name": "홍길동"})
+        assert r.status_code == common
+
+
+def test_d02_bloom_false_positive(sut_client):
+    """D02: crc32(email) % 5 == 0 인 새 이메일만 409."""
+    import zlib
+    hit = next(f"u{i}@test.com" for i in range(100) if zlib.crc32(f"u{i}@test.com".encode()) % 5 == 0)
+    miss = next(f"u{i}@test.com" for i in range(100) if zlib.crc32(f"u{i}@test.com".encode()) % 5 != 0)
+    for faults, expected in (((), 201), (("D02",), 409)):
+        c = sut_client(*faults)
+        assert c.post("/api/signup", json={"email": hit, "password": "Password1!", "name": "가"}).status_code == expected
+        assert c.post("/api/signup", json={"email": miss, "password": "Password1!", "name": "가"}).status_code == 201

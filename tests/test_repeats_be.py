@@ -48,4 +48,14 @@ def test_repeat_recommendation():
                    {"F1": [True] * 5, "F2": [False] * 5, "F3": [True, False, True, True, False]})
     assert r["data_dependent"] == {"F3": {"A": "ALWAYS", "B": "SOMETIMES", "A_hits": "3/3", "B_hits": "3/5"}}
     assert r["repeat_recommendation"]["never_detected"] == ["F2"]
-    assert r["repeat_recommendation"]["max_n_for_95"] == needed_repeats(6 / 8)
+    # F3 는 A·B 분류가 달라 데이터 의존 → B(3/5)만으로 계산
+    assert r["repeat_recommendation"]["max_n_for_95"] == needed_repeats(3 / 5)
+
+
+def test_data_dependent_fault_uses_b_only_for_recommendation():
+    from qadf.evaluate.repeats import compare_ab
+    r = compare_ab({"D": [False] * 3, "X": [True, False, True]}, {"D": [True] * 5, "X": [True, True, False]})
+    rr = r["repeat_recommendation"]
+    assert "D" in r["data_dependent"] and rr["needs_data_variation"] == ["D"]
+    assert "D" not in rr["per_fault"]                      # B 기준 p=1 → 추가 반복 불필요
+    assert rr["per_fault"]["X"]["basis"] == "A+B"

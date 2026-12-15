@@ -178,3 +178,29 @@ faults:
     actual: "닭가슴살(12,000)도 포함"
     impact: "필터 결과 부정확"
     intermittent: false
+  # ── 데이터 의존 결함(split: datadep) — 반복 유형 B(입력 데이터 동치 치환) 효과 측정용.
+  #    계획 5개의 가입 데이터를 본 뒤 추가했다. 규칙은 '현실에서 흔한 결함 유형'(레거시 인코딩·블룸 필터 오탐)으로 정했고
+#    계획 데이터를 피하거나 맞추도록 조정하지 않았다(crc32 % 5 기준은 계산 전에 고정).
+  #    dev/holdout 수치에는 포함하지 않는다(--split datadep 으로만 실행).
+  - id: D01
+    split: datadep
+    type: data_dependent
+    area: validation
+    requirement_ids: [REQ-AUTH-01, REQ-AUTH-03]
+    severity: high
+    repro: "이름에 EUC-KR 완성형(KS X 1001 2,350자) 밖 한글이 든 회원가입 (예: '똠', '햏', '뷁')"
+    expected: "201 가입 성공"
+    actual: "500 INTERNAL_ERROR (레거시 DB 인코딩 저장 실패)"
+    impact: "드문 글자 이름의 고객 가입 불가"
+    intermittent: false
+  - id: D02
+    split: datadep
+    type: data_dependent
+    area: validation
+    requirement_ids: [REQ-AUTH-01, REQ-AUTH-03]
+    severity: high
+    repro: "새 이메일 중 crc32(email) % 5 == 0 인 이메일로 가입 (약 20%)"
+    expected: "201 가입 성공"
+    actual: "409 EMAIL_TAKEN (중복 검사 블룸 필터 오탐)"
+    impact: "신규 고객 일부 가입 불가"
+    intermittent: false

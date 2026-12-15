@@ -12,6 +12,7 @@ import random
 import re
 import secrets
 import time
+import zlib
 from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
@@ -156,6 +157,12 @@ def api_signup(body: SignupIn):
         raise ApiError(422, "INVALID_PASSWORD", "비밀번호는 8~20자여야 합니다.")
     if not (1 <= len(body.name.strip()) <= 20):
         raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.")
+    if fault("D01") and any("가" <= c <= "힣" and len(c.encode("euc_kr")) != 2 for c in body.name):
+        # 레거시 DB 컬럼이 EUC-KR 완성형(KS X 1001 2,350자)만 저장 → 그 밖의 한글 이름은 저장 실패
+        raise ApiError(500, "INTERNAL_ERROR", "처리 중 오류가 발생했습니다.")
+    if fault("D02") and body.email not in STATE["users"] and zlib.crc32(body.email.encode()) % 5 == 0:
+        # D02: 중복 검사를 블룸 필터로 먼저 걸러 새 이메일 일부(약 20%)를 가입된 것으로 오판
+        raise ApiError(409, "EMAIL_TAKEN", "이미 가입된 이메일입니다.")
     if body.email in STATE["users"]:
         raise ApiError(409, "EMAIL_TAKEN", "이미 가입된 이메일입니다.")
     uid = STATE["next_user"]

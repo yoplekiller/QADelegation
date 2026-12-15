@@ -1,0 +1,52 @@
+{
+ "faults": 2,
+ "counts": {
+  "ALWAYS": {
+   "A": 0,
+   "B": 1
+  },
+  "SOMETIMES": {
+   "A": 0,
+   "B": 1
+  },
+  "NEVER": {
+   "A": 2,
+   "B": 0
+  }
+ },
+ "data_dependent": {
+  "D01": {
+   "A": "NEVER",
+   "B": "ALWAYS",
+   "A_hits": "0/3",
+   "B_hits": "5/5"
+  },
+  "D02": {
+   "A": "NEVER",
+   "B": "SOMETIMES",
+   "A_hits": "0/3",
+   "B_hits": "4/5"
+  }
+ },
+ "intermittent_or_data_dependent": [
+  "D02"
+ ],
+ "repeat_recommendation": {
+  "per_fault": {
+   "D02": {
+    "p_obs": 0.8,
+    "n_obs": 5,
+    "n_for_95": 2,
+    "basis": "B"
+   }
+  },
+  "needs_data_variation": [
+   "D01",
+   "D02"
+  ],
+  "max_n_for_95": 2,
+  "never_detected": [],
+  "note": "p 는 A+B 실행을 합친 관측 비율(데이터 의존 결함은 B 만, 표본 작음). 항상 미탐 결함은 반복을 늘려도 잡히지 않는다 → 테스트 설계 보강 대상"
+ },
+ "basis_label": "신호(요구사항 무관 FAIL)"
+}

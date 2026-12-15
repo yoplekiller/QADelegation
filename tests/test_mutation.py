@@ -55,3 +55,15 @@ def test_ground_truth_and_mutation_code_hidden_from_ai():
               ROOT / "sut" / "app.py"):
         with pytest.raises(IsolationError):
             read_for_ai(p)
+
+
+def test_rebase_offsets_insert_only():
+    import pytest
+    from qadf.mutation import rebase_offsets
+    old = b"a = 1\nb = 2\n"
+    new = b"import z\na = 1\nx = 0\nb = 2\n"
+    ms = [{"id": "A", "start": 4, "end": 5, "original": "1"}, {"id": "B", "start": 10, "end": 11, "original": "2"}]
+    assert rebase_offsets(old, new, ms) == 2
+    assert [new[m["start"]:m["end"]] for m in ms] == [b"1", b"2"]
+    with pytest.raises(ValueError):
+        rebase_offsets(old, b"a = 9\nb = 2\n", [{"id": "C", "start": 4, "end": 5, "original": "1"}])

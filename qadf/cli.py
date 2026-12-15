@@ -393,9 +393,10 @@ def cmd_repeats(a, cfg):
         cl = [r for r in rows if r["variant"] == "clean"]
         n = len({r["repeat"] for r in cl}) or 1
         bad = {t for t, k in _C(r["test_id"] for r in cl if r["status"] == "FAIL").items() if k / n > 0.5}
-        return per_fault_repeat_detection(rows, faults, bad)
+        return per_fault_repeat_detection(rows, faults, bad, signal=a.signal)
 
     r = compare_ab(det(a.a), det(a.b))
+    r["basis_label"] = "신호(요구사항 무관 FAIL)" if a.signal else "엄격"
     md = render_ab(f"{Path(a.a).name} vs {Path(a.b).name}", r)
     print(md)
     if a.out:
@@ -495,7 +496,7 @@ def main(argv=None):
 
     s = sub.add_parser("run", help="계획을 clean + 결함 변형에 실행")
     s.add_argument("--plan", required=True)
-    s.add_argument("--split", default="dev", choices=["dev", "holdout", "all"])
+    s.add_argument("--split", default="dev", choices=["dev", "holdout", "datadep", "all"])
     s.add_argument("--repeats", type=int, default=3)
     s.add_argument("--judge", default="none", choices=["none", "mock", "gemini"])
     s.add_argument("--model")
@@ -536,6 +537,7 @@ def main(argv=None):
     s.add_argument("--out")
     s = sub.add_parser("repeats", help="반복 유형 A vs B 비교 + 적정 반복 횟수")
     s.add_argument("--a", required=True, help="반복 A run 디렉터리")
+    s.add_argument("--signal", action="store_true", help="요구사항 연결 무관, 같은 반복 clean 대비 새 FAIL 이면 탐지(보조 지표)")
     s.add_argument("--b", required=True, help="반복 B run 디렉터리")
     s.add_argument("--out")
     s = sub.add_parser("lint", help="계획 정적 검증(LLM·정답 미사용)")

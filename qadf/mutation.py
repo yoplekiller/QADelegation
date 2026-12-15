@@ -220,3 +220,30 @@ def annotate(data: dict, dataset_version: str = "mut-v1") -> dict:
         if m["id"] in EXCLUSION_ANALYSIS:
             m["exclusion_analysis"] = EXCLUSION_ANALYSIS[m["id"]] + " [작성자 분석, 미확정]"
     return data
+
+
+def rebase_offsets(old: bytes, new: bytes, items: list[dict]) -> int:
+    """SUT 에 코드를 '끼워 넣기만' 했을 때 변형 위치(start/end)를 옮긴다. ID·라벨은 그대로.
+    기존 바이트를 지우거나 바꾼 편집이면 거부한다(변형 재생성 필요). 옮긴 뒤 원본 텍스트 일치를 검증.
+    반환: 위치가 바뀐 항목 수."""
+    import difflib
+
+    ops = difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+    if any(t in ("delete", "replace") for t, *_ in ops):
+        raise ValueError("삽입 외 변경이 있음 — rebase 불가, `qadf mutants generate` 필요")
+    ins = [(i1, j2 - j1) for t, i1, i2, j1, j2 in ops if t == "insert"]
+
+    def shift(pos: int, is_end: bool) -> int:
+        # 시작 위치는 같은 지점 삽입 뒤로, 끝 위치는 같은 지점 삽입 앞에 머문다
+        return pos + sum(n for p, n in ins if p < pos or (p == pos and not is_end))
+
+    moved = 0
+    for m in items:
+        s, e = shift(m["start"], False), shift(m["end"], True)
+        if any(m["start"] < p < m["end"] for p, _ in ins):
+            raise ValueError(f"{m.get('id')}: 변형 구간 안에 삽입됨")
+        if new[s:e].decode("utf-8") != m["original"]:
+            raise ValueError(f"{m.get('id')}: 옮긴 위치의 원본 불일치")
+        moved += (s, e) != (m["start"], m["end"])
+        m["start"], m["end"] = s, e
+    return moved
