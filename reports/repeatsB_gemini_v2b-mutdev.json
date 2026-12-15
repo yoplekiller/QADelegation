@@ -1,0 +1,34 @@
+{
+ "faults": 57,
+ "counts": {
+  "ALWAYS": {
+   "A": 49,
+   "B": 49
+  },
+  "SOMETIMES": {
+   "A": 0,
+   "B": 0
+  },
+  "NEVER": {
+   "A": 8,
+   "B": 8
+  }
+ },
+ "data_dependent": {},
+ "intermittent_or_data_dependent": [],
+ "repeat_recommendation": {
+  "per_fault": {},
+  "max_n_for_95": 1,
+  "never_detected": [
+   "M001",
+   "M002",
+   "M009",
+   "M031",
+   "M043",
+   "M044",
+   "M046",
+   "M066"
+  ],
+  "note": "p 는 A+B 실행을 합친 관측 비율(표본 작음). 항상 미탐 결함은 반복을 늘려도 잡히지 않는다 → 테스트 설계 보강 대상"
+ }
+}

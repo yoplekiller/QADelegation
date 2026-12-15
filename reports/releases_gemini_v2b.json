@@ -1,0 +1,190 @@
+{
+ "run": "gemini_v2b-releases",
+ "clean_failing_tests": [],
+ "releases": [
+  {
+   "release": "E1",
+   "title": "리팩터링만(동작 동일)",
+   "prev": "clean",
+   "refactors": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "regressions": [],
+   "regressions_detected": "0/0",
+   "masked": [],
+   "new_fail_tests": [],
+   "false_regression_tests": [],
+   "new_blocked_tests": [],
+   "fix_checks": []
+  },
+  {
+   "release": "E2",
+   "title": "회귀 2개(비밀번호 최대 길이 + 주문 총액 계산)",
+   "prev": "clean",
+   "refactors": [],
+   "regressions": [
+    {
+     "id": "M022",
+     "severity": "medium",
+     "detected_in_release": true,
+     "by_tests": [
+      "TC-AUTH-02"
+     ],
+     "detected_alone": true,
+     "masked": false
+    },
+    {
+     "id": "M069",
+     "severity": "high",
+     "detected_in_release": true,
+     "by_tests": [
+      "TC-ORD-02"
+     ],
+     "detected_alone": true,
+     "masked": false
+    }
+   ],
+   "regressions_detected": "2/2",
+   "masked": [],
+   "new_fail_tests": [
+    "TC-AUTH-02",
+    "TC-ORD-02"
+   ],
+   "false_regression_tests": [],
+   "new_blocked_tests": [],
+   "fix_checks": []
+  },
+  {
+   "release": "E3",
+   "title": "회귀 3개(로그인 실패 + 검색 가격 필터 + 상태 전이)",
+   "prev": "clean",
+   "refactors": [],
+   "regressions": [
+    {
+     "id": "M031",
+     "severity": "high",
+     "detected_in_release": false,
+     "by_tests": [],
+     "detected_alone": false,
+     "masked": false
+    },
+    {
+     "id": "M040",
+     "severity": "medium",
+     "detected_in_release": true,
+     "by_tests": [
+      "TC-SRCH-02"
+     ],
+     "detected_alone": true,
+     "masked": false
+    },
+    {
+     "id": "M076",
+     "severity": "high",
+     "detected_in_release": false,
+     "by_tests": [],
+     "detected_alone": true,
+     "masked": true
+    }
+   ],
+   "regressions_detected": "1/3",
+   "masked": [
+    "M076"
+   ],
+   "new_fail_tests": [
+    "TC-AUTH-04",
+    "TC-SRCH-02"
+   ],
+   "false_regression_tests": [
+    "TC-AUTH-04"
+   ],
+   "new_blocked_tests": [
+    "TC-ACL-01",
+    "TC-ACL-02",
+    "TC-CART-01",
+    "TC-CART-02",
+    "TC-CART-03",
+    "TC-ORD-01",
+    "TC-ORD-02",
+    "TC-ORD-03",
+    "TC-ORD-04",
+    "TC-ORD-05",
+    "TC-PAY-01",
+    "TC-SESS-01",
+    "TC-SESS-02",
+    "TC-STAT-01",
+    "TC-STAT-02"
+   ],
+   "fix_checks": []
+  },
+  {
+   "release": "E4",
+   "title": "E2 에서 비밀번호 결함만 수정(총액 결함은 남음)",
+   "prev": "E2",
+   "refactors": [],
+   "regressions": [
+    {
+     "id": "M069",
+     "severity": "high",
+     "detected_in_release": true,
+     "by_tests": [
+      "TC-ORD-02"
+     ],
+     "detected_alone": true,
+     "masked": false
+    }
+   ],
+   "regressions_detected": "1/1",
+   "masked": [],
+   "new_fail_tests": [],
+   "false_regression_tests": [],
+   "new_blocked_tests": [],
+   "fix_checks": [
+    {
+     "id": "M022",
+     "failing_before": [
+      "TC-AUTH-02"
+     ],
+     "pass_after": [
+      "TC-AUTH-02"
+     ],
+     "fix_verified": true,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "release": "E5",
+   "title": "회귀 1개(품절 표시) + 리팩터링",
+   "prev": "clean",
+   "refactors": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "regressions": [
+    {
+     "id": "M078",
+     "severity": "low",
+     "detected_in_release": true,
+     "by_tests": [
+      "TC-UI-03"
+     ],
+     "detected_alone": true,
+     "masked": false
+    }
+   ],
+   "regressions_detected": "1/1",
+   "masked": [],
+   "new_fail_tests": [
+    "TC-UI-03"
+   ],
+   "false_regression_tests": [],
+   "new_blocked_tests": [],
+   "fix_checks": []
+  }
+ ],
+ "note": "단일 run 의 반복 과반 판정 기준. 릴리스 결과는 같은 dev 변형의 조합이라 독립 결함 표본이 아니다"
+}
