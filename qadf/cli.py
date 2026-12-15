@@ -389,6 +389,20 @@ def cmd_releases(a, cfg):
         Path(a.out).with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def cmd_timing(a, cfg):
+    from .report import timing
+    out = Path(a.dir) if Path(a.dir).is_absolute() else ROOT / a.dir
+    if a.cmd == "timing-sheet":
+        for f in timing.make_sheets(ROOT / a.plan, ROOT / a.report_dir, out, a.seed, ai=not a.no_ai):
+            print(f"  {f}")
+        print("안내.md 를 먼저 읽어 주세요. 키 파일(.timing_key.json)은 두 세션이 끝날 때까지 열지 않습니다.")
+    elif a.cmd == "timing-serve":
+        timing.serve(out, a.build, a.port)
+    else:
+        r = timing.report(out)
+        print((out / "timing_report.md").read_text(encoding="utf-8"))
+
+
 def cmd_repeats(a, cfg):
     from .evaluate.metrics import load_runs
     from .evaluate.repeats import compare_ab, per_fault_repeat_detection, render_ab
@@ -587,6 +601,18 @@ def main(argv=None):
     s.add_argument("--run")
     s.add_argument("--alone-report", help="같은 계획의 반복 A 변형 dev report.json (가림 판정용)")
     s.add_argument("--out")
+    s = sub.add_parser("timing-sheet", help="사람 테스트 시간 실측 양식(A 전체 수동 vs B AI+사람 핵심) 생성")
+    s.add_argument("--plan", required=True)
+    s.add_argument("--report-dir", required=True, help="delegation_v2 보고서 폴더(human_tcs_v2.csv)")
+    s.add_argument("--dir", required=True)
+    s.add_argument("--seed", type=int, default=20261215)
+    s.add_argument("--no-ai", action="store_true", help="B 빌드 AI 실행 생략(시험용)")
+    s = sub.add_parser("timing-serve", help="실측용 빌드 서버 실행")
+    s.add_argument("--dir", required=True)
+    s.add_argument("--build", required=True, choices=["X", "Y"])
+    s.add_argument("--port", type=int, default=8765)
+    s = sub.add_parser("timing-report", help="기록된 실측 시트 집계")
+    s.add_argument("--dir", required=True)
     s = sub.add_parser("repeats", help="반복 유형 A vs B 비교 + 적정 반복 횟수")
     s.add_argument("--a", required=True, help="반복 A run 디렉터리")
     s.add_argument("--signal", action="store_true", help="요구사항 연결 무관, 같은 반복 clean 대비 새 FAIL 이면 탐지(보조 지표)")
@@ -614,7 +640,8 @@ def main(argv=None):
     cfg = load_cfg(a.config)
     {"plan": cmd_plan, "run": cmd_run, "report": cmd_report, "human-sheet": cmd_human_sheet, "mutants": cmd_mutants,
      "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint, "boundary": cmd_boundary, "combine": cmd_combine,
-     "releases": cmd_releases, "repeats": cmd_repeats}[a.cmd](a, cfg)
+     "releases": cmd_releases, "repeats": cmd_repeats,
+     "timing-sheet": cmd_timing, "timing-serve": cmd_timing, "timing-report": cmd_timing}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

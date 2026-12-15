@@ -1,0 +1,34 @@
+﻿requirement_id,level,level_name,tests,related_faults,related_detected,related_missed,systematic_false_pass,reasons,constraints
+REQ-ACL-01,3,AI_WITH_HUMAN_REVIEW,TC-ACL-01,1,1,,,"가장 보수적인 테스트 TC-ACL-01: 보안 관련=True, 영향도=critical",관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-ACL-02,3,AI_WITH_HUMAN_REVIEW,TC-ACL-02,2,2,,,"가장 보수적인 테스트 TC-ACL-02: 보안 관련=True, 영향도=critical",
+REQ-ACL-03,3,AI_WITH_HUMAN_REVIEW,TC-ACL-03,2,2,,,"가장 보수적인 테스트 TC-ACL-03: 보안 관련=True, 영향도=high",
+REQ-AUTH-01,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-01,4,4,,M019,가장 보수적인 테스트 TC-AUTH-01: 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0,체계적 False PASS: M019
+REQ-AUTH-02,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-02 TC-BND-01 TC-BND-02 TC-BND-03 TC-BND-04,6,6,,,"가장 보수적인 테스트 TC-AUTH-02: 보안 관련=True, 영향도=medium",
+REQ-AUTH-03,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-03 TC-BND-05 TC-BND-06 TC-BND-07 TC-BND-08,9,9,,M019,가장 보수적인 테스트 TC-AUTH-03: 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,체계적 False PASS: M019
+REQ-AUTH-04,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-04,4,4,,M011 M013 M014 M015,"가장 보수적인 테스트 TC-AUTH-04: 보안 관련=True, 영향도=high; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0","체계적 False PASS: M011, M013, M014, M015"
+REQ-AUTH-05,3,AI_WITH_HUMAN_REVIEW,TC-AUTH-05 TC-BND-22 TC-BND-23,4,4,,,"가장 보수적인 테스트 TC-AUTH-05: 보안 관련=True, 영향도=high",
+REQ-CART-01,2,AI_WITH_SAMPLING,TC-BND-09 TC-BND-10 TC-BND-11 TC-BND-12 TC-CART-01,9,9,,,가장 보수적인 테스트 TC-BND-09: 신뢰성 미확립: 관련 결함 9종·반복 1회 (기준 2종·3회),
+REQ-CART-02,3,AI_WITH_HUMAN_REVIEW,TC-BND-39 TC-BND-40 TC-CART-02,11,10,M066,M063 M066,가장 보수적인 테스트 TC-BND-39: 심각 결함 미탐 이력: ['M066']; 관련 결함 미탐 이력: ['M066']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0,"체계적 False PASS: M063, M066"
+REQ-CART-03,2,AI_WITH_SAMPLING,TC-BND-13 TC-BND-14 TC-BND-15 TC-CART-03,10,10,,,가장 보수적인 테스트 TC-BND-13: 신뢰성 미확립: 관련 결함 10종·반복 1회 (기준 2종·3회); 비즈니스 영향 높음,
+REQ-ENV-01,2,AI_WITH_SAMPLING,TC-ENV-01,0,0,,,가장 보수적인 테스트 TC-ENV-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-NET-01,2,AI_WITH_SAMPLING,TC-BND-24 TC-BND-25 TC-BND-26 TC-BND-27 TC-NET-01,1,1,,,가장 보수적인 테스트 TC-BND-24: 신뢰성 미확립: 관련 결함 1종·반복 1회 (기준 2종·3회),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-NET-02,3,AI_WITH_HUMAN_REVIEW,TC-BND-28 TC-BND-29 TC-NET-02,2,2,,,가장 보수적인 테스트 TC-BND-28: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),
+REQ-NET-03,3,AI_WITH_HUMAN_REVIEW,TC-NET-03,1,1,,,가장 보수적인 테스트 TC-NET-03: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-ORD-01,3,AI_WITH_HUMAN_REVIEW,TC-ORD-01,5,4,M066,M062 M066,"가장 보수적인 테스트 TC-ORD-01: 보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['M066']; 관련 결함 미탐 이력: ['M066']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0","체계적 False PASS: M062, M066"
+REQ-ORD-02,2,AI_WITH_SAMPLING,TC-BND-16 TC-BND-17 TC-BND-18 TC-BND-19 TC-ORD-02,7,7,,,가장 보수적인 테스트 TC-BND-16: 신뢰성 미확립: 관련 결함 7종·반복 1회 (기준 2종·3회); 비즈니스 영향 높음; 운영 유출 시 복구 어려움,
+REQ-ORD-03,3,AI_WITH_HUMAN_REVIEW,TC-ORD-03,1,0,M044,M044,가장 보수적인 테스트 TC-ORD-03: 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0,관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: M044
+REQ-ORD-04,3,AI_WITH_HUMAN_REVIEW,TC-ORD-04,1,1,,M063,가장 보수적인 테스트 TC-ORD-04: 정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M063/REQ-ORD-04 일관성 1.0·정확성 0.0,관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족 | 체계적 False PASS: M063
+REQ-ORD-05,2,AI_WITH_SAMPLING,TC-ORD-05,5,5,,,가장 보수적인 테스트 TC-ORD-05: 신뢰성 미확립: 관련 결함 5종·반복 1회 (기준 2종·3회),
+REQ-PAY-01,3,AI_WITH_HUMAN_REVIEW,TC-PAY-01,3,2,M044,M044,"가장 보수적인 테스트 TC-PAY-01: 보안 관련=False, 영향도=critical; 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0",체계적 False PASS: M044
+REQ-SESS-01,3,AI_WITH_HUMAN_REVIEW,TC-BND-20 TC-BND-21 TC-SESS-01,6,5,M002,M002,"가장 보수적인 테스트 TC-BND-20: 보안 관련=True, 영향도=high; 심각 결함 미탐 이력: ['M002']; 관련 결함 미탐 이력: ['M002']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS-01 일관성 1.0·정확성 0.0",체계적 False PASS: M002
+REQ-SESS-02,3,AI_WITH_HUMAN_REVIEW,TC-SESS-02,0,0,,,"가장 보수적인 테스트 TC-SESS-02: 보안 관련=True, 영향도=high",관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-01,2,AI_WITH_SAMPLING,TC-SRCH-01,0,0,,,가장 보수적인 테스트 TC-SRCH-01: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-02,2,AI_WITH_SAMPLING,TC-BND-30 TC-BND-31 TC-BND-32 TC-BND-33 TC-BND-34 TC-SRCH-02,1,1,,,가장 보수적인 테스트 TC-BND-30: 신뢰성 미확립: 관련 결함 1종·반복 1회 (기준 2종·3회),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-SRCH-03,3,AI_WITH_HUMAN_REVIEW,TC-SRCH-03,4,3,M043,M043,가장 보수적인 테스트 TC-SRCH-03: 관련 결함 미탐 이력: ['M043']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0,체계적 False PASS: M043
+REQ-SRCH-04,3,AI_WITH_HUMAN_REVIEW,TC-BND-35 TC-BND-36 TC-BND-37 TC-BND-38 TC-SRCH-04,3,2,M044,M044,가장 보수적인 테스트 TC-BND-35: 심각 결함 미탐 이력: ['M044']; 관련 결함 미탐 이력: ['M044']; 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,체계적 False PASS: M044
+REQ-STAT-01,2,AI_WITH_SAMPLING,TC-STAT-01,4,4,,,가장 보수적인 테스트 TC-STAT-01: 신뢰성 미확립: 관련 결함 4종·반복 1회 (기준 2종·3회); 비즈니스 영향 높음,
+REQ-STAT-02,2,AI_WITH_SAMPLING,TC-STAT-02,3,3,,,가장 보수적인 테스트 TC-STAT-02: 신뢰성 미확립: 관련 결함 3종·반복 1회 (기준 2종·3회); 비즈니스 영향 높음,
+REQ-UI-01,2,AI_WITH_SAMPLING,TC-UI-01,1,1,,,가장 보수적인 테스트 TC-UI-01: 신뢰성 미확립: 관련 결함 1종·반복 1회 (기준 2종·3회),관련 결함 1개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UI-02,2,AI_WITH_SAMPLING,TC-UI-02,0,0,,,가장 보수적인 테스트 TC-UI-02: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회),관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족
+REQ-UI-03,2,AI_WITH_SAMPLING,TC-UI-03,3,3,,,가장 보수적인 테스트 TC-UI-03: 신뢰성 미확립: 관련 결함 3종·반복 1회 (기준 2종·3회),
+REQ-UX-01,4,HUMAN_REQUIRED,,0,0,,,이 요구사항을 다루는 AI 테스트 없음 → 근거 없음,관련 결함 0개 — 이 요구사항 단독 신뢰성 판단 근거 부족

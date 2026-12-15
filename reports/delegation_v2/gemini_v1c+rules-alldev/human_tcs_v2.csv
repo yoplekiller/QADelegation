@@ -1,0 +1,321 @@
+﻿Requirement ID,Test Case ID,기능명,테스트 제목,AI 위임 유형,TC 위험 등급,기능 위험 등급,테스트 방식,AI 테스트 실행 결과,AI 판정 근거 및 증빙,사람 검증 유형,사람 검증 필요 사유,사람이 확인해야 하는 세부 항목,우선순위,사전 조건,테스트 절차,기대 결과,"예상 수동 테스트 소요 시간(분, 가정)"
+REQ-ACL-01,TC-ACL-01,access_control,일반 회원의 관리자 API 호출 시 403 FORBIDDEN 검증,하이브리드,critical,critical,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,고위험 핵심 검증,REQ-ACL-01 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인,"다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지
+기대 결과 'r.status eq 403' 를 직접 확인
+기대 결과 'r.json.code eq FORBIDDEN' 를 직접 확인",P1,buyer1@test.com 로그인,"1. POST /api/admin/orders/1/status {""status"": ""PREPARING""}","r.status eq 403
+r.json.code eq FORBIDDEN",10
+REQ-ACL-02,TC-ACL-02,access_control,타인의 주문 조회/취소 시 404 NOT_FOUND 검증,하이브리드,critical,critical,LLM 계획 + 코드 Assertion 판정,PASS,assert 4개 통과,고위험 핵심 검증,REQ-ACL-02 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인,"다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지
+기대 결과 'get_res.status eq 404' 를 직접 확인
+기대 결과 'get_res.json.code eq NOT_FOUND' 를 직접 확인
+기대 결과 'cancel_res.status eq 404' 를 직접 확인",P1,"buyer1@test.com 로그인
+buyer2@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+POST /api/orders {}","1. GET /api/orders/{{ord.json.id}}
+2. POST /api/orders/{{ord.json.id}}/cancel","get_res.status eq 404
+get_res.json.code eq NOT_FOUND
+cancel_res.status eq 404
+cancel_res.json.code eq NOT_FOUND",10
+REQ-ACL-03,TC-ACL-03,access_control,비로그인 상태 요청 시 401 오류 검증,검증 근거 부족,high,critical,LLM 계획 + 코드 Assertion 판정,PASS,assert 1개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요","다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지
+기대 결과 'r.status eq 401' 를 직접 확인",P1,-,1. GET /api/cart,r.status eq 401,10
+REQ-AUTH-05,TC-AUTH-05,auth,로그인 5회 연속 실패 시 계정 잠금(423) 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 6개 통과,고위험 핵심 검증,REQ-AUTH-05 영향도 high·보안 True 핵심 시나리오 — AI PASS 여도 확인,"잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지
+기대 결과 'f1.status eq 401' 를 직접 확인
+기대 결과 'f1.json.code eq INVALID_CREDENTIALS' 를 직접 확인
+기대 결과 'f5.status eq 401' 를 직접 확인",P1,-,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+2. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+3. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+4. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+5. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""WrongPassword!""}
+6. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","f1.status eq 401
+f1.json.code eq INVALID_CREDENTIALS
+f5.status eq 401
+f5.json.code eq INVALID_CREDENTIALS
+f6.status eq 423
+f6.json.code eq ACCOUNT_LOCKED",10
+REQ-SESS-01,TC-BND-20,session,로그인 1799초 뒤 세션 유효,하이브리드,high,high,규칙 기반 결정론적,PASS,assert 1개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M002'] / 관련 결함 미탐 이력: ['M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS-01 일관성 1.0·정확성 0.0,"로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지
+기대 결과 'r.status eq 200' 를 직접 확인",P1,buyer1@test.com 로그인,"1. 서버 시계 1799초 앞으로
+2. GET /api/me",r.status eq 200,10
+REQ-SESS-01,TC-BND-21,session,로그인 1801초 뒤 세션 만료,하이브리드,high,high,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M002'] / 관련 결함 미탐 이력: ['M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS-01 일관성 1.0·정확성 0.0,"로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지
+기대 결과 'r.status eq 401' 를 직접 확인
+기대 결과 'r.json.code eq SESSION_EXPIRED' 를 직접 확인",P1,buyer1@test.com 로그인,"1. 서버 시계 1801초 앞으로
+2. GET /api/me","r.status eq 401
+r.json.code eq SESSION_EXPIRED",10
+REQ-SRCH-04,TC-BND-35,search,초기 재고 0개 '치즈 200g' → sold_out True,하이브리드,low,medium,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,"기대 결과 'r.json.items.0.id eq 6' 를 직접 확인
+기대 결과 'r.json.items.0.sold_out eq true' 를 직접 확인",P1,-,"1. GET /api/products ?{""q"": ""치즈""}","r.json.items.0.id eq 6
+r.json.items.0.sold_out eq true",10
+REQ-SRCH-04,TC-BND-36,search,초기 재고 50개 '사과 1kg' → sold_out False,하이브리드,low,medium,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,"기대 결과 'r.json.items.0.id eq 1' 를 직접 확인
+기대 결과 'r.json.items.0.sold_out eq false' 를 직접 확인",P1,-,"1. GET /api/products ?{""q"": ""사과""}","r.json.items.0.id eq 1
+r.json.items.0.sold_out eq false",10
+REQ-SRCH-04,TC-BND-37,search,재고 10개 상품을 모두 주문 → sold_out true,하이브리드,low,medium,규칙 기반 결정론적,PASS,assert 3개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,"기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'r.json.items.0.id eq 3' 를 직접 확인
+기대 결과 'r.json.items.0.sold_out eq true' 를 직접 확인",P1,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 3, ""qty"": 10}
+2. POST /api/orders {}
+3. GET /api/products ?{""q"": ""한우""}","o.status eq 201
+r.json.items.0.id eq 3
+r.json.items.0.sold_out eq true",10
+REQ-SRCH-04,TC-BND-38,search,재고 10개 상품을 9개 주문 → sold_out false,하이브리드,low,medium,규칙 기반 결정론적,PASS,assert 3개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,"기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'r.json.items.0.id eq 3' 를 직접 확인
+기대 결과 'r.json.items.0.sold_out eq false' 를 직접 확인",P1,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 3, ""qty"": 9}
+2. POST /api/orders {}
+3. GET /api/products ?{""q"": ""한우""}","o.status eq 201
+r.json.items.0.id eq 3
+r.json.items.0.sold_out eq false",10
+REQ-CART-02,TC-BND-39,cart_order,재고 10개 상품을 정확히 10개 담기 → 허용,하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 1개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0,기대 결과 'r.status lt 300' 를 직접 확인,P1,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 3, ""qty"": 10}",r.status lt 300,10
+REQ-CART-02,TC-BND-40,cart_order,재고 10개 상품을 10개 담은 뒤 1개 더 → 409 INSUFFICIENT_STOCK,하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0,"기대 결과 'r.status eq 409' 를 직접 확인
+기대 결과 'r.json.code eq INSUFFICIENT_STOCK' 를 직접 확인",P1,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 3, ""qty"": 10}
+2. POST /api/cart/items {""product_id"": 3, ""qty"": 1}","r.status eq 409
+r.json.code eq INSUFFICIENT_STOCK",10
+REQ-CART-02,TC-CART-02,cart_order,품절 상품 및 재고 초과 장바구니 담기 오류 검증,하이브리드,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 4개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0,"기대 결과 'r_soldout.status eq 409' 를 직접 확인
+기대 결과 'r_soldout.json.code eq SOLD_OUT' 를 직접 확인
+기대 결과 'r_exceed.status eq 409' 를 직접 확인",P1,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 3, ""qty"": 10}","1. POST /api/cart/items {""product_id"": 6, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 3, ""qty"": 1}","r_soldout.status eq 409
+r_soldout.json.code eq SOLD_OUT
+r_exceed.status eq 409
+r_exceed.json.code eq INSUFFICIENT_STOCK",10
+REQ-ORD-01,TC-ORD-01,payment,"주문 생성 성공, 결제 승인 상태 및 장바구니 비우기 확인",하이브리드,critical,critical,LLM 계획 + 코드 Assertion 판정,PASS,assert 5개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0,"화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지
+기대 결과 'order.status eq 201' 를 직접 확인
+기대 결과 'order.json.status eq PAID' 를 직접 확인
+기대 결과 'order.json.payment.status eq APPROVED' 를 직접 확인",P1,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 2}","1. POST /api/orders {}
+2. GET /api/cart","order.status eq 201
+order.json.status eq PAID
+order.json.payment.status eq APPROVED
+order.json.payment.amount eq 21000
+cart.json.subtotal eq 0",10
+REQ-ORD-03,TC-ORD-03,data_integrity,주문 완료 후 재고 차감 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 1개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0,"주문·취소 후 재고·내역 화면이 서로 맞는지
+기대 결과 'p.json.items[0].stock eq 10' 를 직접 확인",P1,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 7, ""qty"": 5}
+POST /api/orders {}","1. GET /api/products ?{""q"": ""귤""}",p.json.items[0].stock eq 10,10
+REQ-PAY-01,TC-PAY-01,payment,주문 취소 시 환불 처리 및 재고 복구 검증,하이브리드,critical,critical,LLM 계획 + 코드 Assertion 판정,PASS,assert 5개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0,"화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지
+기대 결과 'cancel.status eq 200' 를 직접 확인
+기대 결과 'cancel.json.status eq CANCELED' 를 직접 확인
+기대 결과 'cancel.json.payment.status eq REFUNDED' 를 직접 확인",P1,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 3, ""qty"": 2}
+POST /api/orders {}","1. POST /api/orders/{{ord.json.id}}/cancel
+2. GET /api/products ?{""q"": ""한우 등심""}","cancel.status eq 200
+cancel.json.status eq CANCELED
+cancel.json.payment.status eq REFUNDED
+cancel.json.refund_amount eq 64000
+p.json.items[0].stock eq 10",10
+REQ-SESS-01,TC-SESS-01,session,세션 유효시간 1800초 경과 후 세션 만료 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M002'] / 관련 결함 미탐 이력: ['M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS-01 일관성 1.0·정확성 0.0,"로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지
+기대 결과 'r.status eq 401' 를 직접 확인
+기대 결과 'r.json.code eq SESSION_EXPIRED' 를 직접 확인",P1,buyer1@test.com 로그인,"1. 서버 시계 1801초 앞으로
+2. GET /api/cart","r.status eq 401
+r.json.code eq SESSION_EXPIRED",10
+REQ-SESS-02,TC-SESS-02,session,로그아웃 후 동일 토큰 사용 시 인증 실패 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,고위험 핵심 검증,REQ-SESS-02 영향도 high·보안 True 핵심 시나리오 — AI PASS 여도 확인,"로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지
+기대 결과 'logout_res.status eq 200' 를 직접 확인
+기대 결과 'r.status eq 401' 를 직접 확인",P1,buyer1@test.com 로그인,"1. POST /api/logout
+2. GET /api/cart","logout_res.status eq 200
+r.status eq 401",10
+REQ-SRCH-04,TC-SRCH-04,search,재고 0 상품의 sold_out 필드 확인,하이브리드,low,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 3개 통과,AI 미탐지 이력,심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0,"기대 결과 'r.status eq 200' 를 직접 확인
+기대 결과 'r.json.items[0].id eq 6' 를 직접 확인
+기대 결과 'r.json.items[0].sold_out eq true' 를 직접 확인",P1,-,"1. GET /api/products ?{""q"": ""치즈""}","r.status eq 200
+r.json.items[0].id eq 6
+r.json.items[0].sold_out eq true",10
+REQ-AUTH-01,TC-AUTH-01,validation,회원가입 성공 및 이메일 형식 유효성 검사,하이브리드,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 3개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0,"기대 결과 'r1.status eq 422' 를 직접 확인
+기대 결과 'r1.json.code eq INVALID_EMAIL' 를 직접 확인
+기대 결과 'r2.status eq 201' 를 직접 확인",P2,-,"1. POST /api/signup {""email"": ""invalid-email-format"", ""password"": ""password123!"", ""name"": ""홍길동""}
+2. POST /api/signup {""email"": ""newuser@test.com"", ""password"": ""password123!"", ""name"": ""홍길동""}","r1.status eq 422
+r1.json.code eq INVALID_EMAIL
+r2.status eq 201",6
+REQ-AUTH-03,TC-AUTH-03,validation,회원가입 이름 길이 유효성 검사 및 이메일 중복 검증,하이브리드,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 6개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,"기대 결과 'r_empty_name.status eq 422' 를 직접 확인
+기대 결과 'r_empty_name.json.code eq INVALID_NAME' 를 직접 확인
+기대 결과 'r_long_name.status eq 422' 를 직접 확인",P2,-,"1. POST /api/signup {""email"": ""name0@test.com"", ""password"": ""password123!"", ""name"": """"}
+2. POST /api/signup {""email"": ""name21@test.com"", ""password"": ""password123!"", ""name"": ""가나다라마바사아자차카타파…
+3. POST /api/signup {""email"": ""buyer1@test.com"", ""password"": ""password123!"", ""name"": ""중복유저""}","r_empty_name.status eq 422
+r_empty_name.json.code eq INVALID_NAME
+r_long_name.status eq 422
+r_long_name.json.code eq INVALID_NAME
+r_dup.status eq 409
+r_dup.json.code eq EMAIL_TAKEN",6
+REQ-AUTH-04,TC-AUTH-04,auth,로그인 성공 및 토큰 발급 확인,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0,"잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지
+기대 결과 'r.status eq 200' 를 직접 확인
+기대 결과 'r.json.token ne null' 를 직접 확인",P2,-,"1. POST /api/login {""email"": ""buyer1@test.com"", ""password"": ""Passw0rd!""}","r.status eq 200
+r.json.token ne null",6
+REQ-AUTH-03,TC-BND-05,validation,"이름 0자 (거부, 범위 1~20)",하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,"기대 결과 'r.status eq 422' 를 직접 확인
+기대 결과 'r.json.code eq INVALID_NAME' 를 직접 확인",P2,-,"1. POST /api/signup {""password"": ""Passw0rd!"", ""name"": """", ""email"": ""bnd-name0@test.com""}","r.status eq 422
+r.json.code eq INVALID_NAME",6
+REQ-AUTH-03,TC-BND-06,validation,"이름 1자 (허용, 범위 1~20)",하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 1개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,기대 결과 'r.status eq 201' 를 직접 확인,P2,-,"1. POST /api/signup {""password"": ""Passw0rd!"", ""name"": ""가"", ""email"": ""bnd-name1@test.com""}",r.status eq 201,6
+REQ-AUTH-03,TC-BND-07,validation,"이름 20자 (허용, 범위 1~20)",하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 1개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,기대 결과 'r.status eq 201' 를 직접 확인,P2,-,"1. POST /api/signup {""password"": ""Passw0rd!"", ""name"": ""가가가가가가가가가가가가가가가가가가가가"", ""email"": ""bnd-name20@…",r.status eq 201,6
+REQ-AUTH-03,TC-BND-08,validation,"이름 21자 (거부, 범위 1~20)",하이브리드,medium,medium,규칙 기반 결정론적,PASS,assert 2개 통과,AI 미탐지 이력,체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0,"기대 결과 'r.status eq 422' 를 직접 확인
+기대 결과 'r.json.code eq INVALID_NAME' 를 직접 확인",P2,-,"1. POST /api/signup {""password"": ""Passw0rd!"", ""name"": ""가가가가가가가가가가가가가가가가가가가가가"", ""email"": ""bnd-name21…","r.status eq 422
+r.json.code eq INVALID_NAME",6
+REQ-CART-03,TC-BND-13,boundary,"subtotal 30,000원 → 배송비 0원 (기준 30,000원 이상)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지
+기대 결과 'c.json.subtotal eq 30000' 를 직접 확인
+기대 결과 'c.json.shipping_fee eq 0' 를 직접 확인
+기대 결과 'c.json.total eq 30000' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 4, ""qty"": 2}
+2. GET /api/cart","c.json.subtotal eq 30000
+c.json.shipping_fee eq 0
+c.json.total eq 30000",6
+REQ-CART-03,TC-BND-14,boundary,"subtotal 29,800원 → 배송비 3,000원 (기준 30,000원 이상)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지
+기대 결과 'c.json.subtotal eq 29800' 를 직접 확인
+기대 결과 'c.json.shipping_fee eq 3000' 를 직접 확인
+기대 결과 'c.json.total eq 32800' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 1, ""qty"": 3}
+2. POST /api/cart/items {""product_id"": 5, ""qty"": 1}
+3. GET /api/cart","c.json.subtotal eq 29800
+c.json.shipping_fee eq 3000
+c.json.total eq 32800",6
+REQ-CART-03,TC-BND-15,boundary,"subtotal 30,300원 → 배송비 0원 (기준 30,000원 이상)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지
+기대 결과 'c.json.subtotal eq 30300' 를 직접 확인
+기대 결과 'c.json.shipping_fee eq 0' 를 직접 확인
+기대 결과 'c.json.total eq 30300' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 2, ""qty"": 3}
+2. POST /api/cart/items {""product_id"": 5, ""qty"": 6}
+3. GET /api/cart","c.json.subtotal eq 30300
+c.json.shipping_fee eq 0
+c.json.total eq 30300",6
+REQ-ORD-02,TC-BND-16,calculation,"쿠폰 상품금액 50,000원 → 할인 5,000원 (상한 5,000, 최소 10,000)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 5개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지
+기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'o.json.subtotal eq 50000' 를 직접 확인
+기대 결과 'o.json.discount eq 5000' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 1, ""qty"": 2}
+2. POST /api/cart/items {""product_id"": 3, ""qty"": 1}
+3. POST /api/orders {""coupon_code"": ""WELCOME10""}","o.status eq 201
+o.json.subtotal eq 50000
+o.json.discount eq 5000
+o.json.total eq 45000
+o.json.payment.amount eq 45000",6
+REQ-ORD-02,TC-BND-17,calculation,"쿠폰 상품금액 49,800원 → 할인 4,980원 (상한 5,000, 최소 10,000)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 5개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지
+기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'o.json.subtotal eq 49800' 를 직접 확인
+기대 결과 'o.json.discount eq 4980' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 3, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 4, ""qty"": 1}
+3. POST /api/cart/items {""product_id"": 5, ""qty"": 1}
+4. POST /api/orders {""coupon_code"": ""WELCOME10""}","o.status eq 201
+o.json.subtotal eq 49800
+o.json.discount eq 4980
+o.json.total eq 44820
+o.json.payment.amount eq 44820",6
+REQ-ORD-02,TC-BND-18,calculation,"쿠폰 상품금액 50,200원 → 할인 5,000원 (상한 5,000, 최소 10,000)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 5개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지
+기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'o.json.subtotal eq 50200' 를 직접 확인
+기대 결과 'o.json.discount eq 5000' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 4, ""qty"": 2}
+3. POST /api/cart/items {""product_id"": 5, ""qty"": 4}
+4. POST /api/orders {""coupon_code"": ""WELCOME10""}","o.status eq 201
+o.json.subtotal eq 50200
+o.json.discount eq 5000
+o.json.total eq 45200
+o.json.payment.amount eq 45200",6
+REQ-ORD-02,TC-BND-19,calculation,"쿠폰 상품금액 10,100원 → 할인 1,010원 (상한 5,000, 최소 10,000)",위임 후보,high,high,규칙 기반 결정론적,PASS,assert 5개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지
+기대 결과 'o.status eq 201' 를 직접 확인
+기대 결과 'o.json.subtotal eq 10100' 를 직접 확인
+기대 결과 'o.json.discount eq 1010' 를 직접 확인",P2,buyer1@test.com 로그인,"1. POST /api/cart/items {""product_id"": 2, ""qty"": 1}
+2. POST /api/cart/items {""product_id"": 5, ""qty"": 2}
+3. POST /api/orders {""coupon_code"": ""WELCOME10""}","o.status eq 201
+o.json.subtotal eq 10100
+o.json.discount eq 1010
+o.json.total eq 12090
+o.json.payment.amount eq 12090",6
+REQ-NET-02,TC-BND-28,network,택배사 지연 1.3초 → 정상 응답,검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 1개 통과,운영 환경에서만 확인 가능,테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),"느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지
+기대 결과 'r.status lt 300' 를 직접 확인",P2,-,"1. 택배사 응답 설정 delay=1.3 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}",r.status lt 300,6
+REQ-NET-02,TC-BND-29,network,"택배사 지연 1.7초 → 504 CARRIER_TIMEOUT, 2.0초 안",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 3개 통과,운영 환경에서만 확인 가능,테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),"느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지
+기대 결과 'r.status eq 504' 를 직접 확인
+기대 결과 'r.json.code eq CARRIER_TIMEOUT' 를 직접 확인
+기대 결과 'r.elapsed lt 2.0' 를 직접 확인",P2,-,"1. 택배사 응답 설정 delay=1.7 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.json.code eq CARRIER_TIMEOUT
+r.elapsed lt 2.0",6
+REQ-SRCH-02,TC-BND-30,search,"가격 필터 {'min_price': 12000} → 가격 12,000원 상품 포함",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status lt 300' 를 직접 확인
+기대 결과 'r.json.items[*].id contains 8' 를 직접 확인
+기대 결과 'r.json.items[*].price all gte 12000' 를 직접 확인",P2,-,"1. GET /api/products ?{""min_price"": 12000}","r.status lt 300
+r.json.items[*].id contains 8
+r.json.items[*].price all gte 12000",6
+REQ-SRCH-02,TC-BND-31,search,"가격 필터 {'max_price': 12000} → 가격 12,000원 상품 포함",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status lt 300' 를 직접 확인
+기대 결과 'r.json.items[*].id contains 8' 를 직접 확인
+기대 결과 'r.json.items[*].price all lte 12000' 를 직접 확인",P2,-,"1. GET /api/products ?{""max_price"": 12000}","r.status lt 300
+r.json.items[*].id contains 8
+r.json.items[*].price all lte 12000",6
+REQ-SRCH-02,TC-BND-32,search,"가격 필터 {'min_price': 12001} → 가격 12,000원 상품 제외",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status lt 300' 를 직접 확인
+기대 결과 'r.json.items[*].id not_contains 8' 를 직접 확인
+기대 결과 'r.json.items[*].price all gte 12001' 를 직접 확인",P2,-,"1. GET /api/products ?{""min_price"": 12001}","r.status lt 300
+r.json.items[*].id not_contains 8
+r.json.items[*].price all gte 12001",6
+REQ-SRCH-02,TC-BND-33,search,"가격 필터 {'max_price': 11999} → 가격 12,000원 상품 제외",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 3개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status lt 300' 를 직접 확인
+기대 결과 'r.json.items[*].id not_contains 8' 를 직접 확인
+기대 결과 'r.json.items[*].price all lte 11999' 를 직접 확인",P2,-,"1. GET /api/products ?{""max_price"": 11999}","r.status lt 300
+r.json.items[*].id not_contains 8
+r.json.items[*].price all lte 11999",6
+REQ-SRCH-02,TC-BND-34,search,"가격 필터 {'min_price': 12000, 'max_price': 12000} → 가격 12,000원 상품 포함",검증 근거 부족,medium,medium,규칙 기반 결정론적,PASS,assert 4개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status lt 300' 를 직접 확인
+기대 결과 'r.json.items[*].id contains 8' 를 직접 확인
+기대 결과 'r.json.items[*].price all gte 12000' 를 직접 확인",P2,-,"1. GET /api/products ?{""min_price"": 12000, ""max_price"": 12000}","r.status lt 300
+r.json.items[*].id contains 8
+r.json.items[*].price all gte 12000
+r.json.items[*].price all lte 12000",6
+REQ-CART-03,TC-CART-03,boundary,"장바구니 subtotal, 배송비 경계값(30,000원 기준), total 계산 검증",위임 후보,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 9개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지
+기대 결과 'empty_cart.json.subtotal eq 0' 를 직접 확인
+기대 결과 'empty_cart.json.shipping_fee eq 0' 를 직접 확인
+기대 결과 'empty_cart.json.total eq 0' 를 직접 확인",P2,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 3}
+POST /api/cart/items {""product_id"": 2, ""qty"": 1}","1. GET /api/cart
+2. GET /api/cart
+3. GET /api/cart","empty_cart.json.subtotal eq 0
+empty_cart.json.shipping_fee eq 0
+empty_cart.json.total eq 0
+cart_under.json.subtotal eq 27000
+cart_under.json.shipping_fee eq 3000
+cart_under.json.total eq 30000
+cart_over.json.subtotal eq 31500
+cart_over.json.shipping_fee eq 0
+cart_over.json.total eq 31500",6
+REQ-NET-02,TC-NET-02,network,택배사 응답 1.5초 초과 시 2초 이내 504 CARRIER_TIMEOUT 반환 검증,검증 근거 부족,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 3개 통과,운영 환경에서만 확인 가능,테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),"느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지
+기대 결과 'r.status eq 504' 를 직접 확인
+기대 결과 'r.json.code eq CARRIER_TIMEOUT' 를 직접 확인
+기대 결과 'r.elapsed lte 2.0' 를 직접 확인",P2,-,"1. 택배사 응답 설정 delay=2.0 fail=False
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 504
+r.json.code eq CARRIER_TIMEOUT
+r.elapsed lte 2.0",6
+REQ-NET-03,TC-NET-03,network,택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 검증,검증 근거 부족,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,운영 환경에서만 확인 가능,테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등),"느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지
+기대 결과 'r.status eq 503' 를 직접 확인
+기대 결과 'r.json.code eq CARRIER_UNAVAILABLE' 를 직접 확인",P2,-,"1. 택배사 응답 설정 delay=0 fail=True
+2. GET /api/shipping/estimate ?{""zip"": ""12345""}","r.status eq 503
+r.json.code eq CARRIER_UNAVAILABLE",6
+REQ-ORD-02,TC-ORD-02,calculation,쿠폰 할인 계산 및 최대 할인 한도 검증,위임 후보,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 3개 통과,실험 근거 부족,High 위임 후보 — 표본 확보 전까지 사람 확인,"할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지
+기대 결과 'order.status eq 201' 를 직접 확인
+기대 결과 'order.json.discount eq 5000' 를 직접 확인
+기대 결과 'order.json.payment.amount eq 55000' 를 직접 확인",P2,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 4, ""qty"": 4}","1. POST /api/orders {""coupon_code"": ""WELCOME10""}","order.status eq 201
+order.json.discount eq 5000
+order.json.payment.amount eq 55000",6
+REQ-ORD-04,TC-ORD-04,duplicate_request,동일 멱등키(idempotency_key) 재주문 시 기존 주문 반환 검증,검증 근거 부족,high,high,LLM 계획 + 코드 Assertion 판정,FAIL,ord2.status eq 200 (실제 201),실험 근거 부족 / AI 미탐지 이력 / AI FAIL·불확실 결과 확인,정상 버전에서 FAIL — 기대값 또는 테스트 자체 의심 / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M063/REQ-ORD-04 일관성 1.0·정확성 0.0 / AI 결과 FAIL — 결함인지 AI 오판인지 확인,"버튼 연타·새로고침 시 주문이 두 번 생기지 않는지
+기대 결과 'ord1.status eq 201' 를 직접 확인
+기대 결과 'ord2.status eq 200' 를 직접 확인
+기대 결과 'ord2.json.id eq {{ord1.json.id}}' 를 직접 확인",P2,"buyer1@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}","1. POST /api/orders {""idempotency_key"": ""KEY-12345""}
+2. POST /api/orders {""idempotency_key"": ""KEY-12345""}","ord1.status eq 201
+ord2.status eq 200
+ord2.json.id eq {{ord1.json.id}}",6
+REQ-SRCH-02,TC-SRCH-02,search,카테고리 및 가격 경계값 다중 조건 필터링 검증,검증 근거 부족,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 5개 통과,실험 근거 부족,"독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요","기대 결과 'r.status eq 200' 를 직접 확인
+기대 결과 'r.json.items len_eq 2' 를 직접 확인
+기대 결과 'r.json.items[*].category all eq fruit' 를 직접 확인",P2,-,"1. GET /api/products ?{""category"": ""fruit"", ""min_price"": 4500, ""max_price"": 9000}","r.status eq 200
+r.json.items len_eq 2
+r.json.items[*].category all eq fruit
+r.json.items[*].price all gte 4500
+r.json.items[*].price all lte 9000",6
+REQ-SRCH-03,TC-SRCH-03,search,상품 정렬 옵션 및 비정상 파라미터 유효성 검사,하이브리드,medium,medium,LLM 계획 + 코드 Assertion 판정,PASS,assert 5개 통과,AI 미탐지 이력,관련 결함 미탐 이력: ['M043'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0,"기대 결과 'r_asc.status eq 200' 를 직접 확인
+기대 결과 'r_asc.json.items[*].price sorted asc' 를 직접 확인
+기대 결과 'r_desc.status eq 200' 를 직접 확인",P2,-,"1. GET /api/products ?{""sort"": ""price_asc""}
+2. GET /api/products ?{""sort"": ""price_desc""}
+3. GET /api/products ?{""sort"": ""invalid_sort""}","r_asc.status eq 200
+r_asc.json.items[*].price sorted asc
+r_desc.status eq 200
+r_desc.json.items[*].price sorted desc
+r_err.status eq 422",6
+REQ-STAT-01,TC-STAT-01,state_transition,주문 상태 단계별 정상 전이 및 전이 규칙 위반 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 4개 통과,고위험 핵심 검증,REQ-STAT-01 영향도 high·보안 False 핵심 시나리오 — AI PASS 여도 확인,"주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지
+기대 결과 'skip_step.status eq 409' 를 직접 확인
+기대 결과 'skip_step.json.code eq INVALID_TRANSITION' 를 직접 확인
+기대 결과 'step1.status eq 200' 를 직접 확인",P2,"buyer1@test.com 로그인
+admin@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+POST /api/orders {}","1. POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""SHIPPING""}
+2. POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""PREPARING""}","skip_step.status eq 409
+skip_step.json.code eq INVALID_TRANSITION
+step1.status eq 200
+step1.json.status eq PREPARING",6
+REQ-STAT-02,TC-STAT-02,state_transition,고객 주문 취소 가능 상태 및 불가 상태(SHIPPING 이후) 검증,하이브리드,high,high,LLM 계획 + 코드 Assertion 판정,PASS,assert 2개 통과,고위험 핵심 검증,REQ-STAT-02 영향도 high·보안 False 핵심 시나리오 — AI PASS 여도 확인,"주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지
+기대 결과 'cancel_res.status eq 409' 를 직접 확인
+기대 결과 'cancel_res.json.code eq INVALID_STATUS' 를 직접 확인",P2,"buyer1@test.com 로그인
+admin@test.com 로그인
+POST /api/cart/items {""product_id"": 1, ""qty"": 1}
+POST /api/orders {}
+POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""PREPARING""}
+POST /api/admin/orders/{{ord.json.id}}/status {""status"": ""SHIPPING""}",1. POST /api/orders/{{ord.json.id}}/cancel,"cancel_res.status eq 409
+cancel_res.json.code eq INVALID_STATUS",6

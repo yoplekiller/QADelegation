@@ -64,6 +64,10 @@ delegation_v2:
   risk_rules: [security_or_critical, high_impact, hard_recovery]      # 테스트 단위 유형을 막지 않음 → 요구사항 단위 최종 승인
   # AI_DELEGATED = 위 규칙 어느 것도 아니고, 측정 근거만으로 l1_criteria 전부 충족(위험도와 무관)
   # HYBRID 에서 사람이 실제 수행할 TC: 신뢰 손실 TC 전부 + clean 결과 FAIL/불확실 TC + 고위험 요구사항마다 핵심 TC 1개
+  # v2.1 위험 등급별 미탐률 단측 95% 상한(미탐 0건 시 필요한 독립 결함군 29/59/149/299개).
+  # 실험상 위임 판단 정책 — 실제 서비스 미탐 확률 보장 아님. TC 위험 = 그 TC 요구사항의 impact.
+  # critical 은 기준을 채워도 완전 위임 안 함(사람 필수 검증 + 최종 승인)
+  risk_tier_miss_upper95: {low: 0.10, medium: 0.05, high: 0.02, critical: 0.01}
   key_tc_per_high_risk_requirement: 1
   final_approval_if: {impact: [critical], security: true, recoverability: [hard]}
   # 사람 수행 시간(분/TC) — 실측 전 가정값. 보고서에 '추정'으로 표시

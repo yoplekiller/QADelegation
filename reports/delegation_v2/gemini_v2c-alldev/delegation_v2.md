@@ -1,103 +1,108 @@
-# 위임 보고서 v2 — 실측
+# 위임 보고서 v2.1 — 실측
 
-> 기존 Level(L1~L4) 결과는 그대로 두고 함께 산출한 신규 평가. 정책: `config/qadf.yaml` delegation_v2. 반복 PASS 횟수는 판정 정확도 근거로 쓰지 않는다.
+> 기존 Level(L1~L4) 결과는 그대로 두고 함께 산출. 정책: `config/qadf.yaml` delegation_v2. 위험 등급별 미탐 상한(단측 95%) low 10%(29개) / medium 5%(59개) / high 2%(149개) / critical 1%(299개) — 실험상 위임 판단 정책이며 실제 서비스 미탐 확률을 보장하지 않는다. 반복 PASS 횟수는 근거로 쓰지 않는다.
 
 ## 1. AI 완전 위임 가능 영역
 없음
 
+## 1-1. 위임 후보 영역 (표본 부족 — 완전 위임율에 포함 안 함)
+REQ-CART-01, REQ-CART-03, REQ-NET-01, REQ-SRCH-03, REQ-UI-01, REQ-UI-03
+
 ## 2. AI 하이브리드 위임 영역
-REQ-ACL-02 (최종 승인 필요), REQ-ACL-03 (최종 승인 필요), REQ-AUTH-01, REQ-AUTH-02 (최종 승인 필요), REQ-AUTH-03, REQ-AUTH-04 (최종 승인 필요), REQ-AUTH-05 (최종 승인 필요), REQ-CART-01, REQ-CART-02, REQ-CART-03, REQ-ORD-01 (최종 승인 필요), REQ-ORD-02 (최종 승인 필요), REQ-ORD-05, REQ-PAY-01 (최종 승인 필요), REQ-SESS-01 (최종 승인 필요), REQ-SRCH-03, REQ-SRCH-04, REQ-STAT-01, REQ-STAT-02, REQ-UI-03
+REQ-ACL-01 (최종 승인), REQ-ACL-02 (최종 승인), REQ-AUTH-01, REQ-AUTH-02 (최종 승인), REQ-AUTH-03, REQ-AUTH-04 (최종 승인), REQ-AUTH-05 (최종 승인), REQ-CART-02, REQ-ENV-01, REQ-ORD-01 (최종 승인), REQ-ORD-02 (최종 승인), REQ-ORD-03, REQ-ORD-05, REQ-PAY-01 (최종 승인), REQ-SESS-01 (최종 승인), REQ-SESS-02 (최종 승인), REQ-SRCH-01, REQ-SRCH-04, REQ-STAT-01, REQ-STAT-02, REQ-UI-02
 
 ## 3. 사람 필수 검증 영역
 없음
 
 ## 4. 검증 근거 부족 영역
-REQ-ACL-01 (최종 승인 필요), REQ-ENV-01, REQ-NET-01, REQ-NET-02, REQ-NET-03, REQ-ORD-03, REQ-ORD-04 (최종 승인 필요), REQ-SESS-02 (최종 승인 필요), REQ-SRCH-01, REQ-SRCH-02, REQ-UI-01, REQ-UI-02, REQ-UX-01
+REQ-ACL-03 (최종 승인), REQ-NET-02, REQ-NET-03, REQ-ORD-04 (최종 승인), REQ-SRCH-02, REQ-UX-01
 
 ## 5. 사람이 수행해야 하는 테스트케이스
 
-| 우선 | TC | REQ | 유형 | AI 결과 | 사유 | 예상(분, 가정) |
-|---|---|---|---|---|---|---|
-| P1 | TC-ACL-01 일반 회원의 관리자 API 호출 시 403 FORBID | REQ-ACL-01 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) | 10 |
-| P1 | TC-ACL-02 타 사용자의 주문 조회 및 취소 시 404 NOT_FO | REQ-ACL-02 | 하이브리드 | PASS | REQ-ACL-02 고위험(영향도 critical, 보안 True) 핵심 시나리오 — AI PASS 여도 확인 | 10 |
-| P1 | TC-ACL-03 비로그인 사용자의 보호된 API 접근 시 401 검증 | REQ-ACL-03 | 하이브리드 | PASS | REQ-ACL-03 고위험(영향도 high, 보안 True) 핵심 시나리오 — AI PASS 여도 확인 | 10 |
-| P1 | TC-AUTH-02 비밀번호 길이 경계값 검증 (7자, 8자, 20자, 2 | REQ-AUTH-02 | 하이브리드 | PASS | REQ-AUTH-02 고위험(영향도 medium, 보안 True) 핵심 시나리오 — AI PASS 여도 확인 | 10 |
-| P1 | TC-AUTH-04 로그인 성공 및 발급된 토큰을 통한 인증 요청 | REQ-AUTH-04 | 하이브리드 | PASS | REQ-AUTH-04 고위험(영향도 high, 보안 True) 핵심 시나리오 — AI PASS 여도 확인 | 10 |
-| P1 | TC-AUTH-05 로그인 실패 401 및 5회 연속 실패 후 계정 잠금( | REQ-AUTH-05 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M031'] / 관련 결함 미탐 이력: ['M031'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH | 10 |
-| P1 | TC-CART-02 품절 상품 담기 및 재고 초과 담기 오류 검증 | REQ-CART-02 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART | 10 |
-| P1 | TC-ORD-01 주문 생성 성공(201) 시 결제 상태 및 장바구니 비 | REQ-ORD-01 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD- | 10 |
-| P1 | TC-ORD-03 주문 완료 시 상품 재고 차감 검증 | REQ-ORD-03 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) / AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함  | 10 |
-| P1 | TC-PAY-01 주문 취소 및 환불(REFUNDED, 전액, 재고 복구 | REQ-STAT-02 REQ-PAY-01 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY- | 10 |
-| P1 | TC-SESS-01 세션 유효시간 30분(1800초) 만료 검증 | REQ-SESS-01 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M002'] / 관련 결함 미탐 이력: ['M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS | 10 |
-| P1 | TC-SESS-02 로그아웃 후 기존 토큰 무효화 검증 | REQ-SESS-02 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) | 10 |
-| P1 | TC-SRCH-04 재고가 0인 상품의 sold_out: true 속성 검 | REQ-SRCH-04 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH | 10 |
-| P2 | TC-AUTH-01 회원가입 성공 및 이메일 형식 오류 검증 | REQ-AUTH-01 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0 | 6 |
-| P2 | TC-AUTH-03 이름 길이 경계값 및 중복 이메일 검증 | REQ-AUTH-03 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 관련 결함 미탐 이력: ['M027'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M027/REQ-AUTH-03 일관성 1.0·정확성 0.0 | 6 |
-| P2 | TC-CART-03 장바구니 금액 합계 및 배송비 무료 경계값(30,000 | REQ-CART-03 | 하이브리드 | PASS | REQ-CART-03 고위험(영향도 high, 보안 False) 핵심 시나리오 — AI PASS 여도 확인 | 6 |
-| P2 | TC-ENV-01 브라우저 엔진별(Chromium, Firefox, We | REQ-ENV-01 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) | 6 |
-| P2 | TC-NET-01 배송비 견적 zip 파라미터 5자리 숫자 유효성 검증 | REQ-NET-01 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) | 6 |
-| P2 | TC-NET-02 택배사 응답 지연 시 2초 이내 504 CARRIER_ | REQ-NET-02 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) / AI 가 놓친 이력(놓칠 가능성 높음): 관련 결함 미탐 이력: ['M009'] / 체계적 False  | 6 |
-| P2 | TC-NET-03 택배사 연결 실패 시 503 CARRIER_UNAVAI | REQ-NET-03 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) | 6 |
-| P2 | TC-ORD-02 쿠폰 할인 금액 계산 및 최대 5000원 상한 검증 | REQ-ORD-02 | 하이브리드 | PASS | AI 가 놓친 이력(놓칠 가능성 높음): 체계적 False PASS(반복 전부 PASS인데 실제 결함): M008/REQ-ORD-02 일관성 1.0·정확성 0.0 | 6 |
-| P2 | TC-ORD-04 idempotency_key 중복 주문 시 기존 주문  | REQ-ORD-04 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) | 6 |
-| P2 | TC-SRCH-01 상품 검색어(q) 포함 상품 필터링 검증 | REQ-SRCH-01 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) | 6 |
-| P2 | TC-SRCH-02 카테고리 및 가격 범위(경계값 포함) 복합 필터링 검증 | REQ-SRCH-02 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) | 6 |
-| P2 | TC-STAT-01 관리자 주문 상태 순차 변경 및 건너뛰기/역방향 전이( | REQ-STAT-01 | 하이브리드 | PASS | REQ-STAT-01 고위험(영향도 high, 보안 False) 핵심 시나리오 — AI PASS 여도 확인 | 6 |
-| P2 | TC-UI-01 화면 제목 및 결제 버튼 텍스트 일치 검증 | REQ-UI-01 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) | 6 |
-| P2 | TC-UI-02 하단 고객센터 번호 표시 검증 | REQ-UI-02 | 검증 근거 부족 | PASS | 검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회) | 6 |
+| 우선 | TC | REQ | 위임 유형 | TC/기능 위험 | 사람 검증 유형 | AI 결과 | 사유 |
+|---|---|---|---|---|---|---|---|
+| P1 | TC-ACL-01 일반 회원의 관리자 API 호출 시 403 FORB | REQ-ACL-01 | 하이브리드 | critical/critical | 고위험 핵심 검증 | PASS | REQ-ACL-01 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인 |
+| P1 | TC-ACL-02 타 사용자의 주문 조회 및 취소 시 404 NOT_ | REQ-ACL-02 | 하이브리드 | critical/critical | 고위험 핵심 검증 | PASS | REQ-ACL-02 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인 |
+| P1 | TC-ACL-03 비로그인 사용자의 보호된 API 접근 시 401 검 | REQ-ACL-03 | 검증 근거 부족 | high/critical | 실험 근거 부족 | PASS | 독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요 |
+| P1 | TC-AUTH-04 로그인 성공 및 발급된 토큰을 통한 인증 요청 | REQ-AUTH-04 | 하이브리드 | high/high | 고위험 핵심 검증 | PASS | REQ-AUTH-04 영향도 high·보안 True 핵심 시나리오 — AI PASS 여도 확인 |
+| P1 | TC-AUTH-05 로그인 실패 401 및 5회 연속 실패 후 계정 잠 | REQ-AUTH-05 | 하이브리드 | high/high | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M031'] / 관련 결함 미탐 이력: ['M031'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH-05 일관성 1.0·정 |
+| P1 | TC-CART-02 품절 상품 담기 및 재고 초과 담기 오류 검증 | REQ-CART-02 | 하이브리드 | medium/medium | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정 |
+| P1 | TC-ORD-01 주문 생성 성공(201) 시 결제 상태 및 장바구니 | REQ-ORD-01 | 하이브리드 | critical/critical | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확 |
+| P1 | TC-ORD-03 주문 완료 시 상품 재고 차감 검증 | REQ-ORD-03 | 하이브리드 | high/high | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확 |
+| P1 | TC-PAY-01 주문 취소 및 환불(REFUNDED, 전액, 재고  | REQ-STAT-02 REQ-PAY-01 | 하이브리드 | critical/critical | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확 |
+| P1 | TC-SESS-01 세션 유효시간 30분(1800초) 만료 검증 | REQ-SESS-01 | 하이브리드 | high/high | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M002'] / 관련 결함 미탐 이력: ['M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M002/REQ-SESS-01 일관성 1.0·정 |
+| P1 | TC-SESS-02 로그아웃 후 기존 토큰 무효화 검증 | REQ-SESS-02 | 하이브리드 | high/high | 고위험 핵심 검증 | PASS | REQ-SESS-02 영향도 high·보안 True 핵심 시나리오 — AI PASS 여도 확인 |
+| P1 | TC-SRCH-04 재고가 0인 상품의 sold_out: true 속성 | REQ-SRCH-04 | 하이브리드 | low/medium | AI 미탐지 이력 | PASS | 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정 |
+| P2 | TC-AUTH-01 회원가입 성공 및 이메일 형식 오류 검증 | REQ-AUTH-01 | 하이브리드 | medium/medium | AI 미탐지 이력 | PASS | 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0 |
+| P2 | TC-AUTH-03 이름 길이 경계값 및 중복 이메일 검증 | REQ-AUTH-03 | 하이브리드 | medium/medium | AI 미탐지 이력 | PASS | 관련 결함 미탐 이력: ['M027'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M027/REQ-AUTH-03 일관성 1.0·정확성 0.0 |
+| P2 | TC-CART-03 장바구니 금액 합계 및 배송비 무료 경계값(30,0 | REQ-CART-03 | 위임 후보 | high/high | 실험 근거 부족 | PASS | High 위임 후보 — 표본 확보 전까지 사람 확인 |
+| P2 | TC-NET-02 택배사 응답 지연 시 2초 이내 504 CARRIE | REQ-NET-02 | 검증 근거 부족 | medium/medium | 운영 환경에서만 확인 가능 / AI 미탐지 이력 | PASS | 테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) / 관련 결함 미탐 이력: ['M009'] / 체계적 False PASS(반복 전부 PASS인데 실제  |
+| P2 | TC-NET-03 택배사 연결 실패 시 503 CARRIER_UNAV | REQ-NET-03 | 검증 근거 부족 | medium/medium | 운영 환경에서만 확인 가능 | PASS | 테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) |
+| P2 | TC-ORD-02 쿠폰 할인 금액 계산 및 최대 5000원 상한 검증 | REQ-ORD-02 | 하이브리드 | high/high | AI 미탐지 이력 | PASS | 체계적 False PASS(반복 전부 PASS인데 실제 결함): M008/REQ-ORD-02 일관성 1.0·정확성 0.0 |
+| P2 | TC-ORD-04 idempotency_key 중복 주문 시 기존 주 | REQ-ORD-04 | 검증 근거 부족 | high/high | 실험 근거 부족 | PASS | 독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요 |
+| P2 | TC-SRCH-02 카테고리 및 가격 범위(경계값 포함) 복합 필터링  | REQ-SRCH-02 | 검증 근거 부족 | medium/medium | 실험 근거 부족 | PASS | 독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요 |
+| P2 | TC-STAT-01 관리자 주문 상태 순차 변경 및 건너뛰기/역방향 전 | REQ-STAT-01 | 하이브리드 | high/high | 고위험 핵심 검증 | PASS | REQ-STAT-01 영향도 high·보안 False 핵심 시나리오 — AI PASS 여도 확인 |
 
-상세(사전 조건·절차·기대 결과·세부 확인 항목): `human_tcs_v2.csv`
+상세(사전 조건·절차·기대 결과·세부 확인 항목·예상 시간): `human_tcs_v2.csv`
 
 ## 6. AI 위임·협업 적용률
 
 | 지표 | 값 |
 |---|---|
 | 전체 TC | 32 |
-| AI 완전 위임율 | 0.0% (0) |
+| AI 완전 위임율 (확정) | 0.0% (0) |
+| 위임 후보 비율 (확정 아님) | 21.9% (7) |
 | 하이브리드 위임율 | 62.5% (20) |
-| AI 위임·협업 적용률 | 62.5% |
+| AI 위임·협업 적용률 (완전+하이브리드) | 62.5% |
 | 사람 중심 검증 비율 | 0.0% (0) |
-| 검증 근거 부족 비율 | 37.5% (12) |
-| 사람 검증이 필요한 분류 비율 | 100.0% |
-| 사람 필수 검증 TC 수 (하이브리드 중 사람 수행) | 27 (15) |
-| 수동 테스트 생략 가능 TC 수 | 5 |
-| AI 테스트 실행 커버리지(clean PASS/FAIL 판정) | 100.0% |
+| 검증 근거 부족 비율 | 15.6% (5) |
+| 사람 수행 TC 수 (하이브리드 중) | 21 (15) |
+| 사람 수행 TC 유형별 | 실험 근거 부족 4, AI 미탐지 이력 11, 운영 환경에서만 확인 가능 2, 고위험 핵심 검증 5 |
+| 수동 테스트 생략 가능 TC 수 | 11 |
+| AI 테스트 실행 커버리지 | 100.0% |
 
-> AI 위임·협업 적용률은 수동 테스트 절감률이 아니다. 사람 수행 TC 수는 human_tc_count 로 따로 본다.
+**TC 위험 등급별 유형**: low: {'HYBRID': 3, 'AI_DELEGATION_CANDIDATE': 3}; medium: {'HYBRID': 5, 'AI_DELEGATION_CANDIDATE': 3, 'INSUFFICIENT_EVIDENCE': 3}; high: {'INSUFFICIENT_EVIDENCE': 2, 'HYBRID': 8, 'AI_DELEGATION_CANDIDATE': 1}; critical: {'HYBRID': 4}
+
+**검증 종류별 유형**: 계산: {'HYBRID': 3, 'AI_DELEGATION_CANDIDATE': 1}; 문구 일치: {'HYBRID': 2, 'AI_DELEGATION_CANDIDATE': 2}; 상태·권한·흐름: {'HYBRID': 11, 'INSUFFICIENT_EVIDENCE': 3}; 시간·외부 연동: {'INSUFFICIENT_EVIDENCE': 2, 'HYBRID': 1}; 입력값 검증: {'HYBRID': 3, 'AI_DELEGATION_CANDIDATE': 3}; 정렬: {'AI_DELEGATION_CANDIDATE': 1}
+
+> 적용률(완전+하이브리드)은 수동 테스트 절감률이 아니다. 위임 후보는 완전 위임율에 넣지 않는다.
+
+## 6-1. 테스트 방식별 신뢰도
+
+| 방식 | TC | 관련 결함 반복 중 탐지 | clean 오경보 TC |
+|---|---|---|---|
+| LLM 계획 + 코드 Assertion 판정 | 32 | 171/189 (90.5%) | 0 |
+
+> 규칙 기반이라고 정확하다고 보지 않는다 — 같은 미탐 상한 기준을 적용한다. LLM 판정 TC 는 사람 판정과 비교한 정확도 근거가 생기기 전까지 하이브리드 상한.
 
 ## 7. 실제 수동 테스트 절감률
 
-**N/A — 실측 없음.** 기존 수동 테스트 시간과 도입 후 사람 시간을 둘 다 실측해야 계산한다.
+**N/A — 실측 없음.** python -m qadf timing-sheet → 사람이 직접 수행·기록 → python -m qadf timing-report
 - 실측: AI 실행 1515.7초, LLM 비용 189.8원
-- 추정(가정): 사람 수행 TC 27개 × 가정 시간 = 214분
+- 추정(가정): 사람 수행 TC 21개 × 가정 시간 = 174분
 - 미측정: 기존 전체 수동 테스트 소요 시간, AI 완전 위임에 따른 실제 절감 시간, 하이브리드 사람 수행 실측 시간, AI 결과·증빙 검토 시간, 자동화 유지보수 시간, 전체 QA 수행 시간, 실제 수동 QA 리소스 절감률
 
 ## 8. 위임 분류에 따른 잔여 위험
 
 - 결함 탐지 57/63 (90.5%, 95% CI (0.8041, 0.9642)), 미탐 단측 95% 상한 0.1793
-- 미탐 결함: M002, M009, M027, M031, M044, M066
-- Critical/High 미탐: M002, M031, M044, M066
-- 정상 버전 오경보율 0.0 · 판정 일관성 1.0 · Flaky TC 비율 0.0%
-- clean 과반 FAIL 테스트 제외 전/후 반복 탐지율: 90.5% → 90.5% (제외 0개: -; 정상 버전(clean) 반복 과반에서 FAIL — 기대값 또는 테스트 자체 의심이라 결함 탐지로 세지 않음)
-- 위임 유형별 결함 탐지율(관련 요구사항의 유형 기준): 하이브리드 162/177, 검증 근거 부족 15/21
-- 결함 유형별 탐지율: boundary 57/63, inverted_condition 36/42, requirement_mismatch 3/3, wrong_calculation 9/9, wrong_condition 48/54, wrong_logic 12/12, wrong_state_transition 3/3, wrong_text 3/3
+- 표본: 결함 63개 = 독립 결함군 39개 (결함 수와 독립 결함군 수(같은 코드 위치 파생 변형 = 1)를 구분. 반복 실행 횟수는 표본이 아님)
+- 미탐 결함: M002, M009, M027, M031, M044, M066 · Critical/High 미탐: M002, M031, M044, M066
+- 정상 버전 오경보율 0.0 · 판정 일관성 1.0 (반복 판정 일관성은 정확도가 아니다(체계적 False PASS = 일관성 100%·정확도 0%)) · Flaky TC 0.0%
+- clean 과반 FAIL 테스트 제외 전/후 반복 탐지율: 90.5% → 90.5% (제외 0개: -)
+- 위임 유형별 결함 탐지(관련 요구사항 유형 기준): 위임 후보 72/72, 하이브리드 120/135, 검증 근거 부족 15/18
 - 최종 승인 필요 요구사항: REQ-ACL-01, REQ-ACL-02, REQ-ACL-03, REQ-AUTH-02, REQ-AUTH-04, REQ-AUTH-05, REQ-ORD-01, REQ-ORD-02, REQ-ORD-04, REQ-PAY-01, REQ-SESS-01, REQ-SESS-02
 
 ## 9. AI 가 PASS 했지만 실제 결함이 존재했던 사례
 
-- 6/63 결함 (9.5%) — 결함 요구사항의 AI 테스트가 실행돼 PASS 했는데 독립 Oracle(정답 데이터셋)상 결함 존재
+- 6/63 결함 (9.5%) — 결함 요구사항의 AI 테스트가 실행돼 PASS 했는데 정답 데이터셋(독립 Oracle)상 결함 존재
 - 결함: M002, M009, M027, M031, M044, M066
 - 체계적 False PASS(반복 전부 PASS): M002/REQ-SESS-01, M007/REQ-ORD-01, M007/REQ-ORD-02, M008/REQ-ORD-01, M008/REQ-ORD-02, M009/REQ-NET-02, M019/REQ-AUTH-01, M019/REQ-AUTH-03, M027/REQ-AUTH-03, M031/REQ-AUTH-05, M044/REQ-ORD-03, M044/REQ-PAY-01, M044/REQ-SRCH-04, M062/REQ-ORD-01, M063/REQ-CART-02, M066/REQ-CART-02, M066/REQ-ORD-01
 
 ## 10. 위임 수준을 높이기 위해 추가로 필요한 검증
 
-- 미탐률 95% 상한 — TC 20개
-- 요구사항 커버리지 — TC 20개
-- 신뢰성 미확립 — TC 11개
-- 체계적 False PASS(반복 전부 PASS인데 실제 결함) — TC 9개
-- 미해결 체계적 False PASS — TC 9개
-- 관련 결함 미탐 이력 — TC 7개
-- 탐지율 — TC 7개
-- 심각 결함 미탐 이력 — TC 6개
-- 사람 검증 실측(H1) 후 사람 결과와 AI 결과 비교 → 승격 근거로 사용
-- 요구사항별 독립 결함 표본 확대(holdout) — 표본 부족 요구사항은 근거 부족으로 유지
+- medium 위임 후보 3개: 요구사항별 독립 결함군 최소 3~6개 → 미탐 0건으로 59개 필요
+- high 위임 후보 1개: 요구사항별 독립 결함군 최소 7~7개 → 미탐 0건으로 149개 필요
+- low 위임 후보 3개: 요구사항별 독립 결함군 최소 1~1개 → 미탐 0건으로 29개 필요
+- 미탐 이력 TC: 원인 개선 후 새 독립 결함(holdout)으로 재검증
+- LLM 판정 TC: 사람 판정과 비교(H1)해 판정 정확도 근거 확보
+- 사람 시간 실측(A: 전체 수동 vs B: AI+사람 핵심) — `qadf timing-sheet`

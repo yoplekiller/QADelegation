@@ -23,6 +23,12 @@
    "high_impact",
    "hard_recovery"
   ],
+  "risk_tier_miss_upper95": {
+   "low": 0.1,
+   "medium": 0.05,
+   "high": 0.02,
+   "critical": 0.01
+  },
   "key_tc_per_high_risk_requirement": 1,
   "final_approval_if": {
    "impact": [
@@ -54,22 +60,30 @@
     "REQ-ACL-01"
    ],
    "area": "access_control",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "Critical — 완전 위임 대상 아님(사람 필수 검증·최종 승인 유지)",
+    "독립 결함군 1개 → 미탐 상한 0.95, critical 기준 0.01 충족에 299개 필요"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
+   "miss_upper95": 0.95,
+   "required_bound": 0.01,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-ACL-01": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "critical",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=critical"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ACL-02",
@@ -80,21 +94,28 @@
    "area": "access_control",
    "type": "HYBRID",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 2개·미탐 0 → 상한 0.7764 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "Critical — 완전 위임 대상 아님(사람 필수 검증·최종 승인 유지)",
+    "독립 결함군 1개 → 미탐 상한 0.95, critical 기준 0.01 충족에 299개 필요"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
+   "miss_upper95": 0.95,
+   "required_bound": 0.01,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-ACL-02": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 4개 통과",
    "impact": "critical",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=critical"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ACL-03",
@@ -103,24 +124,29 @@
     "REQ-ACL-03"
    ],
    "area": "access_control",
-   "type": "HYBRID",
+   "type": "INSUFFICIENT_EVIDENCE",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 2개·미탐 0 → 상한 0.7764 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "critical",
+   "miss_upper95": 0.95,
+   "required_bound": 0.02,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-ACL-03": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=high",
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-AUTH-01",
@@ -132,24 +158,29 @@
    "type": "HYBRID",
    "type_reasons": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 4개·미탐 0 → 상한 0.5271 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.05,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-AUTH-01": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0"
    ],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-AUTH-02",
@@ -158,23 +189,30 @@
     "REQ-AUTH-02"
    ],
    "area": "boundary",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 6개·미탐 0 → 상한 0.393 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "결정론적 확인 가능(입력값 검증) — 표본 부족",
+    "독립 결함군 3개 → 미탐 상한 0.6316, medium 기준 0.05 충족에 59개 필요"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.05,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-AUTH-02": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 6개 통과",
    "impact": "medium",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=medium"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-AUTH-03",
@@ -186,24 +224,29 @@
    "type": "HYBRID",
    "type_reasons": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 9개·미탐 0 → 상한 0.2831 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.05,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-AUTH-03": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 8개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0"
    ],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-AUTH-04",
@@ -215,27 +258,29 @@
    "type": "HYBRID",
    "type_reasons": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 4개·미탐 0 → 상한 0.5271 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.02,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-AUTH-04": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=high",
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0"
    ],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-AUTH-05",
@@ -249,26 +294,26 @@
     "심각 결함 미탐 이력: ['M031']",
     "관련 결함 미탐 이력: ['M031']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH-05 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.75 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 4개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.75 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 1.0,
+   "required_bound": 0.02,
+   "independent_families_min": 2,
+   "families_by_requirement": {
+    "REQ-AUTH-05": 2
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "high",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=high",
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M031']",
     "관련 결함 미탐 이력: ['M031']",
@@ -277,9 +322,7 @@
    "severe_missed": [
     "M031"
    ],
-   "related_missed": [
-    "M031"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-CART-02",
@@ -293,23 +336,26 @@
     "심각 결함 미탐 이력: ['M066']",
     "관련 결함 미탐 이력: ['M066']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.9090909090909091 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 11개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.9090909090909091 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.05,
+   "independent_families_min": 8,
+   "families_by_requirement": {
+    "REQ-CART-02": 8
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M066']",
     "관련 결함 미탐 이력: ['M066']",
@@ -318,9 +364,7 @@
    "severe_missed": [
     "M066"
    ],
-   "related_missed": [
-    "M066"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-CART-03",
@@ -334,25 +378,26 @@
     "심각 결함 미탐 이력: ['M046']",
     "관련 결함 미탐 이력: ['F02', 'M046']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M046/REQ-CART-03 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.8 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 10개·미탐 2 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.8 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 1.0,
+   "required_bound": 0.02,
+   "independent_families_min": 7,
+   "families_by_requirement": {
+    "REQ-CART-03": 7
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "계산",
    "ai_result": "PASS",
    "ai_reason": "assert 9개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M046']",
     "관련 결함 미탐 이력: ['F02', 'M046']",
@@ -361,10 +406,7 @@
    "severe_missed": [
     "M046"
    ],
-   "related_missed": [
-    "F02",
-    "M046"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-NET-02",
@@ -378,23 +420,27 @@
     "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.05,
+   "independent_families_min": 2,
+   "families_by_requirement": {
+    "REQ-NET-02": 2
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "시간·외부 연동",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "high",
    "trust_loss_why": [
     "관련 결함 미탐 이력: ['M009']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M009/REQ-NET-02 일관성 1.0·정확성 0.0"
    ],
    "severe_missed": [],
-   "related_missed": [
-    "M009"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-NET-03",
@@ -405,19 +451,27 @@
    "area": "network",
    "type": "INSUFFICIENT_EVIDENCE",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
     "테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.95,
+   "required_bound": 0.05,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-NET-03": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "시간·외부 연동",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "high",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ORD-01",
@@ -431,26 +485,26 @@
     "심각 결함 미탐 이력: ['M066']",
     "관련 결함 미탐 이력: ['M066']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.8 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 5개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.8 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
+   "miss_upper95": 1.0,
+   "required_bound": 0.01,
+   "independent_families_min": 4,
+   "families_by_requirement": {
+    "REQ-ORD-01": 4
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "계산",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "critical",
    "security": false,
-   "risk_rules": [
-    "보안 관련=False, 영향도=critical",
-    "운영 유출 시 복구 어려움"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M066']",
     "관련 결함 미탐 이력: ['M066']",
@@ -459,9 +513,7 @@
    "severe_missed": [
     "M066"
    ],
-   "related_missed": [
-    "M066"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ORD-03",
@@ -470,23 +522,31 @@
     "REQ-ORD-03"
    ],
    "area": "data_integrity",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "심각 결함 미탐 이력: ['M044']",
+    "관련 결함 미탐 이력: ['M044']",
+    "체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0",
+    "완전 위임 조건 미달 — 탐지율: 0.0 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 1.0,
+   "required_bound": 0.02,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-ORD-03": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M044']",
     "관련 결함 미탐 이력: ['M044']",
@@ -495,9 +555,7 @@
    "severe_missed": [
     "M044"
    ],
-   "related_missed": [
-    "M044"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-PAY-01",
@@ -511,26 +569,26 @@
     "심각 결함 미탐 이력: ['M044']",
     "관련 결함 미탐 이력: ['M044']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 3개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
+   "miss_upper95": 1.0,
+   "required_bound": 0.01,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-PAY-01": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "계산",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "critical",
    "security": false,
-   "risk_rules": [
-    "보안 관련=False, 영향도=critical",
-    "운영 유출 시 복구 어려움"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M044']",
     "관련 결함 미탐 이력: ['M044']",
@@ -539,9 +597,7 @@
    "severe_missed": [
     "M044"
    ],
-   "related_missed": [
-    "M044"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SESS-01",
@@ -555,26 +611,26 @@
     "심각 결함 미탐 이력: ['M001', 'M002']",
     "관련 결함 미탐 이력: ['M001', 'M002']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-SESS-01 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 6개·미탐 2 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 1.0,
+   "required_bound": 0.02,
+   "independent_families_min": 4,
+   "families_by_requirement": {
+    "REQ-SESS-01": 4
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "시간·외부 연동",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=high",
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M001', 'M002']",
     "관련 결함 미탐 이력: ['M001', 'M002']",
@@ -584,10 +640,7 @@
     "M001",
     "M002"
    ],
-   "related_missed": [
-    "M001",
-    "M002"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SESS-02",
@@ -596,23 +649,29 @@
     "REQ-SESS-02"
    ],
    "area": "session",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    "완전 위임 조건 미달 — 탐지율: None ≥ 0.99"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 1.0,
+   "required_bound": 0.02,
+   "independent_families_min": 0,
+   "families_by_requirement": {
+    "REQ-SESS-02": 0
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": true,
-   "risk_rules": [
-    "보안 관련=True, 영향도=high",
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SRCH-03",
@@ -625,29 +684,31 @@
    "type_reasons": [
     "관련 결함 미탐 이력: ['M043']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.75 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 4개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.75 ≥ 0.99",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.05,
+   "independent_families_min": 4,
+   "families_by_requirement": {
+    "REQ-SRCH-03": 4
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "정렬",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "관련 결함 미탐 이력: ['M043']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0"
    ],
    "severe_missed": [],
-   "related_missed": [
-    "M043"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SRCH-04",
@@ -661,23 +722,26 @@
     "심각 결함 미탐 이력: ['M044']",
     "관련 결함 미탐 이력: ['M044']",
     "체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0",
-    "완전 위임 기준 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 3개·미탐 1 → 상한 None ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0",
-    "완전 위임 기준 미달 — 심각 결함 미탐: 0건",
-    "완전 위임 기준 미달 — 미해결 체계적 False PASS: 0건"
+    "완전 위임 조건 미달 — 탐지율: 0.6666666666666666 ≥ 0.99",
+    "완전 위임 조건 미달 — 심각 결함 미탐: 0건",
+    "완전 위임 조건 미달 — 미해결 체계적 False PASS: 0건"
    ],
    "level_name": "AI_WITH_HUMAN_REVIEW",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.1,
+   "independent_families_min": 2,
+   "families_by_requirement": {
+    "REQ-SRCH-04": 2
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [
-    "severe_miss_history",
-    "miss_history",
-    "systematic_false_pass"
-   ],
+   "env_gap": "low",
    "trust_loss_why": [
     "심각 결함 미탐 이력: ['M044']",
     "관련 결함 미탐 이력: ['M044']",
@@ -686,9 +750,7 @@
    "severe_missed": [
     "M044"
    ],
-   "related_missed": [
-    "M044"
-   ]
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-CART-01",
@@ -697,21 +759,30 @@
     "REQ-CART-01"
    ],
    "area": "boundary",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 9개·미탐 0 → 상한 0.2831 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "결정론적 확인 가능(입력값 검증) — 표본 부족",
+    "독립 결함군 6개 → 미탐 상한 0.393, medium 기준 0.05 충족에 59개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.393,
+   "required_bound": 0.05,
+   "independent_families_min": 6,
+   "families_by_requirement": {
+    "REQ-CART-01": 6
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 6개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ENV-01",
@@ -720,20 +791,29 @@
     "REQ-ENV-01"
    ],
    "area": "browser_env",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    "완전 위임 조건 미달 — 탐지율: None ≥ 0.99"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.05,
+   "independent_families_min": 0,
+   "families_by_requirement": {
+    "REQ-ENV-01": 0
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "문구 일치",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "medium",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-NET-01",
@@ -742,20 +822,30 @@
     "REQ-NET-01"
    ],
    "area": "validation",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "결정론적 확인 가능(입력값 검증) — 표본 부족",
+    "독립 결함군 1개 → 미탐 상한 0.95, low 기준 0.1 충족에 29개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.95,
+   "required_bound": 0.1,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-NET-01": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "입력값 검증",
    "ai_result": "PASS",
    "ai_reason": "assert 7개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ORD-02",
@@ -764,24 +854,30 @@
     "REQ-ORD-02"
    ],
    "area": "calculation",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 7개·미탐 0 → 상한 0.3482 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "결정론적 확인 가능(계산) — 표본 부족",
+    "독립 결함군 6개 → 미탐 상한 0.393, high 기준 0.02 충족에 149개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.393,
+   "required_bound": 0.02,
+   "independent_families_min": 6,
+   "families_by_requirement": {
+    "REQ-ORD-02": 6
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "계산",
    "ai_result": "PASS",
    "ai_reason": "assert 6개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음",
-    "운영 유출 시 복구 어려움"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ORD-04",
@@ -792,21 +888,27 @@
    "area": "duplicate_request",
    "type": "INSUFFICIENT_EVIDENCE",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.95,
+   "required_bound": 0.02,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-ORD-04": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 3개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음",
-    "운영 유출 시 복구 어려움"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-ORD-05",
@@ -817,19 +919,27 @@
    "area": "cart_order",
    "type": "HYBRID",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 5개·미탐 0 → 상한 0.4507 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "독립 결함군 4개 → 미탐 상한 0.5271, low 기준 0.1 충족에 29개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.5271,
+   "required_bound": 0.1,
+   "independent_families_min": 4,
+   "families_by_requirement": {
+    "REQ-ORD-05": 4
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SRCH-01",
@@ -838,20 +948,29 @@
     "REQ-SRCH-01"
    ],
    "area": "search",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    "완전 위임 조건 미달 — 탐지율: None ≥ 0.99"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 1.0,
+   "required_bound": 0.05,
+   "independent_families_min": 0,
+   "families_by_requirement": {
+    "REQ-SRCH-01": 0
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-SRCH-02",
@@ -862,18 +981,27 @@
    "area": "search",
    "type": "INSUFFICIENT_EVIDENCE",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
+   "miss_upper95": 0.95,
+   "required_bound": 0.05,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-SRCH-02": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "medium",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-STAT-01",
@@ -884,21 +1012,27 @@
    "area": "state_transition",
    "type": "HYBRID",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 4개·미탐 0 → 상한 0.5271 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "독립 결함군 3개 → 미탐 상한 0.6316, high 기준 0.02 충족에 149개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.02,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-STAT-01": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 5개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-STAT-02",
@@ -909,21 +1043,27 @@
    "area": "state_transition",
    "type": "HYBRID",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 3개·미탐 0 → 상한 0.6316 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "독립 결함군 3개 → 미탐 상한 0.6316, high 기준 0.02 충족에 149개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
+   "miss_upper95": 0.6316,
+   "required_bound": 0.02,
+   "independent_families_min": 3,
+   "families_by_requirement": {
+    "REQ-STAT-02": 3
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "상태·권한·흐름",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "high",
    "security": false,
-   "risk_rules": [
-    "비즈니스 영향 높음"
-   ],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-UI-01",
@@ -932,20 +1072,30 @@
     "REQ-UI-01"
    ],
    "area": "ui_text",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)"
+    "결정론적 확인 가능(문구 일치) — 표본 부족",
+    "독립 결함군 1개 → 미탐 상한 0.95, low 기준 0.1 충족에 29개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
+   "miss_upper95": 0.95,
+   "required_bound": 0.1,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-UI-01": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "문구 일치",
    "ai_result": "PASS",
    "ai_reason": "assert 2개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-UI-02",
@@ -954,20 +1104,29 @@
     "REQ-UI-02"
    ],
    "area": "ui_text",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "type_reasons": [
-    "신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)"
+    "완전 위임 조건 미달 — 탐지율: None ≥ 0.99"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
+   "miss_upper95": 1.0,
+   "required_bound": 0.1,
+   "independent_families_min": 0,
+   "families_by_requirement": {
+    "REQ-UI-02": 0
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "문구 일치",
    "ai_result": "PASS",
    "ai_reason": "assert 1개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   },
   {
    "test_id": "TC-UI-03",
@@ -976,21 +1135,30 @@
     "REQ-UI-03"
    ],
    "area": "ui_text",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "type_reasons": [
-    "완전 위임 기준 미달 — 미탐률 95% 상한: 관련 결함 3개·미탐 0 → 상한 0.6316 ≤ 0.01",
-    "완전 위임 기준 미달 — 요구사항 커버리지: 0.97 ≥ 1.0"
+    "결정론적 확인 가능(문구 일치) — 표본 부족",
+    "독립 결함군 1개 → 미탐 상한 0.95, low 기준 0.1 충족에 29개 필요"
    ],
    "level_name": "AI_WITH_SAMPLING",
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
+   "miss_upper95": 0.95,
+   "required_bound": 0.1,
+   "independent_families_min": 1,
+   "families_by_requirement": {
+    "REQ-UI-03": 1
+   },
+   "method": "LLM_ASSERT",
+   "check_kind": "문구 일치",
    "ai_result": "PASS",
    "ai_reason": "assert 1개 통과",
    "impact": "low",
    "security": false,
-   "risk_rules": [],
-   "trust_loss": [],
+   "env_gap": "low",
    "trust_loss_why": [],
    "severe_missed": [],
-   "related_missed": []
+   "clean_false_fail": false
   }
  ],
  "human_tcs": [
@@ -999,11 +1167,14 @@
    "Test Case ID": "TC-ACL-01",
    "기능명": "access_control",
    "테스트 제목": "일반 회원의 관리자 API 접근 시 403 FORBIDDEN 검증",
-   "AI 위임 유형": "검증 근거 부족",
+   "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "critical",
+   "기능 위험 등급": "critical",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+   "사람 검증 유형": "고위험 핵심 검증",
+   "사람 검증 필요 사유": "REQ-ACL-01 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인",
    "사람이 확인해야 하는 세부 항목": "다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지\n기대 결과 'r.status eq 403' 를 직접 확인\n기대 결과 'r.json.code eq FORBIDDEN' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인",
@@ -1017,10 +1188,13 @@
    "기능명": "access_control",
    "테스트 제목": "타인의 주문 조회 및 취소 시 404 NOT_FOUND 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "critical",
+   "기능 위험 등급": "critical",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 4개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-ACL-02 고위험(영향도 critical, 보안 True) 핵심 시나리오 — AI PASS 여도 확인",
+   "사람 검증 유형": "고위험 핵심 검증",
+   "사람 검증 필요 사유": "REQ-ACL-02 영향도 critical·보안 True 핵심 시나리오 — AI PASS 여도 확인",
    "사람이 확인해야 하는 세부 항목": "다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지\n기대 결과 'r_get.status eq 404' 를 직접 확인\n기대 결과 'r_get.json.code eq NOT_FOUND' 를 직접 확인\n기대 결과 'r_cancel.status eq 404' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}\nPOST /api/orders {}\nbuyer2@test.com 로그인",
@@ -1033,11 +1207,14 @@
    "Test Case ID": "TC-ACL-03",
    "기능명": "access_control",
    "테스트 제목": "비로그인 상태의 보호된 API 호출 시 401 검증",
-   "AI 위임 유형": "하이브리드",
+   "AI 위임 유형": "검증 근거 부족",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "critical",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-ACL-03 고위험(영향도 high, 보안 True) 핵심 시나리오 — AI PASS 여도 확인",
+   "사람 검증 유형": "실험 근거 부족",
+   "사람 검증 필요 사유": "독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요",
    "사람이 확인해야 하는 세부 항목": "다른 계정으로 바꿔 URL·ID를 직접 바꿔 넣어도 남의 정보가 안 보이는지\n기대 결과 'r_cart.status eq 401' 를 직접 확인\n기대 결과 'r_order.status eq 401' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "-",
@@ -1046,32 +1223,18 @@
    "예상 수동 테스트 소요 시간(분, 가정)": 10
   },
   {
-   "Requirement ID": "REQ-AUTH-02",
-   "Test Case ID": "TC-AUTH-02",
-   "기능명": "validation",
-   "테스트 제목": "비밀번호 길이 경계값(7자, 8자, 20자, 21자) 검증",
-   "AI 위임 유형": "하이브리드",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 6개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-AUTH-02 고위험(영향도 medium, 보안 True) 핵심 시나리오 — AI PASS 여도 확인",
-   "사람이 확인해야 하는 세부 항목": "기대 결과 'r_7.status eq 422' 를 직접 확인\n기대 결과 'r_7.json.code eq INVALID_PASSWORD' 를 직접 확인\n기대 결과 'r_8.status eq 201' 를 직접 확인",
-   "우선순위": "P1",
-   "사전 조건": "-",
-   "테스트 절차": "1. POST /api/signup {\"email\": \"pw7@test.com\", \"password\": \"P12345!\", \"name\": \"홍길동\"}\n2. POST /api/signup {\"email\": \"pw8@test.com\", \"password\": \"P123456!\", \"name\": \"홍길동\"}\n3. POST /api/signup {\"email\": \"pw20@test.com\", \"password\": \"P123456789012345678!\", \"name\": \"홍길동\"}\n4. POST /api/signup {\"email\": \"pw21@test.com\", \"password\": \"P1234567890123456789!\", \"name\": \"홍길동\"}",
-   "기대 결과": "r_7.status eq 422\nr_7.json.code eq INVALID_PASSWORD\nr_8.status eq 201\nr_20.status eq 201\nr_21.status eq 422\nr_21.json.code eq INVALID_PASSWORD",
-   "예상 수동 테스트 소요 시간(분, 가정)": 10
-  },
-  {
    "Requirement ID": "REQ-AUTH-05",
    "Test Case ID": "TC-AUTH-05",
    "기능명": "auth",
    "테스트 제목": "로그인 실패 401 및 5회 연속 실패 시 계정 잠금(423) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M031'] / 관련 결함 미탐 이력: ['M031'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH-05 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M031'] / 관련 결함 미탐 이력: ['M031'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M031/REQ-AUTH-05 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지\n기대 결과 'f1.status eq 401' 를 직접 확인\n기대 결과 'f1.json.code eq INVALID_CREDENTIALS' 를 직접 확인\n기대 결과 'f5.status eq 401' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "-",
@@ -1085,10 +1248,13 @@
    "기능명": "cart_order",
    "테스트 제목": "품절 상품 담기(409 SOLD_OUT) 및 재고 초과 담기(409 INSUFFICIENT_STOCK) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-CART-02 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r_soldout.status eq 409' 를 직접 확인\n기대 결과 'r_soldout.json.code eq SOLD_OUT' 를 직접 확인\n기대 결과 'r_stock10.status lt 400' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인",
@@ -1102,10 +1268,13 @@
    "기능명": "boundary",
    "테스트 제목": "장바구니 금액 및 배송비 기준(빈 장바구니 0원, 30,000원 미만 3,000원, 30,000원 이상 0원) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 9개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M046'] / 관련 결함 미탐 이력: ['F02', 'M046'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M046/REQ-CART-03 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M046'] / 관련 결함 미탐 이력: ['F02', 'M046'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M046/REQ-CART-03 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지\n기대 결과 'c_empty.json.subtotal eq 0' 를 직접 확인\n기대 결과 'c_empty.json.shipping_fee eq 0' 를 직접 확인\n기대 결과 'c_empty.json.total eq 0' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인",
@@ -1119,10 +1288,13 @@
    "기능명": "payment",
    "테스트 제목": "주문 생성 성공(201), 결제 승인 상태 및 장바구니 비움 확인",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "critical",
+   "기능 위험 등급": "critical",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M066'] / 관련 결함 미탐 이력: ['M066'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M066/REQ-ORD-01 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지\n기대 결과 'ord.status eq 201' 를 직접 확인\n기대 결과 'ord.json.status eq PAID' 를 직접 확인\n기대 결과 'ord.json.payment.status eq APPROVED' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}",
@@ -1135,11 +1307,14 @@
    "Test Case ID": "TC-ORD-03",
    "기능명": "data_integrity",
    "테스트 제목": "주문 완료 후 상품 재고 차감 검증",
-   "AI 위임 유형": "검증 근거 부족",
+   "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회) / AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-ORD-03 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "주문·취소 후 재고·내역 화면이 서로 맞는지\n기대 결과 'p_before.json.items[0].stock eq 50' 를 직접 확인\n기대 결과 'p_after.json.items[0].stock eq 48' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "POST /api/cart/items {\"product_id\": 1, \"qty\": 2}\nPOST /api/orders {}",
@@ -1153,10 +1328,13 @@
    "기능명": "payment",
    "테스트 제목": "주문 취소 시 CANCELED 상태, REFUNDED 처리, 환불 금액 및 재고 복구 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "critical",
+   "기능 위험 등급": "critical",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-PAY-01 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "화면에 보이는 금액·영수증·환불액이 실제 청구와 같은지, 이중 결제 느낌이 없는지\n기대 결과 'r_cancel.status lt 400' 를 직접 확인\n기대 결과 'r_cancel.json.status eq CANCELED' 를 직접 확인\n기대 결과 'r_cancel.json.payment.status eq REFUNDED' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}\nPOST /api/orders {}",
@@ -1170,10 +1348,13 @@
    "기능명": "session",
    "테스트 제목": "세션 유효시간 30분(1800초) 초과 시 만료(401 SESSION_EXPIRED) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M001', 'M002'] / 관련 결함 미탐 이력: ['M001', 'M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-SESS-01 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M001', 'M002'] / 관련 결함 미탐 이력: ['M001', 'M002'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-SESS-01 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지\n기대 결과 'r.status eq 401' 를 직접 확인\n기대 결과 'r.json.code eq SESSION_EXPIRED' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인",
@@ -1186,11 +1367,14 @@
    "Test Case ID": "TC-SESS-02",
    "기능명": "session",
    "테스트 제목": "로그아웃 후 동일 토큰으로 요청 시 401 검증",
-   "AI 위임 유형": "검증 근거 부족",
+   "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
+   "사람 검증 유형": "고위험 핵심 검증",
+   "사람 검증 필요 사유": "REQ-SESS-02 영향도 high·보안 True 핵심 시나리오 — AI PASS 여도 확인",
    "사람이 확인해야 하는 세부 항목": "로그아웃·만료 후 뒤로가기·새로고침으로 다시 들어가지지 않는지\n기대 결과 'r_logout.status lt 400' 를 직접 확인\n기대 결과 'r_after.status eq 401' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "buyer1@test.com 로그인",
@@ -1204,10 +1388,13 @@
    "기능명": "search",
    "테스트 제목": "재고 0 상품의 sold_out: true 속성 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "low",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "심각 결함 미탐 이력: ['M044'] / 관련 결함 미탐 이력: ['M044'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M044/REQ-SRCH-04 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r.status lt 400' 를 직접 확인\n기대 결과 'r.json.items[5].sold_out eq true' 를 직접 확인",
    "우선순위": "P1",
    "사전 조건": "-",
@@ -1221,10 +1408,13 @@
    "기능명": "validation",
    "테스트 제목": "회원가입 성공(201) 및 이메일 형식 오류(422) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-01 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r1.status eq 201' 를 직접 확인\n기대 결과 'r2.status eq 422' 를 직접 확인\n기대 결과 'r2.json.code eq INVALID_EMAIL' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1238,10 +1428,13 @@
    "기능명": "validation",
    "테스트 제목": "이름 길이 경계값(0자, 1자, 20자, 21자) 및 이메일 중복 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 8개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M019/REQ-AUTH-03 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r_name0.status eq 422' 를 직접 확인\n기대 결과 'r_name0.json.code eq INVALID_NAME' 를 직접 확인\n기대 결과 'r_name1.status eq 201' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1255,10 +1448,13 @@
    "기능명": "auth",
    "테스트 제목": "로그인 성공 시 토큰 반환 및 인증 헤더 동작 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "체계적 False PASS(반복 전부 PASS인데 실제 결함): M015/REQ-AUTH-04 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "잠금·오류 메시지가 이유를 알 수 있게 나오는지, 비밀번호가 노출되지 않는지\n기대 결과 'r_login.status lt 400' 를 직접 확인\n기대 결과 'r_login.json.token ne null' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1267,49 +1463,18 @@
    "예상 수동 테스트 소요 시간(분, 가정)": 6
   },
   {
-   "Requirement ID": "REQ-ENV-01",
-   "Test Case ID": "TC-ENV-01",
-   "기능명": "browser_env",
-   "테스트 제목": "다양한 브라우저 환경(Chromium, Firefox, WebKit) 결제 버튼 노출 및 문구 일치 검증",
-   "AI 위임 유형": "검증 근거 부족",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
-   "사람이 확인해야 하는 세부 항목": "브라우저·화면 크기별로 레이아웃이 깨지지 않는지\n기대 결과 'pg_c.testids.pay-button eq 결제하기' 를 직접 확인\n기대 결과 'pg_f.testids.pay-button eq 결제하기' 를 직접 확인\n기대 결과 'pg_w.testids.pay-button eq 결제하기' 를 직접 확인",
-   "우선순위": "P2",
-   "사전 조건": "-",
-   "테스트 절차": "1. 브라우저(chromium) /shop 열기\n2. 브라우저(firefox) /shop 열기\n3. 브라우저(webkit) /shop 열기",
-   "기대 결과": "pg_c.testids.pay-button eq 결제하기\npg_f.testids.pay-button eq 결제하기\npg_w.testids.pay-button eq 결제하기",
-   "예상 수동 테스트 소요 시간(분, 가정)": 6
-  },
-  {
-   "Requirement ID": "REQ-NET-01",
-   "Test Case ID": "TC-NET-01",
-   "기능명": "validation",
-   "테스트 제목": "우편번호(zip) 숫자 5자리 유효성 및 오류(422 INVALID_ZIP) 검증",
-   "AI 위임 유형": "검증 근거 부족",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 7개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
-   "사람이 확인해야 하는 세부 항목": "기대 결과 'r_4.status eq 422' 를 직접 확인\n기대 결과 'r_4.json.code eq INVALID_ZIP' 를 직접 확인\n기대 결과 'r_6.status eq 422' 를 직접 확인",
-   "우선순위": "P2",
-   "사전 조건": "-",
-   "테스트 절차": "1. GET /api/shipping/estimate ?{\"zip\": \"1234\"}\n2. GET /api/shipping/estimate ?{\"zip\": \"123456\"}\n3. GET /api/shipping/estimate ?{\"zip\": \"abcde\"}\n4. GET /api/shipping/estimate ?{\"zip\": \"12345\"}",
-   "기대 결과": "r_4.status eq 422\nr_4.json.code eq INVALID_ZIP\nr_6.status eq 422\nr_6.json.code eq INVALID_ZIP\nr_alpha.status eq 422\nr_alpha.json.code eq INVALID_ZIP\nr_valid.status lt 400",
-   "예상 수동 테스트 소요 시간(분, 가정)": 6
-  },
-  {
    "Requirement ID": "REQ-NET-02",
    "Test Case ID": "TC-NET-02",
    "기능명": "network",
    "테스트 제목": "택배사 응답 지연(1.5초 초과) 시 2초 이내 504 CARRIER_TIMEOUT 반환 검증",
    "AI 위임 유형": "검증 근거 부족",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) / AI 가 놓친 이력(놓칠 가능성 높음): 관련 결함 미탐 이력: ['M009'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M009/REQ-NET-02 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "운영 환경에서만 확인 가능 / AI 미탐지 이력",
+   "사람 검증 필요 사유": "테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등) / 관련 결함 미탐 이력: ['M009'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M009/REQ-NET-02 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지\n기대 결과 'r.status eq 504' 를 직접 확인\n기대 결과 'r.json.code eq CARRIER_TIMEOUT' 를 직접 확인\n기대 결과 'r.elapsed lte 2.0' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1323,10 +1488,13 @@
    "기능명": "network",
    "테스트 제목": "택배사 연결 실패 시 503 CARRIER_UNAVAILABLE 반환 검증",
    "AI 위임 유형": "검증 근거 부족",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회); 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)",
+   "사람 검증 유형": "운영 환경에서만 확인 가능",
+   "사람 검증 필요 사유": "테스트 환경이 모의(외부 연동 등) — 테스트 환경과 운영 환경 차이 큼(모의 외부 연동 등)",
    "사람이 확인해야 하는 세부 항목": "느린·끊긴 네트워크에서 안내 문구와 재시도가 사용자에게 이해되는지\n기대 결과 'r.status eq 503' 를 직접 확인\n기대 결과 'r.json.code eq CARRIER_UNAVAILABLE' 를 직접 확인\n기대 결과 'r.status ne 500' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1339,11 +1507,14 @@
    "Test Case ID": "TC-ORD-02",
    "기능명": "calculation",
    "테스트 제목": "쿠폰 할인 계산(10% 할인 및 최대 5,000원 한도) 검증",
-   "AI 위임 유형": "하이브리드",
+   "AI 위임 유형": "위임 후보",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 6개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-ORD-02 고위험(영향도 high, 보안 False) 핵심 시나리오 — AI PASS 여도 확인",
+   "사람 검증 유형": "실험 근거 부족",
+   "사람 검증 필요 사유": "High 위임 후보 — 표본 확보 전까지 사람 확인",
    "사람이 확인해야 하는 세부 항목": "할인·배송비가 화면 문구(예: 무료배송 기준)와 실제 금액이 일치하는지\n기대 결과 'o1.status eq 201' 를 직접 확인\n기대 결과 'o1.json.discount eq 1500' 를 직접 확인\n기대 결과 'o1.json.total eq 16500' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 4, \"qty\": 1}\nPOST /api/cart/items {\"product_id\": 3, \"qty\": 2}",
@@ -1357,10 +1528,13 @@
    "기능명": "duplicate_request",
    "테스트 제목": "동일 멱등키 주문 재요청 시 기존 주문 반환(멱등성) 검증",
    "AI 위임 유형": "검증 근거 부족",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+   "사람 검증 유형": "실험 근거 부족",
+   "사람 검증 필요 사유": "독립 결함군 1개 → 미탐 상한 0.95, high 기준 0.02 충족에 149개 필요",
    "사람이 확인해야 하는 세부 항목": "버튼 연타·새로고침 시 주문이 두 번 생기지 않는지\n기대 결과 'o1.status eq 201' 를 직접 확인\n기대 결과 'o2.status lt 400' 를 직접 확인\n기대 결과 'o2.json.id eq {{o1.json.id}}' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}",
@@ -1369,32 +1543,18 @@
    "예상 수동 테스트 소요 시간(분, 가정)": 6
   },
   {
-   "Requirement ID": "REQ-SRCH-01",
-   "Test Case ID": "TC-SRCH-01",
-   "기능명": "search",
-   "테스트 제목": "상품 검색어(q) 포함 상품 필터링 검증",
-   "AI 위임 유형": "검증 근거 부족",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
-   "사람이 확인해야 하는 세부 항목": "기대 결과 'r.status lt 400' 를 직접 확인\n기대 결과 'r.json.items[*].name all contains 사과' 를 직접 확인",
-   "우선순위": "P2",
-   "사전 조건": "-",
-   "테스트 절차": "1. GET /api/products ?{\"q\": \"사과\"}",
-   "기대 결과": "r.status lt 400\nr.json.items[*].name all contains 사과",
-   "예상 수동 테스트 소요 시간(분, 가정)": 6
-  },
-  {
    "Requirement ID": "REQ-SRCH-02",
    "Test Case ID": "TC-SRCH-02",
    "기능명": "search",
    "테스트 제목": "카테고리 및 가격 범위(경계값 포함) 복합 필터 검증",
    "AI 위임 유형": "검증 근거 부족",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
+   "사람 검증 유형": "실험 근거 부족",
+   "사람 검증 필요 사유": "독립 결함군 1개 → 미탐 상한 0.95, medium 기준 0.05 충족에 59개 필요",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r.status lt 400' 를 직접 확인\n기대 결과 'r.json.items len_eq 2' 를 직접 확인\n기대 결과 'r.json.items[*].category all eq fruit' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1408,10 +1568,13 @@
    "기능명": "search",
    "테스트 제목": "상품 정렬(가격 오름차순, 가격 내림차순, 이름순) 및 유효하지 않은 정렬값(422) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "medium",
+   "기능 위험 등급": "medium",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 3개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "AI 가 놓친 이력(놓칠 가능성 높음): 관련 결함 미탐 이력: ['M043'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0",
+   "사람 검증 유형": "AI 미탐지 이력",
+   "사람 검증 필요 사유": "관련 결함 미탐 이력: ['M043'] / 체계적 False PASS(반복 전부 PASS인데 실제 결함): M043/REQ-SRCH-03 일관성 1.0·정확성 0.0",
    "사람이 확인해야 하는 세부 항목": "기대 결과 'r_asc.json.items[*].price sorted asc' 를 직접 확인\n기대 결과 'r_desc.json.items[*].price sorted desc' 를 직접 확인\n기대 결과 'r_inv.status eq 422' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "-",
@@ -1425,10 +1588,13 @@
    "기능명": "state_transition",
    "테스트 제목": "주문 상태 전이 흐름 및 비정상 전이(건너뛰기, 역방향) 방지 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 5개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-STAT-01 고위험(영향도 high, 보안 False) 핵심 시나리오 — AI PASS 여도 확인",
+   "사람 검증 유형": "고위험 핵심 검증",
+   "사람 검증 필요 사유": "REQ-STAT-01 영향도 high·보안 False 핵심 시나리오 — AI PASS 여도 확인",
    "사람이 확인해야 하는 세부 항목": "주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지\n기대 결과 'r_skip.status eq 409' 를 직접 확인\n기대 결과 'r_skip.json.code eq INVALID_TRANSITION' 를 직접 확인\n기대 결과 'r_step1.status lt 400' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}\nPOST /api/orders {}\nadmin@test.com 로그인",
@@ -1442,258 +1608,234 @@
    "기능명": "state_transition",
    "테스트 제목": "SHIPPING 상태 이후 고객 주문 취소 불가(409 INVALID_STATUS) 검증",
    "AI 위임 유형": "하이브리드",
+   "TC 위험 등급": "high",
+   "기능 위험 등급": "high",
+   "테스트 방식": "LLM 계획 + 코드 Assertion 판정",
    "AI 테스트 실행 결과": "PASS",
    "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "REQ-STAT-02 고위험(영향도 high, 보안 False) 핵심 시나리오 — AI PASS 여도 확인",
+   "사람 검증 유형": "고위험 핵심 검증",
+   "사람 검증 필요 사유": "REQ-STAT-02 영향도 high·보안 False 핵심 시나리오 — AI PASS 여도 확인",
    "사람이 확인해야 하는 세부 항목": "주문 상태가 화면마다 같은 이름으로 보이는지, 불가능한 버튼이 노출되지 않는지\n기대 결과 'r_cancel.status eq 409' 를 직접 확인\n기대 결과 'r_cancel.json.code eq INVALID_STATUS' 를 직접 확인",
    "우선순위": "P2",
    "사전 조건": "buyer1@test.com 로그인\nPOST /api/cart/items {\"product_id\": 1, \"qty\": 1}\nPOST /api/orders {}\nadmin@test.com 로그인\nPOST /api/admin/orders/{{ord.json.id}}/status {\"status\": \"PREPARING\"}\nPOST /api/admin/orders/{{ord.json.id}}/status {\"status\": \"SHIPPING\"}",
    "테스트 절차": "1. POST /api/orders/{{ord.json.id}}/cancel",
    "기대 결과": "r_cancel.status eq 409\nr_cancel.json.code eq INVALID_STATUS",
    "예상 수동 테스트 소요 시간(분, 가정)": 6
-  },
-  {
-   "Requirement ID": "REQ-UI-01",
-   "Test Case ID": "TC-UI-01",
-   "기능명": "ui_text",
-   "테스트 제목": "화면 제목 및 결제 버튼 문구 UI 표시 검증",
-   "AI 위임 유형": "검증 근거 부족",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 2개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 1종·반복 3회 (기준 2종·3회)",
-   "사람이 확인해야 하는 세부 항목": "문구가 잘리지 않고 자연스러운지, 다른 요소에 가려지지 않는지\n기대 결과 'pg.testids.title contains 미니샵' 를 직접 확인\n기대 결과 'pg.testids.pay-button eq 결제하기' 를 직접 확인",
-   "우선순위": "P2",
-   "사전 조건": "-",
-   "테스트 절차": "1. 브라우저(chromium) /shop 열기",
-   "기대 결과": "pg.testids.title contains 미니샵\npg.testids.pay-button eq 결제하기",
-   "예상 수동 테스트 소요 시간(분, 가정)": 6
-  },
-  {
-   "Requirement ID": "REQ-UI-02",
-   "Test Case ID": "TC-UI-02",
-   "기능명": "ui_text",
-   "테스트 제목": "화면 하단 고객센터 번호 표시 검증",
-   "AI 위임 유형": "검증 근거 부족",
-   "AI 테스트 실행 결과": "PASS",
-   "AI 판정 근거 및 증빙": "assert 1개 통과",
-   "사람 검증 필요 여부": "필수",
-   "사람 검증 필요 사유": "검증 근거 부족 — AI PASS 만으로 종료 불가: 신뢰성 미확립: 관련 결함 0종·반복 0회 (기준 2종·3회)",
-   "사람이 확인해야 하는 세부 항목": "문구가 잘리지 않고 자연스러운지, 다른 요소에 가려지지 않는지\n기대 결과 'pg.testids.footer contains 고객센터 1588-0000' 를 직접 확인",
-   "우선순위": "P2",
-   "사전 조건": "-",
-   "테스트 절차": "1. 브라우저(chromium) /shop 열기",
-   "기대 결과": "pg.testids.footer contains 고객센터 1588-0000",
-   "예상 수동 테스트 소요 시간(분, 가정)": 6
   }
  ],
  "requirements": [
   {
    "requirement_id": "REQ-ACL-01",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 1,
    "tests": {
-    "TC-ACL-01": "INSUFFICIENT_EVIDENCE"
+    "TC-ACL-01": "HYBRID"
    },
    "human_tcs": [
     "TC-ACL-01"
-   ],
-   "related_faults_in_dataset": 2
+   ]
   },
   {
    "requirement_id": "REQ-ACL-02",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 1,
    "tests": {
     "TC-ACL-02": "HYBRID"
    },
    "human_tcs": [
     "TC-ACL-02"
-   ],
-   "related_faults_in_dataset": 3
+   ]
   },
   {
    "requirement_id": "REQ-ACL-03",
-   "type": "HYBRID",
+   "type": "INSUFFICIENT_EVIDENCE",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "근거 부족 TC 포함"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "critical",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 1,
    "tests": {
-    "TC-ACL-03": "HYBRID"
+    "TC-ACL-03": "INSUFFICIENT_EVIDENCE"
    },
    "human_tcs": [
     "TC-ACL-03"
-   ],
-   "related_faults_in_dataset": 2
+   ]
   },
   {
    "requirement_id": "REQ-AUTH-01",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 3,
    "tests": {
     "TC-AUTH-01": "HYBRID"
    },
    "human_tcs": [
     "TC-AUTH-01"
-   ],
-   "related_faults_in_dataset": 6
+   ]
   },
   {
    "requirement_id": "REQ-AUTH-02",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 3,
    "tests": {
-    "TC-AUTH-02": "HYBRID"
+    "TC-AUTH-02": "AI_DELEGATION_CANDIDATE"
    },
-   "human_tcs": [
-    "TC-AUTH-02"
-   ],
-   "related_faults_in_dataset": 8
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-AUTH-03",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 3,
    "tests": {
     "TC-AUTH-03": "HYBRID"
    },
    "human_tcs": [
     "TC-AUTH-03"
-   ],
-   "related_faults_in_dataset": 12
+   ]
   },
   {
    "requirement_id": "REQ-AUTH-04",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 3,
    "tests": {
     "TC-AUTH-04": "HYBRID"
    },
    "human_tcs": [
     "TC-AUTH-04"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-AUTH-05",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 2,
    "tests": {
     "TC-AUTH-05": "HYBRID"
    },
    "human_tcs": [
     "TC-AUTH-05"
-   ],
-   "related_faults_in_dataset": 7
+   ]
   },
   {
    "requirement_id": "REQ-CART-01",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "TC 가 위임 후보(표본 부족)"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "high",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 6,
    "tests": {
-    "TC-CART-01": "HYBRID"
+    "TC-CART-01": "AI_DELEGATION_CANDIDATE"
    },
-   "human_tcs": [],
-   "related_faults_in_dataset": 11
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-CART-02",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 8,
    "tests": {
     "TC-CART-02": "HYBRID"
    },
    "human_tcs": [
     "TC-CART-02"
-   ],
-   "related_faults_in_dataset": 14
+   ]
   },
   {
    "requirement_id": "REQ-CART-03",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": false,
-   "high_risk": true,
+   "independent_families": 7,
    "tests": {
     "TC-CART-03": "HYBRID"
    },
    "human_tcs": [
     "TC-CART-03"
-   ],
-   "related_faults_in_dataset": 15
+   ]
   },
   {
    "requirement_id": "REQ-ENV-01",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 0,
    "tests": {
-    "TC-ENV-01": "INSUFFICIENT_EVIDENCE"
+    "TC-ENV-01": "HYBRID"
    },
-   "human_tcs": [
-    "TC-ENV-01"
-   ],
-   "related_faults_in_dataset": 0
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-NET-01",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "AI_DELEGATION_CANDIDATE",
    "reasons": [
-    "근거 부족 TC 포함"
+    "TC 가 위임 후보(표본 부족)"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 1,
    "tests": {
-    "TC-NET-01": "INSUFFICIENT_EVIDENCE"
+    "TC-NET-01": "AI_DELEGATION_CANDIDATE"
    },
-   "human_tcs": [
-    "TC-NET-01"
-   ],
-   "related_faults_in_dataset": 1
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-NET-02",
@@ -1701,15 +1843,16 @@
    "reasons": [
     "근거 부족 TC 포함"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 2,
    "tests": {
     "TC-NET-02": "INSUFFICIENT_EVIDENCE"
    },
    "human_tcs": [
     "TC-NET-02"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-NET-03",
@@ -1717,63 +1860,67 @@
    "reasons": [
     "근거 부족 TC 포함"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 1,
    "tests": {
     "TC-NET-03": "INSUFFICIENT_EVIDENCE"
    },
    "human_tcs": [
     "TC-NET-03"
-   ],
-   "related_faults_in_dataset": 2
+   ]
   },
   {
    "requirement_id": "REQ-ORD-01",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 4,
    "tests": {
     "TC-ORD-01": "HYBRID"
    },
    "human_tcs": [
     "TC-ORD-01"
-   ],
-   "related_faults_in_dataset": 8
+   ]
   },
   {
    "requirement_id": "REQ-ORD-02",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 6,
    "tests": {
-    "TC-ORD-02": "HYBRID"
+    "TC-ORD-02": "AI_DELEGATION_CANDIDATE"
    },
    "human_tcs": [
     "TC-ORD-02"
-   ],
-   "related_faults_in_dataset": 10
+   ]
   },
   {
    "requirement_id": "REQ-ORD-03",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": false,
-   "high_risk": true,
+   "independent_families": 1,
    "tests": {
-    "TC-ORD-03": "INSUFFICIENT_EVIDENCE"
+    "TC-ORD-03": "HYBRID"
    },
    "human_tcs": [
     "TC-ORD-03"
-   ],
-   "related_faults_in_dataset": 3
+   ]
   },
   {
    "requirement_id": "REQ-ORD-04",
@@ -1781,93 +1928,97 @@
    "reasons": [
     "근거 부족 TC 포함"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 1,
    "tests": {
     "TC-ORD-04": "INSUFFICIENT_EVIDENCE"
    },
    "human_tcs": [
     "TC-ORD-04"
-   ],
-   "related_faults_in_dataset": 2
+   ]
   },
   {
    "requirement_id": "REQ-ORD-05",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 4,
    "tests": {
     "TC-ORD-05": "HYBRID"
    },
-   "human_tcs": [],
-   "related_faults_in_dataset": 5
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-PAY-01",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "critical",
+   "feature_risk_tier": "critical",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 3,
    "tests": {
     "TC-PAY-01": "HYBRID"
    },
    "human_tcs": [
     "TC-PAY-01"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-SESS-01",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 4,
    "tests": {
     "TC-SESS-01": "HYBRID"
    },
    "human_tcs": [
     "TC-SESS-01"
-   ],
-   "related_faults_in_dataset": 6
+   ]
   },
   {
    "requirement_id": "REQ-SESS-02",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": true,
-   "high_risk": true,
+   "independent_families": 0,
    "tests": {
-    "TC-SESS-02": "INSUFFICIENT_EVIDENCE"
+    "TC-SESS-02": "HYBRID"
    },
    "human_tcs": [
     "TC-SESS-02"
-   ],
-   "related_faults_in_dataset": 1
+   ]
   },
   {
    "requirement_id": "REQ-SRCH-01",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 0,
    "tests": {
-    "TC-SRCH-01": "INSUFFICIENT_EVIDENCE"
+    "TC-SRCH-01": "HYBRID"
    },
-   "human_tcs": [
-    "TC-SRCH-01"
-   ],
-   "related_faults_in_dataset": 0
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-SRCH-02",
@@ -1875,125 +2026,129 @@
    "reasons": [
     "근거 부족 TC 포함"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 1,
    "tests": {
     "TC-SRCH-02": "INSUFFICIENT_EVIDENCE"
    },
    "human_tcs": [
     "TC-SRCH-02"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-SRCH-03",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 4,
    "tests": {
     "TC-SRCH-03": "HYBRID"
    },
    "human_tcs": [
     "TC-SRCH-03"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-SRCH-04",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 2,
    "tests": {
     "TC-SRCH-04": "HYBRID"
    },
    "human_tcs": [
     "TC-SRCH-04"
-   ],
-   "related_faults_in_dataset": 4
+   ]
   },
   {
    "requirement_id": "REQ-STAT-01",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": false,
-   "high_risk": true,
+   "independent_families": 3,
    "tests": {
     "TC-STAT-01": "HYBRID"
    },
    "human_tcs": [
     "TC-STAT-01"
-   ],
-   "related_faults_in_dataset": 5
+   ]
   },
   {
    "requirement_id": "REQ-STAT-02",
    "type": "HYBRID",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "high",
+   "feature_risk_tier": "high",
    "final_approval_required": false,
-   "high_risk": true,
+   "independent_families": 3,
    "tests": {
     "TC-STAT-02": "HYBRID"
    },
    "human_tcs": [
     "TC-STAT-02"
-   ],
-   "related_faults_in_dataset": 3
+   ]
   },
   {
    "requirement_id": "REQ-UI-01",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "AI_DELEGATION_CANDIDATE",
    "reasons": [
-    "근거 부족 TC 포함"
+    "TC 가 위임 후보(표본 부족)"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 1,
    "tests": {
-    "TC-UI-01": "INSUFFICIENT_EVIDENCE"
+    "TC-UI-01": "AI_DELEGATION_CANDIDATE"
    },
-   "human_tcs": [
-    "TC-UI-01"
-   ],
-   "related_faults_in_dataset": 1
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-UI-02",
-   "type": "INSUFFICIENT_EVIDENCE",
+   "type": "HYBRID",
    "reasons": [
-    "근거 부족 TC 포함"
+    "AI 검증 + 사람 핵심 검증"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 0,
    "tests": {
-    "TC-UI-02": "INSUFFICIENT_EVIDENCE"
+    "TC-UI-02": "HYBRID"
    },
-   "human_tcs": [
-    "TC-UI-02"
-   ],
-   "related_faults_in_dataset": 1
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-UI-03",
-   "type": "HYBRID",
+   "type": "AI_DELEGATION_CANDIDATE",
    "reasons": [
-    "TC 일부 완전 위임 기준 미달 또는 고위험 기능"
+    "TC 가 위임 후보(표본 부족)"
    ],
+   "tc_risk_tier": "low",
+   "feature_risk_tier": "low",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 1,
    "tests": {
-    "TC-UI-03": "HYBRID"
+    "TC-UI-03": "AI_DELEGATION_CANDIDATE"
    },
-   "human_tcs": [],
-   "related_faults_in_dataset": 3
+   "human_tcs": []
   },
   {
    "requirement_id": "REQ-UX-01",
@@ -2001,11 +2156,12 @@
    "reasons": [
     "이 요구사항을 실행한 AI 테스트 없음"
    ],
+   "tc_risk_tier": "medium",
+   "feature_risk_tier": "medium",
    "final_approval_required": false,
-   "high_risk": false,
+   "independent_families": 0,
    "tests": {},
-   "human_tcs": [],
-   "related_faults_in_dataset": 0
+   "human_tcs": []
   }
  ],
  "metrics": {
@@ -2013,21 +2169,73 @@
    "n_tests": 32,
    "counts": {
     "AI_DELEGATED": 0,
-    "HYBRID": 20,
+    "AI_DELEGATION_CANDIDATE": 6,
+    "HYBRID": 21,
     "HUMAN_REQUIRED": 0,
-    "INSUFFICIENT_EVIDENCE": 12
+    "INSUFFICIENT_EVIDENCE": 5
    },
    "ai_delegated_rate": 0.0,
-   "hybrid_rate": 0.625,
-   "ai_applied_rate": 0.625,
+   "delegation_candidate_rate": 0.188,
+   "hybrid_rate": 0.656,
+   "ai_applied_rate": 0.656,
    "human_centered_rate": 0.0,
-   "insufficient_evidence_rate": 0.375,
+   "insufficient_evidence_rate": 0.156,
    "needs_human_class_rate": 1.0,
-   "human_tc_count": 29,
+   "human_tc_count": 23,
+   "human_tc_by_category": {
+    "실험 근거 부족": 4,
+    "AI 미탐지 이력": 13,
+    "운영 환경에서만 확인 가능": 2,
+    "고위험 핵심 검증": 5
+   },
    "hybrid_human_tc_count": 17,
-   "manual_skippable_tc_count": 3,
+   "manual_skippable_tc_count": 9,
    "ai_execution_coverage": 1.0,
-   "note": "AI 위임·협업 적용률은 수동 테스트 절감률이 아니다. 사람 수행 TC 수는 human_tc_count 로 따로 본다."
+   "by_tc_risk_tier": {
+    "low": {
+     "HYBRID": 3,
+     "AI_DELEGATION_CANDIDATE": 3
+    },
+    "medium": {
+     "HYBRID": 6,
+     "AI_DELEGATION_CANDIDATE": 2,
+     "INSUFFICIENT_EVIDENCE": 3
+    },
+    "high": {
+     "INSUFFICIENT_EVIDENCE": 2,
+     "HYBRID": 8,
+     "AI_DELEGATION_CANDIDATE": 1
+    },
+    "critical": {
+     "HYBRID": 4
+    }
+   },
+   "by_check_kind": {
+    "계산": {
+     "HYBRID": 3,
+     "AI_DELEGATION_CANDIDATE": 1
+    },
+    "문구 일치": {
+     "HYBRID": 2,
+     "AI_DELEGATION_CANDIDATE": 2
+    },
+    "상태·권한·흐름": {
+     "HYBRID": 11,
+     "INSUFFICIENT_EVIDENCE": 3
+    },
+    "시간·외부 연동": {
+     "INSUFFICIENT_EVIDENCE": 2,
+     "HYBRID": 1
+    },
+    "입력값 검증": {
+     "HYBRID": 3,
+     "AI_DELEGATION_CANDIDATE": 3
+    },
+    "정렬": {
+     "HYBRID": 1
+    }
+   },
+   "note": "적용률(완전+하이브리드)은 수동 테스트 절감률이 아니다. 위임 후보는 완전 위임율에 넣지 않는다."
   },
   "reliability": {
    "fault_detection": {
@@ -2040,6 +2248,8 @@
     ],
     "miss_upper95_one_sided": 0.2361
    },
+   "independent_families": 39,
+   "sample_note": "결함 수와 독립 결함군 수(같은 코드 위치 파생 변형 = 1)를 구분. 반복 실행 횟수는 표본이 아님",
    "trial_detection_with_clean_fail_excluded": 0.857,
    "trial_detection_without_exclusion": 0.857,
    "excluded_clean_failing_tests": [],
@@ -2229,15 +2439,30 @@
     }
    },
    "by_delegation_type": {
+    "AI_DELEGATION_CANDIDATE": {
+     "detected": 42,
+     "trials": 42,
+     "rate": 1.0
+    },
     "HYBRID": {
-     "detected": 153,
-     "trials": 177,
-     "rate": 0.864
+     "detected": 132,
+     "trials": 156,
+     "rate": 0.846
     },
     "INSUFFICIENT_EVIDENCE": {
      "detected": 15,
-     "trials": 21,
-     "rate": 0.714
+     "trials": 18,
+     "rate": 0.833
+    }
+   },
+   "by_test_method": {
+    "LLM_ASSERT": {
+     "label": "LLM 계획 + 코드 Assertion 판정",
+     "tests": 32,
+     "detected_trials": 162,
+     "related_trials": 189,
+     "rate": 0.857,
+     "clean_false_fail_tests": []
     }
    },
    "false_negative_faults": [
@@ -2253,6 +2478,7 @@
    ],
    "false_positive_rate_clean": 0.0,
    "verdict_consistency": 1.0,
+   "consistency_note": "반복 판정 일관성은 정확도가 아니다(체계적 False PASS = 일관성 100%·정확도 0%)",
    "flaky_test_rate": 0.0,
    "ai_pass_but_defect": {
     "faults": [
@@ -2269,7 +2495,7 @@
     "count": 9,
     "of_faults": 63,
     "rate": 0.143,
-    "def": "결함 요구사항의 AI 테스트가 실행돼 PASS 했는데 독립 Oracle(정답 데이터셋)상 결함 존재"
+    "def": "결함 요구사항의 AI 테스트가 실행돼 PASS 했는데 정답 데이터셋(독립 Oracle)상 결함 존재"
    },
    "systematic_false_pass": [
     "F02/REQ-CART-03",
@@ -2313,7 +2539,7 @@
     "llm_calls": 2
    },
    "estimated": {
-    "human_required_minutes": 226,
+    "human_required_minutes": 186,
     "note": "assumed_minutes(P1/P2/P3) × 사람 수행 TC 수. 실측 아님"
    },
    "not_measured": [
@@ -2324,7 +2550,8 @@
     "자동화 유지보수 시간",
     "전체 QA 수행 시간",
     "실제 수동 QA 리소스 절감률"
-   ]
+   ],
+   "how_to_measure": "python -m qadf timing-sheet → 사람이 직접 수행·기록 → python -m qadf timing-report"
   }
  }
 }

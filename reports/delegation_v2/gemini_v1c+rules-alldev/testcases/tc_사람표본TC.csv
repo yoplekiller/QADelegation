@@ -1,0 +1,34 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-BND-14,REQ-CART-03,boundary,"subtotal 29,800원 → 배송비 3,000원 (기준 30,000원 이상)",P3(표본),"1. POST /api/cart/items {""product_id"": 1, ""qty"": 3}
+2. POST /api/cart/items {""product_id"": 5, ""qty"": 1}
+3. GET /api/cart","c.json.subtotal eq 29800
+c.json.shipping_fee eq 3000
+c.json.total eq 32800","- c.json.subtotal eq 29800
+- c.json.shipping_fee eq 3000
+- c.json.total eq 32800",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
+TC-BND-34,REQ-SRCH-02,search,"가격 필터 {'min_price': 12000, 'max_price': 12000} → 가격 12,000원 상품 포함",P3(표본),"1. GET /api/products ?{""min_price"": 12000, ""max_price"": 12000}","r.status lt 300
+r.json.items[*].id contains 8
+r.json.items[*].price all gte 12000
+r.json.items[*].price all lte 12000","- r.status lt 300
+- r.json.items[*].id contains 8
+- r.json.items[*].price all gte 12000
+- r.json.items[*].price all lte 12000",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
+TC-CART-03,REQ-CART-03,boundary,"장바구니 subtotal, 배송비 경계값(30,000원 기준), total 계산 검증",P3(표본),"1. GET /api/cart
+2. GET /api/cart
+3. GET /api/cart","empty_cart.json.subtotal eq 0
+empty_cart.json.shipping_fee eq 0
+empty_cart.json.total eq 0
+cart_under.json.subtotal eq 27000
+cart_under.json.shipping_fee eq 3000
+cart_under.json.total eq 30000
+cart_over.json.subtotal eq 31500
+cart_over.json.shipping_fee eq 0
+cart_over.json.total eq 31500","- empty_cart.json.subtotal eq 0
+- empty_cart.json.shipping_fee eq 0
+- empty_cart.json.total eq 0
+- cart_under.json.subtotal eq 27000
+- cart_under.json.shipping_fee eq 3000
+- cart_under.json.total eq 30000
+- cart_over.json.subtotal eq 31500
+- cart_over.json.shipping_fee eq 0
+- cart_over.json.total eq 31500",경계 금액·수량을 직접 입력해 표시와 계산이 정책 문구와 맞는지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,
