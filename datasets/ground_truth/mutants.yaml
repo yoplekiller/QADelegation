@@ -1,5 +1,5 @@
 note: Ground Truth — AI 에게 노출 금지. verify 전에는 평가에 쓰지 않음
-source_sha: 255e3820adb58360
+source_sha: 8cb7201670d0f024
 generated: '2026-12-14T16:45:56'
 holdout_share: 0.4
 oracle:
@@ -576,8 +576,8 @@ mutants:
   op: AOR
   func: current_user
   line: 104
-  start: 3917
-  end: 3918
+  start: 4015
+  end: 4016
   original: '-'
   replacement: +
   context: 'if now() - s["issued"] > SESSION_TTL:'
@@ -639,8 +639,8 @@ mutants:
   op: ROR
   func: current_user
   line: 104
-  start: 3931
-  end: 3932
+  start: 4029
+  end: 4030
   original: '>'
   replacement: '>='
   context: 'if now() - s["issued"] > SESSION_TTL:'
@@ -668,8 +668,8 @@ mutants:
   op: UOI
   func: api_signup
   line: 152
-  start: 4991
-  end: 4995
+  start: 5089
+  end: 5093
   original: 'not '
   replacement: ''
   context: 'if not EMAIL_RE.match(body.email):'
@@ -708,8 +708,8 @@ mutants:
   op: UOI
   func: api_signup
   line: 155
-  start: 5161
-  end: 5165
+  start: 5259
+  end: 5263
   original: 'not '
   replacement: ''
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -748,8 +748,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 155
-  start: 5174
-  end: 5176
+  start: 5272
+  end: 5274
   original: <=
   replacement: <
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -786,8 +786,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 155
-  start: 5196
-  end: 5198
+  start: 5294
+  end: 5296
   original: <=
   replacement: <
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -819,8 +819,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 155
-  start: 5199
-  end: 5201
+  start: 5297
+  end: 5299
   original: '20'
   replacement: '19'
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -852,8 +852,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 155
-  start: 5199
-  end: 5201
+  start: 5297
+  end: 5299
   original: '20'
   replacement: '21'
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -885,8 +885,8 @@ mutants:
   op: UOI
   func: api_signup
   line: 157
-  start: 5303
-  end: 5307
+  start: 5401
+  end: 5405
   original: 'not '
   replacement: ''
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -923,8 +923,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 5308
-  end: 5309
+  start: 5406
+  end: 5407
   original: '1'
   replacement: '0'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -957,8 +957,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 5308
-  end: 5309
+  start: 5406
+  end: 5407
   original: '1'
   replacement: '2'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -990,8 +990,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 157
-  start: 5310
-  end: 5312
+  start: 5408
+  end: 5410
   original: <=
   replacement: <
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1023,8 +1023,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 157
-  start: 5336
-  end: 5338
+  start: 5434
+  end: 5436
   original: <=
   replacement: <
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1056,8 +1056,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 5339
-  end: 5341
+  start: 5437
+  end: 5439
   original: '20'
   replacement: '19'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1089,8 +1089,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 5339
-  end: 5341
+  start: 5437
+  end: 5439
   original: '20'
   replacement: '21'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1122,8 +1122,8 @@ mutants:
   op: ROR
   func: api_login
   line: 176
-  start: 6658
-  end: 6660
+  start: 6756
+  end: 6758
   original: '>='
   replacement: '>'
   context: 'if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER:'
@@ -1155,8 +1155,8 @@ mutants:
   op: UOI
   func: api_login
   line: 178
-  start: 6781
-  end: 6785
+  start: 6879
+  end: 6883
   original: 'not '
   replacement: ''
   context: 'if not u or u["password"] != body.password:'
@@ -1216,8 +1216,8 @@ mutants:
   op: LCR
   func: api_login
   line: 178
-  start: 6787
-  end: 6789
+  start: 6885
+  end: 6887
   original: or
   replacement: and
   context: 'if not u or u["password"] != body.password:'
@@ -1249,8 +1249,8 @@ mutants:
   op: ROR
   func: api_login
   line: 178
-  start: 6804
-  end: 6806
+  start: 6902
+  end: 6904
   original: '!='
   replacement: ==
   context: 'if not u or u["password"] != body.password:'
@@ -1311,8 +1311,8 @@ mutants:
   op: AOR
   func: api_login
   line: 179
-  start: 6903
-  end: 6904
+  start: 7001
+  end: 7002
   original: +
   replacement: '-'
   context: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0) + 1
@@ -1344,8 +1344,8 @@ mutants:
   op: ROR
   func: public_product
   line: 204
-  start: 7892
-  end: 7894
+  start: 7990
+  end: 7992
   original: ==
   replacement: '!='
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
@@ -1377,8 +1377,8 @@ mutants:
   op: CRP
   func: public_product
   line: 204
-  start: 7895
-  end: 7896
+  start: 7993
+  end: 7994
   original: '0'
   replacement: '-1'
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
@@ -1410,8 +1410,8 @@ mutants:
   op: CRP
   func: public_product
   line: 204
-  start: 7895
-  end: 7896
+  start: 7993
+  end: 7994
   original: '0'
   replacement: '1'
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}'
@@ -1443,8 +1443,8 @@ mutants:
   op: ROR
   func: api_products
   line: 215
-  start: 8346
-  end: 8348
+  start: 8581
+  end: 8583
   original: ==
   replacement: '!='
   context: items = [p for p in items if p["category"] == category]
@@ -1476,8 +1476,8 @@ mutants:
   op: ROR
   func: api_products
   line: 217
-  start: 8473
-  end: 8475
+  start: 8708
+  end: 8710
   original: '>='
   replacement: '>'
   context: items = [p for p in items if p["price"] >= min_price]
@@ -1509,8 +1509,8 @@ mutants:
   op: ROR
   func: api_products
   line: 219
-  start: 8565
-  end: 8567
+  start: 8937
+  end: 8939
   original: <=
   replacement: <
   context: items = [p for p in items if p["price"] <= max_price]
@@ -1542,8 +1542,8 @@ mutants:
   op: ROR
   func: api_products
   line: 220
-  start: 8591
-  end: 8593
+  start: 8963
+  end: 8965
   original: ==
   replacement: '!='
   context: 'if sort == "price_asc":'
@@ -1577,8 +1577,8 @@ mutants:
   op: ROR
   func: api_products
   line: 222
-  start: 8666
-  end: 8668
+  start: 9038
+  end: 9040
   original: ==
   replacement: '!='
   context: 'elif sort == "price_desc":'
@@ -1611,8 +1611,8 @@ mutants:
   op: ROR
   func: api_products
   line: 224
-  start: 8768
-  end: 8770
+  start: 9140
+  end: 9142
   original: ==
   replacement: '!='
   context: 'elif sort == "name":'
@@ -1644,8 +1644,8 @@ mutants:
   op: UOI
   func: api_product
   line: 232
-  start: 9004
-  end: 9008
+  start: 9376
+  end: 9380
   original: 'not '
   replacement: ''
   context: 'if not p:'
@@ -1681,8 +1681,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 251
-  start: 9577
-  end: 9578
+  start: 9949
+  end: 9950
   original: '>'
   replacement: '>='
   context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
@@ -1710,8 +1710,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 251
-  start: 9623
-  end: 9625
+  start: 9995
+  end: 9997
   original: '>='
   replacement: '>'
   context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
@@ -1743,8 +1743,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 252
-  start: 9670
-  end: 9672
+  start: 10042
+  end: 10044
   original: ==
   replacement: '!='
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1781,8 +1781,8 @@ mutants:
   op: CRP
   func: cart_view
   line: 252
-  start: 9673
-  end: 9674
+  start: 10045
+  end: 10046
   original: '0'
   replacement: '-1'
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1814,8 +1814,8 @@ mutants:
   op: CRP
   func: cart_view
   line: 252
-  start: 9673
-  end: 9674
+  start: 10045
+  end: 10046
   original: '0'
   replacement: '1'
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1847,8 +1847,8 @@ mutants:
   op: LCR
   func: cart_view
   line: 252
-  start: 9675
-  end: 9677
+  start: 10047
+  end: 10049
   original: or
   replacement: and
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1883,8 +1883,8 @@ mutants:
   op: AOR
   func: cart_view
   line: 253
-  start: 9792
-  end: 9793
+  start: 10164
+  end: 10165
   original: +
   replacement: '-'
   context: 'return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping, "total": subtotal + shipping}'
@@ -1916,8 +1916,8 @@ mutants:
   op: UOI
   func: api_cart_add
   line: 260
-  start: 9999
-  end: 10003
+  start: 10998
+  end: 11002
   original: 'not '
   replacement: ''
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -1970,8 +1970,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 260
-  start: 10012
-  end: 10014
+  start: 11011
+  end: 11013
   original: <=
   replacement: <
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2017,8 +2017,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 260
-  start: 10024
-  end: 10026
+  start: 11023
+  end: 11025
   original: <=
   replacement: <
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2052,8 +2052,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 260
-  start: 10027
-  end: 10029
+  start: 11026
+  end: 11028
   original: '10'
   replacement: '11'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2085,8 +2085,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 260
-  start: 10027
-  end: 10029
+  start: 11026
+  end: 11028
   original: '10'
   replacement: '9'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2120,8 +2120,8 @@ mutants:
   op: UOI
   func: api_cart_add
   line: 263
-  start: 10178
-  end: 10182
+  start: 11177
+  end: 11181
   original: 'not '
   replacement: ''
   context: 'if not p:'
@@ -2173,8 +2173,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 265
-  start: 10271
-  end: 10273
+  start: 11270
+  end: 11272
   original: ==
   replacement: '!='
   context: 'if p["stock"] == 0:'
@@ -2226,8 +2226,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 265
-  start: 10274
-  end: 10275
+  start: 11273
+  end: 11274
   original: '0'
   replacement: '-1'
   context: 'if p["stock"] == 0:'
@@ -2259,8 +2259,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 265
-  start: 10274
-  end: 10275
+  start: 11273
+  end: 11274
   original: '0'
   replacement: '1'
   context: 'if p["stock"] == 0:'
@@ -2292,8 +2292,8 @@ mutants:
   op: AOR
   func: api_cart_add
   line: 268
-  start: 10440
-  end: 10441
+  start: 11439
+  end: 11440
   original: +
   replacement: '-'
   context: new_qty = cart.get(body.product_id, 0) + body.qty
@@ -2335,8 +2335,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 269
-  start: 10466
-  end: 10467
+  start: 11726
+  end: 11727
   original: '>'
   replacement: '>='
   context: 'if new_qty > p["stock"]:'
@@ -2370,8 +2370,8 @@ mutants:
   op: UOI
   func: api_order
   line: 302
-  start: 11540
-  end: 11544
+  start: 13375
+  end: 13379
   original: 'not '
   replacement: ''
   context: 'if not cv["items"]:'
@@ -2422,8 +2422,8 @@ mutants:
   op: UOI
   func: api_order
   line: 307
-  start: 11734
-  end: 11738
+  start: 13569
+  end: 13573
   original: 'not '
   replacement: ''
   context: 'if not c:'
@@ -2457,8 +2457,8 @@ mutants:
   op: ROR
   func: api_order
   line: 309
-  start: 11846
-  end: 11847
+  start: 13681
+  end: 13682
   original: <
   replacement: <=
   context: 'if cv["subtotal"] < c["min_order"]:'
@@ -2486,8 +2486,8 @@ mutants:
   op: ROR
   func: api_order
   line: 316
-  start: 12194
-  end: 12195
+  start: 14029
+  end: 14030
   original: '>'
   replacement: '>='
   context: 'if line["qty"] > p["stock"]:'
@@ -2520,8 +2520,8 @@ mutants:
   op: ROR
   func: api_order
   line: 319
-  start: 12365
-  end: 12366
+  start: 14200
+  end: 14201
   original: <
   replacement: <=
   context: 'if fault("H08") and random.random() < 0.4:'
@@ -2549,8 +2549,8 @@ mutants:
   op: AOR
   func: api_order
   line: 324
-  start: 12588
-  end: 12589
+  start: 14627
+  end: 14628
   original: +
   replacement: '-'
   context: total = cv["subtotal"] + cv["shipping_fee"] - discount
@@ -2584,8 +2584,8 @@ mutants:
   op: AOR
   func: api_order
   line: 324
-  start: 12609
-  end: 12610
+  start: 14648
+  end: 14649
   original: '-'
   replacement: +
   context: total = cv["subtotal"] + cv["shipping_fee"] - discount
@@ -2618,8 +2618,8 @@ mutants:
   op: UOI
   func: get_order_for
   line: 338
-  start: 13168
-  end: 13172
+  start: 15384
+  end: 15388
   original: 'not '
   replacement: ''
   context: 'if not o:'
@@ -2654,8 +2654,8 @@ mutants:
   op: ROR
   func: get_order_for
   line: 340
-  start: 13263
-  end: 13265
+  start: 15479
+  end: 15481
   original: '!='
   replacement: ==
   context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
@@ -2693,8 +2693,8 @@ mutants:
   op: ROR
   func: get_order_for
   line: 340
-  start: 13288
-  end: 13290
+  start: 15504
+  end: 15506
   original: '!='
   replacement: ==
   context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
@@ -2727,8 +2727,8 @@ mutants:
   op: ROR
   func: api_admin_status
   line: 373
-  start: 14519
-  end: 14521
+  start: 16943
+  end: 16945
   original: '!='
   replacement: ==
   context: 'if u["role"] != "admin" and not fault("H02"):'
@@ -2764,8 +2764,8 @@ mutants:
   op: UOI
   func: api_admin_status
   line: 376
-  start: 14677
-  end: 14681
+  start: 17101
+  end: 17105
   original: 'not '
   replacement: ''
   context: 'if not o:'
@@ -2799,8 +2799,8 @@ mutants:
   op: LCR
   func: api_admin_status
   line: 378
-  start: 14814
-  end: 14816
+  start: 17544
+  end: 17546
   original: or
   replacement: and
   context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED":'
@@ -2832,8 +2832,8 @@ mutants:
   op: ROR
   func: api_admin_status
   line: 378
-  start: 14829
-  end: 14831
+  start: 17559
+  end: 17561
   original: ==
   replacement: '!='
   context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED":'
@@ -2866,8 +2866,8 @@ mutants:
   op: UOI
   func: api_estimate
   line: 388
-  start: 15158
-  end: 15162
+  start: 17888
+  end: 17892
   original: 'not '
   replacement: ''
   context: 'if not re.fullmatch(r"\d{5}", zip):'
@@ -2905,8 +2905,8 @@ mutants:
   op: ROR
   func: page_shop
   line: 427
-  start: 16728
-  end: 16730
+  start: 20459
+  end: 20461
   original: ==
   replacement: '!='
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -2938,8 +2938,8 @@ mutants:
   op: CRP
   func: page_shop
   line: 427
-  start: 16731
-  end: 16732
+  start: 20462
+  end: 20463
   original: '0'
   replacement: '-1'
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -2971,8 +2971,8 @@ mutants:
   op: CRP
   func: page_shop
   line: 427
-  start: 16731
-  end: 16732
+  start: 20462
+  end: 20463
   original: '0'
   replacement: '1'
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -3000,3 +3000,587 @@ mutants:
   observability: OBSERVED_BY_ORACLE
   ground_truth_source: 'oracle_run: scripted_baseline + oracle_supplement (작성자 계획)'
   family_split_conflict: false
+- id: H2-G01
+  op: RVR
+  func: api_order_cancel
+  line: 411
+  start: 16567
+  end: 16577
+  original: '"REFUNDED"'
+  replacement: '"PAID"'
+  context: o["payment"]["status"] = "REFUNDED"
+  split: holdout2
+  source: mutation
+  type: wrong_return_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-PAY-01
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o["payment"]["status"] = "REFUNDED" 에서 '"REFUNDED"'→'"PAID"'
+  defect_id: H2-G01
+  defect_family_id: LOC-api_order_cancel-L411
+  mutation_location: sut/app.py:411 (api_order_cancel)
+  mutation_operator: RVR
+  root_cause_type: wrong_return_value
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G02
+  op: ARG
+  func: api_order_get
+  line: 395
+  start: 15801
+  end: 15807
+  original: u, oid
+  replacement: oid, u
+  context: return order_view(get_order_for(u, oid))
+  split: holdout2
+  source: mutation
+  type: wrong_argument_order
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-ACL-02
+  severity: critical
+  area: access_control
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: return order_view(get_order_for(u, oid)) 에서 'u, oid'→'oid, u'
+  defect_id: H2-G02
+  defect_family_id: LOC-api_order_get-L395
+  mutation_location: sut/app.py:395 (api_order_get)
+  mutation_operator: ARG
+  root_cause_type: wrong_argument_order
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G04
+  op: RVR
+  func: api_order_cancel
+  line: 406
+  start: 16250
+  end: 16266
+  original: '"INVALID_STATUS"'
+  replacement: '"INVALID_TRANSITION"'
+  context: raise ApiError(409, "INVALID_STATUS", "배송이 시작된 주문은 취소할 수 없습니다.")
+  split: holdout2
+  source: mutation
+  type: wrong_return_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-STAT-02
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: raise ApiError(409, "INVALID_STATUS", "배송이 시작된 주문은 취소할 수 없습니다.") 에서 '"INVALID_STATUS"'→'"INVALID_TRANSITION"'
+  defect_id: H2-G04
+  defect_family_id: LOC-api_order_cancel-L406
+  mutation_location: sut/app.py:406 (api_order_cancel)
+  mutation_operator: RVR
+  root_cause_type: wrong_return_value
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G06
+  op: CRL
+  func: api_order
+  line: 351
+  start: 13847
+  end: 13850
+  original: '100'
+  replacement: '0'
+  context: discount = cv["subtotal"] * c["rate"] // 100
+  split: holdout2
+  source: mutation
+  type: wrong_constant
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-ORD-02
+  severity: high
+  area: calculation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: discount = cv["subtotal"] * c["rate"] // 100 에서 '100'→'0'
+  defect_id: H2-G06
+  defect_family_id: LOC-api_order-L351
+  mutation_location: sut/app.py:351 (api_order)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G07
+  op: VAR
+  func: api_products
+  line: 235
+  start: 9014
+  end: 9021
+  original: '"price"'
+  replacement: '"stock"'
+  context: 'items.sort(key=lambda p: p["price"])'
+  split: holdout2
+  source: mutation
+  type: wrong_variable
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'items.sort(key=lambda p: p["price"]) 에서 ''"price"''→''"stock"'''
+  defect_id: H2-G07
+  defect_family_id: LOC-api_products-L235
+  mutation_location: sut/app.py:235 (api_products)
+  mutation_operator: VAR
+  root_cause_type: wrong_variable
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G08
+  op: CRL
+  func: SESSION_TTL
+  line: 31
+  start: 814
+  end: 818
+  original: '1800'
+  replacement: '0'
+  context: SESSION_TTL = 1800
+  split: holdout2
+  source: mutation
+  type: boundary
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  area: session
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SESSION_TTL = 1800 에서 '1800'→'0'
+  defect_id: H2-G08
+  defect_family_id: LOC-SESSION_TTL-L31
+  mutation_location: sut/app.py:31 (SESSION_TTL)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G09
+  op: RVR
+  func: api_signup
+  line: 161
+  start: 5470
+  end: 5484
+  original: '"INVALID_NAME"'
+  replacement: '"INVALID_PASSWORD"'
+  context: raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.")
+  split: holdout2
+  source: mutation
+  type: wrong_return_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.") 에서 '"INVALID_NAME"'→'"INVALID_PASSWORD"'
+  defect_id: H2-G09
+  defect_family_id: LOC-api_signup-L161
+  mutation_location: sut/app.py:161 (api_signup)
+  mutation_operator: RVR
+  root_cause_type: wrong_return_value
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G13
+  op: SDL
+  func: api_login
+  line: 192
+  start: 7197
+  end: 7262
+  original: 'STATE["sessions"][token] = {"email": body.email, "issued": now()}'
+  replacement: pass
+  context: 'STATE["sessions"][token] = {"email": body.email, "issued": now()}'
+  split: holdout2
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-04
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'STATE["sessions"][token] = {"email": body.email, "issued": now()} 에서 ''STATE["sessions"][token] = {"email": body.email, "issued": now()}''→''pass'''
+  defect_id: H2-G13
+  defect_family_id: LOC-api_login-L192
+  mutation_location: sut/app.py:192 (api_login)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G14
+  op: ARG
+  func: api_order_cancel
+  line: 403
+  start: 16099
+  end: 16105
+  original: u, oid
+  replacement: oid, u
+  context: o = get_order_for(u, oid)
+  split: holdout2
+  source: mutation
+  type: wrong_argument_order
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-STAT-02
+  - REQ-PAY-01
+  severity: critical
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o = get_order_for(u, oid) 에서 'u, oid'→'oid, u'
+  defect_id: H2-G14
+  defect_family_id: LOC-api_order_cancel-L403
+  mutation_location: sut/app.py:403 (api_order_cancel)
+  mutation_operator: ARG
+  root_cause_type: wrong_argument_order
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G15
+  op: CRL
+  func: api_signup
+  line: 160
+  start: 5437
+  end: 5439
+  original: '20'
+  replacement: '0'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: holdout2
+  source: mutation
+  type: boundary
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''0'''
+  defect_id: H2-G15
+  defect_family_id: LOC-api_signup-L160
+  mutation_location: sut/app.py:160 (api_signup)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G16
+  op: ARG
+  func: api_cart_add
+  line: 293
+  start: 11383
+  end: 11394
+  original: u["id"], {}
+  replacement: '{}, u["id"]'
+  context: cart = STATE["carts"].setdefault(u["id"], {})
+  split: holdout2
+  source: mutation
+  type: wrong_argument_order
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: cart = STATE["carts"].setdefault(u["id"], {}) 에서 'u["id"], {}'→'{}, u["id"]'
+  defect_id: H2-G16
+  defect_family_id: LOC-api_cart_add-L293
+  mutation_location: sut/app.py:293 (api_cart_add)
+  mutation_operator: ARG
+  root_cause_type: wrong_argument_order
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G18
+  op: CRL
+  func: SESSION_TTL
+  line: 31
+  start: 814
+  end: 818
+  original: '1800'
+  replacement: '18000'
+  context: SESSION_TTL = 1800
+  split: holdout2
+  source: mutation
+  type: boundary
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  area: session
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SESSION_TTL = 1800 에서 '1800'→'18000'
+  defect_id: H2-G18
+  defect_family_id: LOC-SESSION_TTL-L31
+  mutation_location: sut/app.py:31 (SESSION_TTL)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G19
+  op: RVR
+  func: api_signup
+  line: 169
+  start: 6216
+  end: 6229
+  original: '"EMAIL_TAKEN"'
+  replacement: '"INSUFFICIENT_STOCK"'
+  context: raise ApiError(409, "EMAIL_TAKEN", "이미 가입된 이메일입니다.")
+  split: holdout2
+  source: mutation
+  type: wrong_return_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: raise ApiError(409, "EMAIL_TAKEN", "이미 가입된 이메일입니다.") 에서 '"EMAIL_TAKEN"'→'"INSUFFICIENT_STOCK"'
+  defect_id: H2-G19
+  defect_family_id: LOC-api_signup-L169
+  mutation_location: sut/app.py:169 (api_signup)
+  mutation_operator: RVR
+  root_cause_type: wrong_return_value
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G21
+  op: SDL
+  func: api_order
+  line: 368
+  start: 14663
+  end: 14985
+  original: "STATE[\"orders\"][oid] = {\n        \"id\": oid, \"user_id\": u[\"id\"], \"status\": \"PAID\", \"items\": cv[\"items\"], \"subtotal\": cv[\"subtotal\"],\n        \"shipping_fee\": cv[\"shipping_fee\"\
+    ], \"discount\": discount, \"total\": total, \"refund_amount\": 0,\n        \"payment\": {\"method\": \"MOCK_CARD\", \"status\": \"APPROVED\", \"amount\": total},\n    }"
+  replacement: pass
+  context: STATE["orders"][oid] = {
+  split: holdout2
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-ORD-01
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'STATE["orders"][oid] = { 에서 ''STATE["orders"][oid] = {\n        "id": oid, "user_id": u["id"], "status": "PAID", "items": cv["items"], "subtotal": cv["subtotal"],\n        "shipping_fee": cv["shipping_fee"],
+    "discount": discount, "total": total, "refund_amount": 0,\n        "payment": {"method": "MOCK_CARD", "status": "APPROVED", "amount": total},\n    }''→''pass'''
+  defect_id: H2-G21
+  defect_family_id: LOC-api_order-L368
+  mutation_location: sut/app.py:368 (api_order)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G22
+  op: CRL
+  func: api_cart_add
+  line: 286
+  start: 11026
+  end: 11028
+  original: '10'
+  replacement: '100'
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: holdout2
+  source: mutation
+  type: boundary
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''100'''
+  defect_id: H2-G22
+  defect_family_id: LOC-api_cart_add-L286
+  mutation_location: sut/app.py:286 (api_cart_add)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G23
+  op: CRL
+  func: SHIP_FEE
+  line: 34
+  start: 867
+  end: 871
+  original: '3000'
+  replacement: '0'
+  context: SHIP_FEE = 3000
+  split: holdout2
+  source: mutation
+  type: wrong_constant
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: SHIP_FEE = 3000 에서 '3000'→'0'
+  defect_id: H2-G23
+  defect_family_id: LOC-SHIP_FEE-L34
+  mutation_location: sut/app.py:34 (SHIP_FEE)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G24
+  op: VAR
+  func: api_cart_add
+  line: 291
+  start: 11261
+  end: 11268
+  original: '"stock"'
+  replacement: '"price"'
+  context: 'if p["stock"] == 0:'
+  split: holdout2
+  source: mutation
+  type: wrong_variable
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-02
+  severity: medium
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if p["stock"] == 0: 에서 ''"stock"''→''"price"'''
+  defect_id: H2-G24
+  defect_family_id: LOC-api_cart_add-L291
+  mutation_location: sut/app.py:291 (api_cart_add)
+  mutation_operator: VAR
+  root_cause_type: wrong_variable
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G25
+  op: ARG
+  func: cart_view
+  line: 260
+  start: 9671
+  end: 9678
+  original: uid, {}
+  replacement: '{}, uid'
+  context: 'for pid, qty in STATE["carts"].get(uid, {}).items():'
+  split: holdout2
+  source: mutation
+  type: wrong_argument_order
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'for pid, qty in STATE["carts"].get(uid, {}).items(): 에서 ''uid, {}''→''{}, uid'''
+  defect_id: H2-G25
+  defect_family_id: LOC-cart_view-L260
+  mutation_location: sut/app.py:260 (cart_view)
+  mutation_operator: ARG
+  root_cause_type: wrong_argument_order
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G26
+  op: SDL
+  func: api_cart_add
+  line: 302
+  start: 11824
+  end: 11855
+  original: cart[body.product_id] = new_qty
+  replacement: pass
+  context: cart[body.product_id] = new_qty
+  split: holdout2
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-01
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: cart[body.product_id] = new_qty 에서 'cart[body.product_id] = new_qty'→'pass'
+  defect_id: H2-G26
+  defect_family_id: LOC-api_cart_add-L302
+  mutation_location: sut/app.py:302 (api_cart_add)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL
+- id: H2-G27
+  op: SDL
+  func: api_order_cancel
+  line: 407
+  start: 16333
+  end: 16357
+  original: o["status"] = "CANCELED"
+  replacement: pass
+  context: o["status"] = "CANCELED"
+  split: holdout2
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-PAY-01
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o["status"] = "CANCELED" 에서 'o["status"] = "CANCELED"'→'pass'
+  defect_id: H2-G27
+  defect_family_id: LOC-api_order_cancel-L407
+  mutation_location: sut/app.py:407 (api_order_cancel)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout2-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py), clean 3/3 PASS + 변형 3/3 FAIL

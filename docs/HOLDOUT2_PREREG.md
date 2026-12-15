@@ -103,3 +103,12 @@
 - v1 실행 기록 (2026-12-15): 일반 테스트 생성 Gemini 1회 86.6원(누적 677.1원), 52개·거부 0·건너뜀 1(REQ-UX-01 기준 불명확). clean 3회 52/52 PASS, 규칙 중복 0 → TC-GEN-01~40 채택(`plans/generated/generic_set1.json`). 경계성 잔존: 엄격 0개 / 느슨 1개(TC-GEN-26 이 qty=1 사용 — 일반 주문 수량이지 경계 검증 목적은 아님). 가격 필터 10,000~20,000(TC-GEN-12)은 그 가격 상품이 없어 경계 아님.
 - 위임 유형 v2 정책(`config/qadf.yaml` delegation_v2, `docs/DELEGATION_V2.md`)을 holdout2 결함 생성 전에 고정. holdout2 보고서에 함께 산출하되 결과를 보고 정책을 바꾸지 않는다.
 - 위임 유형 v2.1(위험 등급별 미탐 상한·위임 후보·방식 구분·독립 결함군 표본) 을 holdout2 결함 생성 전에 고정. holdout2 결과를 보고 바꾸지 않는다.
+- 결함 생성 기록 (2026-12-15, 어떤 계획도 holdout2 로 실행하기 전):
+  - **I**: GPT 임시 채팅 25개(본 20 + 예비 5) 원문 `datasets/ground_truth/holdout2_independent_raw.md`. §3-1 #3 운영 정의(도달 가능한 모든 요청에서 응답이 기존 결함과 같음)로 본 7개·예비 2개가 기존 결함과 동일 → 제외, 예비 3개 대체 → **16개**(§3-2: 추가 요청 없이 진행). 판정·해석 `holdout2_interpretation.md`(3964978, 구현 전 커밋).
+  - SUT 에 `fault("H2-Bxx")` 스위치 삽입만(71줄 추가, 삭제 0). 기존 변형 80개·릴리스 13개 구성요소 오프셋은 삽입 위치 기준으로 이동하고 원문 일치 검증. SUT sha `8cb7201670d0f024` 로 고정.
+  - 구현 메모: difflib 기반 `rebase_offsets` 가 동일 줄 반복 구간에서 R2 를 '삽입 구간 안'으로 오판 → 삽입 위치를 직접 아는 방식으로 재계산(결과 원문 일치 검증).
+  - **I Oracle**: 16/16 clean 3/3 PASS + 결함 3/3 FAIL. H2-B20 Oracle 은 첫 작성 때 '치즈 200g (품절)' 연속 문자열을 가정해 clean 에서 실패(화면은 '치즈 200g - 7,000원 (품절)') → Oracle 작성 오류라 치즈 항목 안의 (품절) 확인으로 수정 후 채택(계획 실행 전).
+  - **G**: 고정 SUT 에서 후보 110개, 시드 순서 + §3-1 #1(결함 스위치 코드, 삽입 코드 포함)·#3·#4(H2-B08 과 같은 SDL 1개) + 연산자 상한 6. 시드 순서 27번째까지 검토해 **20개 채택**, 7개는 Oracle 불가(§3-1 #2: 바뀌는 응답 요소가 명세에 없음 — `oracles_g.py` NO_ORACLE 에 사유). 연산자 CRL 6·RVR 4·ARG 4·SDL 4·VAR 2.
+  - 라벨(requirement_ids·severity·boundary)은 Oracle 실행 전 `oracles_g.py` LABELS / interpretation §4 로 고정. G severity = 요구사항 impact 최댓값(기존 변형과 같은 규칙). 경계: G 4개·I 5개 = 9/36.
+  - 비교 계획: `plans/holdout2/{v}+rules.json`·`{v}+generic.json` (rule_boundary.json sha256 ff00bfe2…, generic_set1.json 0ef8e5bc…).
+  - **dev 재현 확인**: 삽입 후 gemini_v2a 계획 dev 전체(수작업+변형 63 + clean) × 3회 재실행 → 이전 run 과 (변형, 테스트) 다수결 상태 2,048/2,048 동일(차이 0). SUT 고정.

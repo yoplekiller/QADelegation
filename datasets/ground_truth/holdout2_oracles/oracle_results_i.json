@@ -1,0 +1,546 @@
+[
+ {
+  "id": "H2-B03",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B04",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: []"
+   ],
+   [
+    false,
+    "AssertionError: []"
+   ],
+   [
+    false,
+    "AssertionError: []"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B05",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {1, 2, 7}"
+   ],
+   [
+    false,
+    "AssertionError: {1, 2, 7}"
+   ],
+   [
+    false,
+    "AssertionError: {1, 2, 7}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B06",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B08",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B10",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B12",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"SHIPPING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"SHIPPING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"SHIPPING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B14",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'CANCELED', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'to"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'CANCELED', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'to"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'CANCELED', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'to"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B16",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B17",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: 3.012569499958772"
+   ],
+   [
+    false,
+    "AssertionError: 3.0161510999896564"
+   ],
+   [
+    false,
+    "AssertionError: 3.0057615999830887"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B18",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INTERNAL_ERROR\",\"message\":\"서버 오류\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INTERNAL_ERROR\",\"message\":\"서버 오류\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INTERNAL_ERROR\",\"message\":\"서버 오류\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B19",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B20",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: 치즈 200g - 7,000원<br><small>품절 상품</small>"
+   ],
+   [
+    false,
+    "AssertionError: 치즈 200g - 7,000원<br><small>품절 상품</small>"
+   ],
+   [
+    false,
+    "AssertionError: 치즈 200g - 7,000원<br><small>품절 상품</small>"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B23",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":11,\"line_total\":99000}],\"subtotal\":99000,\"shipping_fee\":0,\"total\":99000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":11,\"line_total\":99000}],\"subtotal\":99000,\"shipping_fee\":0,\"total\":99000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":11,\"line_total\":99000}],\"subtotal\":99000,\"shipping_fee\":0,\"total\":99000}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B24",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"discount\":0,\"total\":0,\"refund_amount\":0,\"payment\":{\"method\":\"MOCK_CARD\",\"status\":\"APPROVED\",\"amount\":0}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"discount\":0,\"total\":0,\"refund_amount\":0,\"payment\":{\"method\":\"MOCK_CARD\",\"status\":\"APPROVED\",\"amount\":0}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"discount\":0,\"total\":0,\"refund_amount\":0,\"payment\":{\"method\":\"MOCK_CARD\",\"status\":\"APPROVED\",\"amount\":0}}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H2-B25",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: webkit"
+   ],
+   [
+    false,
+    "AssertionError: webkit"
+   ],
+   [
+    false,
+    "AssertionError: webkit"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ }
+]

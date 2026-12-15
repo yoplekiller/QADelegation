@@ -1,0 +1,1094 @@
+[
+ {
+  "seq": 1,
+  "cand": {
+   "op": "RVR",
+   "func": "api_order_cancel",
+   "line": 411,
+   "start": 16567,
+   "end": 16577,
+   "original": "\"REFUNDED\"",
+   "replacement": "\"PAID\"",
+   "context": "o[\"payment\"][\"status\"] = \"REFUNDED\"",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G01",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+    ],
+    [
+     false,
+     "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+    ],
+    [
+     false,
+     "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 2,
+  "cand": {
+   "op": "ARG",
+   "func": "api_order_get",
+   "line": 395,
+   "start": 15801,
+   "end": 15807,
+   "original": "u, oid",
+   "replacement": "oid, u",
+   "context": "return order_view(get_order_for(u, oid))",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G02",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 3,
+  "cand": {
+   "op": "RVR",
+   "func": "current_user",
+   "line": 100,
+   "start": 3697,
+   "end": 3711,
+   "original": "\"UNAUTHORIZED\"",
+   "replacement": "\"ACCOUNT_LOCKED\"",
+   "context": "raise ApiError(401, \"UNAUTHORIZED\", \"로그인이 필요합니다.\")",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 로그인 안 한 요청의 오류 코드(REQ-ACL-03 은 401 만 규정) — 401 유지"
+ },
+ {
+  "seq": 4,
+  "cand": {
+   "op": "RVR",
+   "func": "api_order_cancel",
+   "line": 406,
+   "start": 16250,
+   "end": 16266,
+   "original": "\"INVALID_STATUS\"",
+   "replacement": "\"INVALID_TRANSITION\"",
+   "context": "raise ApiError(409, \"INVALID_STATUS\", \"배송이 시작된 주문은 취소할 수 없습니다.\")",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G04",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_TRANSITION\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_TRANSITION\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_TRANSITION\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 5,
+  "cand": {
+   "op": "SDL",
+   "func": "current_user",
+   "line": 108,
+   "start": 4052,
+   "end": 4086,
+   "original": "STATE[\"sessions\"].pop(token, None)",
+   "replacement": "pass",
+   "context": "STATE[\"sessions\"].pop(token, None)",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 만료 세션 삭제 생략 — 이후에도 계속 401 SESSION_EXPIRED, 관측 차이 없음"
+ },
+ {
+  "seq": 6,
+  "cand": {
+   "op": "CRL",
+   "func": "api_order",
+   "line": 351,
+   "start": 13847,
+   "end": 13850,
+   "original": "100",
+   "replacement": "0",
+   "context": "discount = cv[\"subtotal\"] * c[\"rate\"] // 100",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G06",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 7,
+  "cand": {
+   "op": "VAR",
+   "func": "api_products",
+   "line": 235,
+   "start": 9014,
+   "end": 9021,
+   "original": "\"price\"",
+   "replacement": "\"stock\"",
+   "context": "items.sort(key=lambda p: p[\"price\"])",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G07",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: [7000, 32000, 21000, 15000, 4500, 12000, 9000, 2800]"
+    ],
+    [
+     false,
+     "AssertionError: [7000, 32000, 21000, 15000, 4500, 12000, 9000, 2800]"
+    ],
+    [
+     false,
+     "AssertionError: [7000, 32000, 21000, 15000, 4500, 12000, 9000, 2800]"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 8,
+  "cand": {
+   "op": "CRL",
+   "func": "SESSION_TTL",
+   "line": 31,
+   "start": 814,
+   "end": 818,
+   "original": "1800",
+   "replacement": "0",
+   "context": "SESSION_TTL = 1800",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G08",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 9,
+  "cand": {
+   "op": "RVR",
+   "func": "api_signup",
+   "line": 161,
+   "start": 5470,
+   "end": 5484,
+   "original": "\"INVALID_NAME\"",
+   "replacement": "\"INVALID_PASSWORD\"",
+   "context": "raise ApiError(422, \"INVALID_NAME\", \"이름은 1~20자여야 합니다.\")",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G09",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_PASSWORD\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_PASSWORD\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_PASSWORD\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 10,
+  "cand": {
+   "op": "VAR",
+   "func": "api_me",
+   "line": 207,
+   "start": 7741,
+   "end": 7748,
+   "original": "\"email\"",
+   "replacement": "\"name\"",
+   "context": "return {\"id\": u[\"id\"], \"email\": u[\"email\"], \"name\": u[\"name\"], \"role\": u[\"role\"]}",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 /api/me 응답 — 요구사항에 없음"
+ },
+ {
+  "seq": 11,
+  "cand": {
+   "op": "VAR",
+   "func": "cart_view",
+   "line": 262,
+   "start": 9795,
+   "end": 9802,
+   "original": "\"price\"",
+   "replacement": "\"stock\"",
+   "context": "lines.append({\"product_id\": pid, \"name\": p[\"name\"], \"price\": p[\"price\"], \"qty\": qty,",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 장바구니 줄의 price 필드 — 명세는 subtotal 만 규정(line_total 정상이라 subtotal 정상)"
+ },
+ {
+  "seq": 12,
+  "cand": {
+   "op": "VAR",
+   "func": "api_order",
+   "line": 356,
+   "start": 14033,
+   "end": 14040,
+   "original": "\"stock\"",
+   "replacement": "\"price\"",
+   "context": "if line[\"qty\"] > p[\"stock\"]:",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 주문 시점 재고 재확인 — 장바구니 재고 초과 후 주문 동작이 명세에 없음"
+ },
+ {
+  "seq": 13,
+  "cand": {
+   "op": "SDL",
+   "func": "api_login",
+   "line": 192,
+   "start": 7197,
+   "end": 7262,
+   "original": "STATE[\"sessions\"][token] = {\"email\": body.email, \"issued\": now()}",
+   "replacement": "pass",
+   "context": "STATE[\"sessions\"][token] = {\"email\": body.email, \"issued\": now()}",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G13",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 14,
+  "cand": {
+   "op": "ARG",
+   "func": "api_order_cancel",
+   "line": 403,
+   "start": 16099,
+   "end": 16105,
+   "original": "u, oid",
+   "replacement": "oid, u",
+   "context": "o = get_order_for(u, oid)",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G14",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 15,
+  "cand": {
+   "op": "CRL",
+   "func": "api_signup",
+   "line": 160,
+   "start": 5437,
+   "end": 5439,
+   "original": "20",
+   "replacement": "0",
+   "context": "if not (1 <= len(body.name.strip()) <= 20):",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G15",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 16,
+  "cand": {
+   "op": "ARG",
+   "func": "api_cart_add",
+   "line": 293,
+   "start": 11383,
+   "end": 11394,
+   "original": "u[\"id\"], {}",
+   "replacement": "{}, u[\"id\"]",
+   "context": "cart = STATE[\"carts\"].setdefault(u[\"id\"], {})",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G16",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 17,
+  "cand": {
+   "op": "RVR",
+   "func": "api_product",
+   "line": 247,
+   "start": 9411,
+   "end": 9422,
+   "original": "\"NOT_FOUND\"",
+   "replacement": "\"SESSION_EXPIRED\"",
+   "context": "raise ApiError(404, \"NOT_FOUND\", \"상품이 없습니다.\")",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 상품 상세 404 오류 코드 — 요구사항에 없음"
+ },
+ {
+  "seq": 18,
+  "cand": {
+   "op": "CRL",
+   "func": "SESSION_TTL",
+   "line": 31,
+   "start": 814,
+   "end": 818,
+   "original": "1800",
+   "replacement": "18000",
+   "context": "SESSION_TTL = 1800",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G18",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+    ],
+    [
+     false,
+     "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+    ],
+    [
+     false,
+     "AssertionError: {\"items\":[],\"subtotal\":0,\"shipping_fee\":0,\"total\":0}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 19,
+  "cand": {
+   "op": "RVR",
+   "func": "api_signup",
+   "line": 169,
+   "start": 6216,
+   "end": 6229,
+   "original": "\"EMAIL_TAKEN\"",
+   "replacement": "\"INSUFFICIENT_STOCK\"",
+   "context": "raise ApiError(409, \"EMAIL_TAKEN\", \"이미 가입된 이메일입니다.\")",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G19",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"이미 가입된 이메일입니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"이미 가입된 이메일입니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"이미 가입된 이메일입니다.\"}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 20,
+  "cand": {
+   "op": "VAR",
+   "func": "api_login",
+   "line": 193,
+   "start": 7325,
+   "end": 7331,
+   "original": "\"name\"",
+   "replacement": "\"email\"",
+   "context": "return {\"token\": token, \"user\": {\"id\": u[\"id\"], \"name\": u[\"name\"], \"role\": u[\"role\"]}}",
+   "skip": null
+  },
+  "decision": "excluded",
+  "reason": "§3-1#2 로그인 응답의 user 필드 — 명세는 token 만 규정"
+ },
+ {
+  "seq": 21,
+  "cand": {
+   "op": "SDL",
+   "func": "api_order",
+   "line": 368,
+   "start": 14663,
+   "end": 14985,
+   "original": "STATE[\"orders\"][oid] = {\n        \"id\": oid, \"user_id\": u[\"id\"], \"status\": \"PAID\", \"items\": cv[\"items\"], \"subtotal\": cv[\"subtotal\"],\n        \"shipping_fee\": cv[\"shipping_fee\"], \"discount\": discount, \"total\": total, \"refund_amount\": 0,\n        \"payment\": {\"method\": \"MOCK_CARD\", \"status\": \"APPROVED\", \"amount\": total},\n    }",
+   "replacement": "pass",
+   "context": "STATE[\"orders\"][oid] = {",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G21",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 22,
+  "cand": {
+   "op": "CRL",
+   "func": "api_cart_add",
+   "line": 286,
+   "start": 11026,
+   "end": 11028,
+   "original": "10",
+   "replacement": "100",
+   "context": "if not (min_qty <= body.qty <= 10):",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G22",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"items\":[{\"product_id\":5,\"name\":\"우유 1L\",\"price\":2800,\"qty\":11,\"line_total\":30800}],\"subtotal\":30800,\"shipping_fee\":0,\"total\":30800}"
+    ],
+    [
+     false,
+     "AssertionError: {\"items\":[{\"product_id\":5,\"name\":\"우유 1L\",\"price\":2800,\"qty\":11,\"line_total\":30800}],\"subtotal\":30800,\"shipping_fee\":0,\"total\":30800}"
+    ],
+    [
+     false,
+     "AssertionError: {\"items\":[{\"product_id\":5,\"name\":\"우유 1L\",\"price\":2800,\"qty\":11,\"line_total\":30800}],\"subtotal\":30800,\"shipping_fee\":0,\"total\":30800}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 23,
+  "cand": {
+   "op": "CRL",
+   "func": "SHIP_FEE",
+   "line": 34,
+   "start": 867,
+   "end": 871,
+   "original": "3000",
+   "replacement": "0",
+   "context": "SHIP_FEE = 3000",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G23",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 0, 'total': 9000}"
+    ],
+    [
+     false,
+     "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 0, 'total': 9000}"
+    ],
+    [
+     false,
+     "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 0, 'total': 9000}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 24,
+  "cand": {
+   "op": "VAR",
+   "func": "api_cart_add",
+   "line": 291,
+   "start": 11261,
+   "end": 11268,
+   "original": "\"stock\"",
+   "replacement": "\"price\"",
+   "context": "if p[\"stock\"] == 0:",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G24",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"재고가 부족합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"재고가 부족합니다.\"}"
+    ],
+    [
+     false,
+     "AssertionError: {\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"재고가 부족합니다.\"}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 25,
+  "cand": {
+   "op": "ARG",
+   "func": "cart_view",
+   "line": 260,
+   "start": 9671,
+   "end": 9678,
+   "original": "uid, {}",
+   "replacement": "{}, uid",
+   "context": "for pid, qty in STATE[\"carts\"].get(uid, {}).items():",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G25",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ],
+    [
+     false,
+     "AssertionError: Internal Server Error"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 26,
+  "cand": {
+   "op": "SDL",
+   "func": "api_cart_add",
+   "line": 302,
+   "start": 11824,
+   "end": 11855,
+   "original": "cart[body.product_id] = new_qty",
+   "replacement": "pass",
+   "context": "cart[body.product_id] = new_qty",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G26",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: {'items': [], 'subtotal': 0, 'shipping_fee': 0, 'total': 0}"
+    ],
+    [
+     false,
+     "AssertionError: {'items': [], 'subtotal': 0, 'shipping_fee': 0, 'total': 0}"
+    ],
+    [
+     false,
+     "AssertionError: {'items': [], 'subtotal': 0, 'shipping_fee': 0, 'total': 0}"
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ },
+ {
+  "seq": 27,
+  "cand": {
+   "op": "SDL",
+   "func": "api_order_cancel",
+   "line": 407,
+   "start": 16333,
+   "end": 16357,
+   "original": "o[\"status\"] = \"CANCELED\"",
+   "replacement": "pass",
+   "context": "o[\"status\"] = \"CANCELED\"",
+   "skip": null
+  },
+  "oracle": {
+   "id": "G27",
+   "clean": [
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ],
+    [
+     true,
+     ""
+    ]
+   ],
+   "fault": [
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ],
+    [
+     false,
+     "AssertionError: "
+    ]
+   ],
+   "clean_pass": 3,
+   "fault_fail": 3,
+   "observed": true
+  },
+  "decision": "adopted"
+ }
+]

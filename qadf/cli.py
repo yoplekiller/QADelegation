@@ -562,7 +562,7 @@ def main(argv=None):
 
     s = sub.add_parser("run", help="계획을 clean + 결함 변형에 실행")
     s.add_argument("--plan", required=True)
-    s.add_argument("--split", default="dev", choices=["dev", "holdout", "datadep", "all"])
+    s.add_argument("--split", default="dev", choices=["dev", "holdout", "datadep", "holdout2", "all"])
     s.add_argument("--repeats", type=int, default=3)
     s.add_argument("--judge", default="none", choices=["none", "mock", "gemini"])
     s.add_argument("--model")
