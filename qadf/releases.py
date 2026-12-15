@@ -11,6 +11,12 @@
 - 거짓 회귀: 이전 버전 PASS → 릴리스 FAIL 인데 어떤 regression 의 요구사항과도 무관한 테스트
 - BLOCKED 증가: 이전 PASS → 릴리스 BLOCKED/INCONCLUSIVE
 - 수정 확인: 이전 버전엔 있었고 이번에 빠진(수정된) regression 의 관련 테스트가 FAIL → PASS 로 돌아왔는지
+
+배포 게이트(개선 2 — 요구사항 연결과 무관한 신호까지 판정에 반영)
+- 기준 빌드 = clean(마지막으로 검증된 정상 빌드). clean PASS 테스트가 릴리스에서 FAIL 또는 실행 안 됨(BLOCKED 등)이면 '보류'.
+- '판정 불가 요구사항': clean 에서 PASS 테스트가 있었는데 릴리스에선 연결 테스트가 하나도 PASS/FAIL 판정을 못 낸 요구사항.
+  이 요구사항은 '회귀 없음'이라고 말할 수 없다(가림 위험).
+- 게이트 정답(평가자 전용): regression 이 하나라도 들어 있으면 '보류'가 맞다. 리팩터링만이면 '통과'가 맞다.
 """
 
 from __future__ import annotations
@@ -97,6 +103,9 @@ def _rows(run_dir: Path) -> list[dict]:
     return rows
 
 
+NO_VERDICT = ("BLOCKED", "INCONCLUSIVE", "NOT_RUN")
+
+
 def evaluate(run_dir: Path, alone_report: Path | None = None) -> dict:
     rels = {r["id"]: r for r in load_releases()}
     rows = _rows(run_dir)
@@ -147,7 +156,29 @@ def evaluate(run_dir: Path, alone_report: Path | None = None) -> dict:
                 fixes.append({"id": g["id"], "failing_before": was, "pass_after": back,
                               "fix_verified": bool(was) and len(back) == len(was),
                               "note": "이전 버전에서 못 잡은 결함이면 수정 확인 불가" if not was else ""})
+        # 배포 게이트 — clean 대비 모든 신호
+        gate_fail = [t for t in tests if maj("clean", t) == "PASS" and maj(rid, t) == "FAIL"]
+        gate_block = [t for t in tests if maj("clean", t) == "PASS" and maj(rid, t) in NO_VERDICT]
+        req_tests = defaultdict(list)
+        for t in tests:
+            for q in treqs[t]:
+                req_tests[q].append(t)
+        unjudged = sorted(q for q, ts in req_tests.items()
+                          if any(maj("clean", t) == "PASS" for t in ts)
+                          and not any(maj(rid, t) in ("PASS", "FAIL") for t in ts))
+        hidden = sorted(g["id"] for g in rel["regressions"] if not detected(rid, g["requirement_ids"])
+                        and set(g["requirement_ids"]) & set(unjudged))
+        reasons = []
+        if gate_fail:
+            reasons.append(f"정상 빌드 대비 새 FAIL {len(gate_fail)}개")
+        if gate_block:
+            reasons.append(f"정상 빌드 대비 실행 안 됨 {len(gate_block)}개")
+        gate = "보류" if reasons else "통과"
+        expected = "보류" if rel["regressions"] else "통과"
         out.append({"release": rid, "title": rel["title"], "prev": prev, "refactors": rel["refactors"],
+                    "gate": {"verdict": gate, "expected": expected, "correct": gate == expected, "reasons": reasons,
+                             "fail_tests": gate_fail, "no_verdict_tests": gate_block,
+                             "unjudged_requirements": unjudged, "missed_but_flagged_unjudged": hidden},
                     "regressions": regs, "regressions_detected": f"{sum(r['detected_in_release'] for r in regs)}/{len(regs)}",
                     "masked": [r["id"] for r in regs if r["masked"]],
                     "new_fail_tests": new_fail, "false_regression_tests": false_reg, "new_blocked_tests": new_block,
@@ -164,5 +195,13 @@ def render(res: dict) -> str:
         fx = "; ".join(f"{f['id']} {'확인' if f['fix_verified'] else '미확인'}" for f in r["fix_checks"]) or "-"
         L.append(f"| {r['release']} | {r['title']} | {r['prev']} | {r['regressions_detected']} | {', '.join(r['masked']) or '-'} | "
                  f"{len(r['false_regression_tests'])} | {len(r['new_blocked_tests'])} | {fx} |")
+    L += ["\n### 배포 게이트 (정상 빌드 대비 새 FAIL·실행 안 됨이 하나라도 있으면 보류)\n",
+          "| 릴리스 | 게이트 | 정답 | 맞음 | 사유 | 판정 불가 요구사항 | 엄격 기준 미탐 중 판정 불가 표시됨 |",
+          "|---|---|---|---|---|---|---|"]
+    for r in res["releases"]:
+        g = r["gate"]
+        L.append(f"| {r['release']} | {g['verdict']} | {g['expected']} | {'O' if g['correct'] else 'X'} | "
+                 f"{'; '.join(g['reasons']) or '-'} | {', '.join(g['unjudged_requirements']) or '-'} | "
+                 f"{', '.join(g['missed_but_flagged_unjudged']) or '-'} |")
     L.append(f"\n> {res['note']}")
     return "\n".join(L)

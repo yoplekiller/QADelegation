@@ -13,6 +13,16 @@
     "R2",
     "R3"
    ],
+   "gate": {
+    "verdict": "통과",
+    "expected": "통과",
+    "correct": true,
+    "reasons": [],
+    "fail_tests": [],
+    "no_verdict_tests": [],
+    "unjudged_requirements": [],
+    "missed_but_flagged_unjudged": []
+   },
    "regressions": [],
    "regressions_detected": "0/0",
    "masked": [],
@@ -26,6 +36,21 @@
    "title": "회귀 2개(비밀번호 최대 길이 + 주문 총액 계산)",
    "prev": "clean",
    "refactors": [],
+   "gate": {
+    "verdict": "보류",
+    "expected": "보류",
+    "correct": true,
+    "reasons": [
+     "정상 빌드 대비 새 FAIL 2개"
+    ],
+    "fail_tests": [
+     "TC-AUTH-02",
+     "TC-ORD-02"
+    ],
+    "no_verdict_tests": [],
+    "unjudged_requirements": [],
+    "missed_but_flagged_unjudged": []
+   },
    "regressions": [
     {
      "id": "M022",
@@ -63,6 +88,54 @@
    "title": "회귀 3개(로그인 실패 + 검색 가격 필터 + 상태 전이)",
    "prev": "clean",
    "refactors": [],
+   "gate": {
+    "verdict": "보류",
+    "expected": "보류",
+    "correct": true,
+    "reasons": [
+     "정상 빌드 대비 새 FAIL 2개",
+     "정상 빌드 대비 실행 안 됨 14개"
+    ],
+    "fail_tests": [
+     "TC-AUTH-04",
+     "TC-SRCH-02"
+    ],
+    "no_verdict_tests": [
+     "TC-ACL-01",
+     "TC-ACL-02",
+     "TC-CART-01",
+     "TC-CART-02",
+     "TC-CART-03",
+     "TC-ORD-01",
+     "TC-ORD-02",
+     "TC-ORD-03",
+     "TC-ORD-05",
+     "TC-PAY-01",
+     "TC-SESS-01",
+     "TC-SESS-02",
+     "TC-STAT-01",
+     "TC-STAT-02"
+    ],
+    "unjudged_requirements": [
+     "REQ-ACL-01",
+     "REQ-ACL-02",
+     "REQ-CART-01",
+     "REQ-CART-02",
+     "REQ-CART-03",
+     "REQ-ORD-01",
+     "REQ-ORD-02",
+     "REQ-ORD-03",
+     "REQ-ORD-05",
+     "REQ-PAY-01",
+     "REQ-SESS-01",
+     "REQ-SESS-02",
+     "REQ-STAT-01",
+     "REQ-STAT-02"
+    ],
+    "missed_but_flagged_unjudged": [
+     "M076"
+    ]
+   },
    "regressions": [
     {
      "id": "M031",
@@ -125,6 +198,20 @@
    "title": "E2 에서 비밀번호 결함만 수정(총액 결함은 남음)",
    "prev": "E2",
    "refactors": [],
+   "gate": {
+    "verdict": "보류",
+    "expected": "보류",
+    "correct": true,
+    "reasons": [
+     "정상 빌드 대비 새 FAIL 1개"
+    ],
+    "fail_tests": [
+     "TC-ORD-02"
+    ],
+    "no_verdict_tests": [],
+    "unjudged_requirements": [],
+    "missed_but_flagged_unjudged": []
+   },
    "regressions": [
     {
      "id": "M069",
@@ -165,6 +252,20 @@
     "R2",
     "R3"
    ],
+   "gate": {
+    "verdict": "보류",
+    "expected": "보류",
+    "correct": true,
+    "reasons": [
+     "정상 빌드 대비 새 FAIL 1개"
+    ],
+    "fail_tests": [
+     "TC-UI-03"
+    ],
+    "no_verdict_tests": [],
+    "unjudged_requirements": [],
+    "missed_but_flagged_unjudged": []
+   },
    "regressions": [
     {
      "id": "M078",
