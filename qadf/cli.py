@@ -405,6 +405,49 @@ def cmd_repeats(a, cfg):
         Path(a.out).with_suffix(".json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def cmd_boundary(a, cfg):
+    """개선 1: 요구사항 문서 → 규칙 기반 경계 테스트(LLM·정답 미사용). merge 는 AI 계획 + 경계 테스트."""
+    from . import boundary as bd
+
+    if a.action == "generate":
+        plan = bd.generate()
+        out = Path(a.out or ROOT / "plans" / "generated" / "rule_boundary.json")
+        out.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"경계 테스트 {len(plan['tests'])}개 → {out}")
+        for q in plan["questions"]:
+            print(f"  질문/메모 {q['requirement_id']}: {q.get('question') or q.get('note')}")
+        for u in plan["coverage"]["unused"]:
+            print(f"  규칙에 안 쓰인 숫자 {u['requirement_id']}: {u['number']}")
+    else:
+        base = json.loads(Path(a.plan).read_text(encoding="utf-8"))
+        extra = json.loads(Path(a.rules or ROOT / "plans" / "generated" / "rule_boundary.json").read_text(encoding="utf-8"))
+        merged = bd.merge(base, extra)
+        Path(a.out).write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"AI {merged['meta']['n_ai_tests']} + 규칙 {merged['meta']['n_rule_tests']} → {a.out}")
+
+
+def cmd_combine(a, cfg):
+    from .evaluate.combine import clean_false_fails, combine, detected
+    from .runner import load_faults
+
+    faults = {f["id"]: f for f in load_faults()}
+    rule = detected([Path(x) for x in a.rules], faults)
+    L = ["| 계획 | 결함 | AI 단독 | 규칙 단독 | AI+규칙 | 규칙만 잡은 것 | AI만 잡은 것 | 둘 다 놓침 |", "|---|---|---|---|---|---|---|---|"]
+    res = {}
+    for spec in a.ai:
+        name, _, dirs = spec.partition("=")
+        r = combine(detected([Path(x) for x in dirs.split(",")], faults), rule, faults)
+        res[name] = r
+        L.append(f"| {name} | {r['n']} | {r['ai']} | {r['rule']} | **{r['union']}** | {', '.join(r['only_rule']) or '-'} | "
+                 f"{', '.join(r['only_ai']) or '-'} | {', '.join(r['missed_by_both']) or '-'} |")
+    L.append(f"\n규칙 run clean FAIL 테스트 수: {sum(clean_false_fails(Path(x)) for x in a.rules)}")
+    md = "\n".join(L)
+    print(md)
+    if a.out:
+        Path(a.out).write_text(md, encoding="utf-8")
+        Path(a.out).with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def cmd_lint(a, cfg):
     from .analysis.lint import lint_plan
 
@@ -540,6 +583,15 @@ def main(argv=None):
     s.add_argument("--signal", action="store_true", help="요구사항 연결 무관, 같은 반복 clean 대비 새 FAIL 이면 탐지(보조 지표)")
     s.add_argument("--b", required=True, help="반복 B run 디렉터리")
     s.add_argument("--out")
+    s = sub.add_parser("boundary", help="규칙 기반 경계 테스트 생성(generate) / AI 계획과 합치기(merge)")
+    s.add_argument("action", choices=["generate", "merge"])
+    s.add_argument("--plan", help="merge: AI 계획 json")
+    s.add_argument("--rules", help="merge: 경계 테스트 json (기본 plans/generated/rule_boundary.json)")
+    s.add_argument("--out")
+    s = sub.add_parser("combine", help="AI 단독 vs 규칙 경계 단독 vs 합집합 비교")
+    s.add_argument("--ai", nargs="+", required=True, help="이름=run1,run2 (같은 계획의 run 여러 개)")
+    s.add_argument("--rules", nargs="+", required=True)
+    s.add_argument("--out")
     s = sub.add_parser("lint", help="계획 정적 검증(LLM·정답 미사용)")
     s.add_argument("--plan", nargs="+", required=True)
     s.add_argument("--out")
@@ -552,7 +604,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     cfg = load_cfg(a.config)
     {"plan": cmd_plan, "run": cmd_run, "report": cmd_report, "human-sheet": cmd_human_sheet, "mutants": cmd_mutants,
-     "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint,
+     "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint, "boundary": cmd_boundary, "combine": cmd_combine,
      "releases": cmd_releases, "repeats": cmd_repeats}[a.cmd](a, cfg)
 
 
