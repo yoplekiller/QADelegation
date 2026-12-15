@@ -117,8 +117,8 @@ def classify(evaluation: dict, tests: dict, cfg: dict, systematic: dict | None =
               + ", ".join(f"{x['fault_id']}/{x['req_id']} 일관성 {x['consistency']}·정확성 {x['accuracy']}" for x in sys_hit))
 
         # §21 L1 후보 기준: 점수로 L1 이 나와도 전부 충족해야 L1 유지(아니면 L2 로 제한)
-        l1_fail = []
-        if l1c.get("enabled") and level == 1:
+        l1_fail, l1_unmet = [], []
+        if l1c.get("enabled"):
             n_rel = rel_distinct
             n_miss = len(any_miss)
             upper = (1 - 0.05 ** (1 / n_rel)) if (n_rel and n_miss == 0) else (1.0 if n_rel == 0 else None)
@@ -135,7 +135,10 @@ def classify(evaluation: dict, tests: dict, cfg: dict, systematic: dict | None =
                 ("심각 결함 미탐", not severe_miss, "0건"),
                 ("미해결 체계적 False PASS", not sys_hit, "0건"),
             ]
-            l1_fail = [f"{name}: {cond}" for name, ok, cond in checks if not ok]
+            # 위임 유형(v2)용: 위험 메타데이터와 무관하게 측정 근거만으로 L1 기준을 따진 결과(항상 계산)
+            l1_unmet = [f"{name}: {cond}" for name, ok, cond in checks if not ok]
+            # 기존 Level 산정: 점수로 L1 이 나온 경우에만 적용(동작 불변)
+            l1_fail = l1_unmet if level == 1 else []
             if l1_fail:
                 forced.append({"rule": "l1_criteria", "min_level": 2, "why": "L1 후보 기준 미충족 — " + "; ".join(l1_fail)})
                 level = 2
@@ -166,6 +169,9 @@ def classify(evaluation: dict, tests: dict, cfg: dict, systematic: dict | None =
             "reliability": "ESTABLISHED" if established else "RELIABILITY_NOT_ESTABLISHED",
             "statistically_sufficient": established,
             "human_review_needed": level >= 2, "expansion_needs": needs, "l1_criteria_failed": l1_fail,
+            "l1_unmet_evidence_only": l1_unmet, "clarity": clarity, "env_gap": env_gap, "recoverability": recov,
+            "subjective": subjective, "n_assert": n_assert, "n_judge": n_judge, "reproducibility": repro,
+            "related_missed": any_miss, "severe_missed": sorted(set(severe_miss)),
             "impact": impact, "security": security,
         })
     return sorted(out, key=lambda x: (-x["level"], x["test_id"]))

@@ -1,0 +1,21 @@
+﻿group,kind,human_tests_per_suite,human_ratio,residual_faults_per_repeat,residual_rate,severe_missed_rate,caught_by_human_rate,human_minutes_per_suite,ai_minutes_per_suite,note
+AI 단독,MEASURED,0,0.0,6.0,0.095,0.079,0.0,,0.12,
+AI + 독립 검증(증빙 재계산),MEASURED,0,0.0,6.0,0.095,0.079,0.0,,0.12,재계산 검증은 판정 조작·증빙 불일치를 잡지만 새 결함은 찾지 않는다(탐지 수 동일)
+AI 전체 + 사람 5% (random),SIMULATED,2,0.062,5.305,0.084,0.069,0.011,10,0.12,
+AI 전체 + 사람 5% (risk),SIMULATED,2,0.062,6.0,0.095,0.079,0.0,10,0.12,
+AI 전체 + 사람 5% (reliability),SIMULATED,2,0.062,4.0,0.063,0.048,0.032,10,0.12,
+AI 전체 + 사람 5% (combined),SIMULATED,2,0.062,6.0,0.095,0.079,0.0,10,0.12,
+AI 전체 + 사람 10% (random),SIMULATED,4,0.125,4.7,0.075,0.061,0.021,20,0.12,
+AI 전체 + 사람 10% (risk),SIMULATED,4,0.125,6.0,0.095,0.079,0.0,20,0.12,
+AI 전체 + 사람 10% (reliability),SIMULATED,4,0.125,4.0,0.063,0.048,0.032,20,0.12,
+AI 전체 + 사람 10% (combined),SIMULATED,4,0.125,4.0,0.063,0.048,0.032,20,0.12,
+AI 전체 + 사람 20% (random),SIMULATED,7,0.219,4.005,0.064,0.051,0.032,35,0.12,
+AI 전체 + 사람 20% (risk),SIMULATED,7,0.219,4.0,0.063,0.048,0.032,35,0.12,
+AI 전체 + 사람 20% (reliability),SIMULATED,7,0.219,4.0,0.063,0.048,0.032,35,0.12,
+AI 전체 + 사람 20% (combined),SIMULATED,7,0.219,4.0,0.063,0.048,0.032,35,0.12,
+AI 전체 + 사람 30% (random),SIMULATED,10,0.312,3.33,0.053,0.042,0.042,50,0.12,
+AI 전체 + 사람 30% (risk),SIMULATED,10,0.312,1.0,0.016,0.0,0.079,50,0.12,
+AI 전체 + 사람 30% (reliability),SIMULATED,10,0.312,4.0,0.063,0.048,0.032,50,0.12,
+AI 전체 + 사람 30% (combined),SIMULATED,10,0.312,2.0,0.032,0.016,0.063,50,0.12,
+Level 정책 (L3·L4 전부 + L2 일부),SIMULATED,20,0.625,0.0,0.0,0.0,0.095,100,0.12,
+사람 중심 수동 테스트,NOT_RUN,,,,,,,,,사람이 실제로 수행한 결과가 없어 기록하지 않음 (human-ingest 로 실측 입력 시 계산)

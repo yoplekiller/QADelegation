@@ -54,6 +54,24 @@ delegation:
     min_consistency: 0.99
     min_requirement_coverage: 1.0
 
+# 위임 유형 v2 (2026-12-15, holdout2 결함 생성 전 고정). 기존 Level(L1~L4)은 그대로 두고 함께 산출한다.
+# 강제 규칙을 성격별로 나눠 유형을 정한다(위험 메타데이터 = 사람 판단, 측정 근거 = 실험).
+delegation_v2:
+  human_rules: [no_objective_criterion, subjective]                    # → HUMAN_REQUIRED
+  evidence_rules: [unestablished_reliability, low_clarity, blocked_in_clean, false_positive_in_clean,
+                   evidence_mismatch, low_reproducibility, high_env_gap]   # → INSUFFICIENT_EVIDENCE
+  trust_loss_rules: [severe_miss_history, miss_history, systematic_false_pass]  # → HYBRID + 해당 TC 사람 필수
+  risk_rules: [security_or_critical, high_impact, hard_recovery]      # 테스트 단위 유형을 막지 않음 → 요구사항 단위 최종 승인
+  # AI_DELEGATED = 위 규칙 어느 것도 아니고, 측정 근거만으로 l1_criteria 전부 충족(위험도와 무관)
+  # HYBRID 에서 사람이 실제 수행할 TC: 신뢰 손실 TC 전부 + clean 결과 FAIL/불확실 TC + 고위험 요구사항마다 핵심 TC 1개
+  key_tc_per_high_risk_requirement: 1
+  final_approval_if: {impact: [critical], security: true, recoverability: [hard]}
+  # 사람 수행 시간(분/TC) — 실측 전 가정값. 보고서에 '추정'으로 표시
+  assumed_minutes: {P1: 10, P2: 6, P3: 4}
+  # 승격은 한 단계씩만: INSUFFICIENT_EVIDENCE → HYBRID → AI_DELEGATED. 강등은 즉시
+  # 재평가 트리거(이전 기록 대비 바뀌면 AI_DELEGATED 를 HYBRID 로 제한하고 REVALIDATION_REQUIRED 기록)
+  revalidate_on: [requirement_text_sha, application_version, model_version, prompt_version, plan_hash]
+
 experiment:
   human_ratios: [0.05, 0.10, 0.20, 0.30]
   strategies: [random, risk, reliability, combined]

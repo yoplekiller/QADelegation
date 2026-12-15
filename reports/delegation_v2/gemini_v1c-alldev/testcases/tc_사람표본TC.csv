@@ -1,0 +1,17 @@
+﻿TC ID,REQ ID,기능명,테스트 목적,검증 우선순위,테스트 절차,기대 결과,세부 확인 항목,사용자 관점 확인 항목,과거 미탐 원인,사람 검증 필요 사유,"예상 검증 시간(분, 가정)",검증 결과,추가 발견 결함,실제 걸린 시간(분),메모
+TC-NET-01,REQ-NET-01,validation,배송비 견적 우편번호(zip) 5자리 숫자 유효성 검사,P3(표본),"1. GET /api/shipping/estimate ?{""zip"": ""1234""}
+2. GET /api/shipping/estimate ?{""zip"": ""123456""}
+3. GET /api/shipping/estimate ?{""zip"": ""abcde""}
+4. GET /api/shipping/estimate ?{""zip"": ""06000""}","r1.status eq 422
+r1.json.code eq INVALID_ZIP
+r2.status eq 422
+r2.json.code eq INVALID_ZIP
+r3.status eq 422
+r3.json.code eq INVALID_ZIP
+r4.status eq 200","- r1.status eq 422
+- r1.json.code eq INVALID_ZIP
+- r2.status eq 422
+- r2.json.code eq INVALID_ZIP
+- r3.status eq 422
+- r3.json.code eq INVALID_ZIP
+- r4.status eq 200",요구사항 문장과 실제 화면·응답이 사용자 입장에서 같은 뜻인지,(독립 검증 실험 중 숨김),무작위 표본 검증 대상,5,,,,

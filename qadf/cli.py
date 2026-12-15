@@ -311,6 +311,15 @@ def cmd_report(a, cfg):
                         r["related_detected"], " ".join(r["related_missed"]), " ".join(r["systematic_false_pass"]),
                         " | ".join(r["reasons"]), " | ".join(r["constraints"])])
     files.append(rp)
+    # 위임 유형 v2 (기존 Level 결과와 별도 파일)
+    from .delegation import types as dtypes
+    d2 = dtypes.build(classes, tests, ev, cfg, fmap)
+    files += dtypes.write(out, d2, ev["label"])
+    if getattr(a, "record_history", False):
+        ch2 = dtypes.record_types(d2, {"evidence_run_id": ",".join(ev["runs"]), "model_version": ev["plan"].get("model"),
+                                       "prompt_version": ev["plan"].get("prompt_version"), "plan_hash": ev["plan_sha256"],
+                                       "application_version": source_sha()}, cfg)
+        print(f"위임 유형 이력 기록 {len(ch2)}건 → runs/delegation_type_history.jsonl")
     if getattr(a, "record_history", False):
         used = {fmap[v].get("dataset_version") for v in {r["variant"] for r in ev["_rows"]} if v in fmap}
         ch = record(rq, {"evidence_run_id": ",".join(ev["runs"]), "model_version": ev["plan"].get("model"),
