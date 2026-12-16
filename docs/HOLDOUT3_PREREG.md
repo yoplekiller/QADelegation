@@ -82,3 +82,4 @@
   - 라벨: I = 원문 requirement·severity, 경계 3(B06·B08·B16). G = `oracles_g.LABELS`(Oracle 실행 전 커밋 01156c3), severity = 요구사항 impact 최댓값. **결함 37개(I 20 + G 17), 경계 9 / 비경계 28.**
   - **dev 재현 확인**: 삽입 후 gemini_v2a 계획 dev 전체(63 결함 + clean) × 3회 → 삽입 전 run 과 (변형, 테스트) 다수결 상태 2,048/2,048 동일(차이 0). SUT 고정.
   - 계획: `plans/holdout3/{v}+rp.json`(AI+경계 40+패턴 9)·`{v}+generic.json`(AI+일반 40), 8계획. 집계 코드 `qadf/report/holdout3.py` 를 run 전에 커밋.
+- **실행 기록 (2026-12-16)**: 16 run 전부 exit 0(21:29~23:16), 사전 조건 변경 없음. 집계 `scripts/h3_aggregate.py` → `reports/holdout3/`. 전체: 천장 아님(AI 중앙값 64.9%), 주 기준 충족(8.1%p, 8/8), 필수 충족(7/8). 해석은 RESULTS.md §1O.
