@@ -99,11 +99,16 @@ def current_user(authorization: str | None) -> dict:
     if not authorization or not authorization.startswith("Bearer "):
         raise ApiError(401, "UNAUTHORIZED", "로그인이 필요합니다.")
     token = authorization[7:]
+    if fault("H4-B19") and token and token not in STATE["sessions"]:
+        return {"id": 0, "email": "", "name": "", "role": "buyer"}  # H4-B19: 발급되지 않은 토큰 통과(손님 사용자)
     s = STATE["sessions"].get(token)
     if not s:
         raise ApiError(401, "UNAUTHORIZED", "로그인이 필요합니다.")
     if fault("H2-B03"):
         return STATE["users"][s["email"]]  # H2-B03: 만료 검사 생략
+    if fault("H4-B04") and now() - min(x["issued"] for x in STATE["sessions"].values()) > SESSION_TTL:
+        STATE["sessions"].pop(token, None)  # H4-B04: 가장 먼저 발급된 세션 시각으로 만료 판단
+        raise ApiError(401, "SESSION_EXPIRED", "세션이 만료되었습니다.")
     if now() - s["issued"] > SESSION_TTL:
         STATE["sessions"].pop(token, None)
         raise ApiError(401, "SESSION_EXPIRED", "세션이 만료되었습니다.")
@@ -152,11 +157,18 @@ class SignupIn(BaseModel):
 
 @app.post("/api/signup", status_code=201)
 def api_signup(body: SignupIn):
+    _h4b01 = None
+    if fault("H4-B01") and re.search(r"[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}", body.email):
+        _h4b01, body.email = body.email, "ok@h4b01.com"  # H4-B01: 형식을 부분 문자열로만 확인(전체 일치 검사 우회)
     if not EMAIL_RE.match(body.email):
         raise ApiError(422, "INVALID_EMAIL", "올바른 이메일 형식이 아닙니다.")
+    if _h4b01 is not None:
+        body.email = _h4b01
     min_len = 6 if fault("H09") else 8
     if not (min_len <= len(body.password) <= 20):
         raise ApiError(422, "INVALID_PASSWORD", "비밀번호는 8~20자여야 합니다.")
+    if fault("H4-B02") and not (1 <= len(body.name.strip().encode("utf-8")) <= 20):
+        raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.")  # H4-B02: 글자 수를 UTF-8 바이트로
     if not (1 <= len(body.name.strip()) <= 20):
         raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.")
     if fault("D01") and any("가" <= c <= "힣" and len(c.encode("euc_kr")) != 2 for c in body.name):
@@ -201,6 +213,10 @@ def api_login(body: LoginIn):
     u = STATE["users"].get(body.email)
     if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER:
         raise ApiError(423, "ACCOUNT_LOCKED", "로그인 5회 실패로 계정이 잠겼습니다.")
+    if fault("H4-B26") and not u:
+        raise ApiError(404, "USER_NOT_FOUND", "가입되지 않은 이메일입니다.")  # H4-B26: 미가입 이메일 응답 분리
+    if fault("H4-B03") and u and body.password in {x["password"] for x in STATE["users"].values()}:
+        u = dict(u, password=body.password)  # H4-B03: 비밀번호를 전체 회원 중에서 확인
     if not u or u["password"] != body.password:
         STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0) + 1
         raise ApiError(401, "INVALID_CREDENTIALS", "이메일 또는 비밀번호가 올바르지 않습니다.")
@@ -237,6 +253,18 @@ def public_product(p: dict) -> dict:
     return {k: p[k] for k in ("id", "name", "category", "price", "stock", "description")} | {"sold_out": p["stock"] == 0}
 
 
+if fault("H4-B08"):
+    @app.middleware("http")
+    async def _h4b08(request: Request, call_next):
+        if request.url.path == "/api/products":  # H4-B08: category 가 있으면 sort 값 검증 생략
+            _qs = dict(request.query_params)
+            if _qs.get("category") and _qs.get("sort") not in (None, "price_asc", "price_desc", "name"):
+                from urllib.parse import urlencode
+                _qs.pop("sort")
+                request.scope["query_string"] = urlencode(_qs).encode()
+        return await call_next(request)
+
+
 @app.get("/api/products")
 def api_products(q: str | None = None, category: str | None = None,
                  min_price: int | None = None, max_price: int | None = None,
@@ -247,8 +275,14 @@ def api_products(q: str | None = None, category: str | None = None,
         q = None
     if fault("H3-B04") and category:
         q = None  # H3-B04: category 와 함께면 q 무시
+    if fault("H4-B06") and q and " " in q.strip():
+        _ws = q.split()  # H4-B06: 공백으로 나눈 단어가 각각 포함되면 일치
+        items = [p for p in items if all(w in p["name"] for w in _ws)]
+        q = None
     if q:
         items = [p for p in items if q in p["name"]]
+    if fault("H4-B05") and min_price is not None and max_price is not None:
+        category = None  # H4-B05: 최소·최대 가격을 함께 쓰면 카테고리 조건 누락
     if category:
         items = [p for p in items if p["category"] == category]
     if min_price is not None and not (fault("H10") and category):
@@ -259,6 +293,12 @@ def api_products(q: str | None = None, category: str | None = None,
         items = [p for p in items if p["price"] <= max_price]
     if fault("H3-B05") and sort == "price_asc":
         items.sort(key=lambda p: str(p["price"]))  # H3-B05: 가격을 문자열로 정렬
+        sort = None
+    if fault("H4-B07") and sort == "name":
+        sort = "price_asc"  # H4-B07: 이름순을 가격 오름차순으로 연결
+    if fault("H4-B27") and sort == "price_asc":
+        _cats = list(dict.fromkeys(p["category"] for p in items))  # H4-B27: 카테고리 안에서만 가격 정렬
+        items.sort(key=lambda p: (_cats.index(p["category"]), p["price"]))
         sort = None
     if sort == "price_asc":
         items.sort(key=lambda p: p["price"])
@@ -295,6 +335,8 @@ def cart_view(uid: int) -> dict:
     subtotal = sum(line["line_total"] for line in lines)
     free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
     shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
+    if fault("H4-B09") and not lines and uid in STATE.get("h4b09", {}):
+        shipping = STATE["h4b09"][uid]  # H4-B09: 주문 뒤 빈 장바구니에 이전 배송비
     return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping, "total": subtotal + shipping}
 
 
@@ -323,6 +365,8 @@ def api_cart_add(body: CartIn, authorization: str | None = Header(default=None))
         raise ApiError(409, "SOLD_OUT", "품절된 상품입니다.")
     cart = STATE["carts"].setdefault(u["id"], {})
     new_qty = cart.get(body.product_id, 0) + body.qty
+    if fault("H4-B10") and sum(cart.values()) + body.qty > p["stock"]:
+        raise ApiError(409, "INSUFFICIENT_STOCK", "재고가 부족합니다.")  # H4-B10: 장바구니 전체 수량을 재고와 비교
     if fault("H2-B06"):
         if body.qty > p["stock"]:  # H2-B06: 신규 수량만 재고와 비교
             raise ApiError(409, "INSUFFICIENT_STOCK", "재고가 부족합니다.")
@@ -356,6 +400,8 @@ def order_view(o: dict) -> dict:
 def api_order(body: OrderIn, authorization: str | None = Header(default=None)):
     u = current_user(authorization)
     key = body.idempotency_key
+    if fault("H4-B12") and not STATE["carts"].get(u["id"]):
+        raise ApiError(409, "CART_EMPTY", "장바구니가 비어 있습니다.")  # H4-B12: 멱등 조회보다 빈 장바구니 검사 먼저
     if key and fault("H3-B10"):  # H3-B10: 멱등성 키 조회에서 회원 구분 누락
         _ex = next((v for (_uid, _k), v in STATE["idem"].items() if _k == key), None)
         if _ex:
@@ -376,11 +422,15 @@ def api_order(body: OrderIn, authorization: str | None = Header(default=None)):
         return order_view(STATE["orders"][oid])
     if not cv["items"]:
         raise ApiError(409, "CART_EMPTY", "장바구니가 비어 있습니다.")
+    if fault("H4-B13") and not body.coupon_code and STATE.get("h4b13", {}).get(u["id"]):
+        body.coupon_code = STATE["h4b13"][u["id"]]  # H4-B13: 이전 주문 쿠폰이 다음 주문에 적용
     discount = 0
     if body.coupon_code:
         c = COUPONS.get(body.coupon_code)
         if not c:
             raise ApiError(404, "COUPON_NOT_FOUND", "쿠폰이 없습니다.")
+        if fault("H4-B11") and cv["subtotal"] < c["min_order"] <= cv["subtotal"] + cv["shipping_fee"]:
+            c = dict(c, min_order=0)  # H4-B11: 최소 주문금액을 배송비 포함 금액으로 판단
         if cv["subtotal"] < c["min_order"]:
             raise ApiError(409, "COUPON_MIN_ORDER", "쿠폰 최소 주문금액 미달입니다.")
         discount = cv["subtotal"] * c["rate"] // 100
@@ -413,6 +463,10 @@ def api_order(body: OrderIn, authorization: str | None = Header(default=None)):
         if key:
             STATE["idem"][(u["id"], key)] = oid
         return order_view(STATE["orders"][oid])  # H2-B08: 장바구니 비우기 생략
+    if fault("H4-B09"):
+        STATE.setdefault("h4b09", {})[u["id"]] = cv["shipping_fee"]
+    if fault("H4-B13") and body.coupon_code:
+        STATE.setdefault("h4b13", {})[u["id"]] = body.coupon_code
     STATE["carts"][u["id"]] = {}
     if key:
         STATE["idem"][(u["id"], key)] = oid
@@ -447,16 +501,22 @@ def api_order_cancel(oid: int, authorization: str | None = Header(default=None))
     if (fault("H3-B15") and oid in STATE["orders"] and STATE["orders"][oid]["user_id"] != u["id"]
             and u["role"] != "admin"):
         raise ApiError(403, "FORBIDDEN", "권한이 없습니다.")  # H3-B15: 타인 주문 취소를 403 으로
+    if fault("H4-B20") and oid in STATE["orders"] and STATE["orders"][oid]["status"] not in {"PAID", "PREPARING"}:
+        raise ApiError(409, "INVALID_STATUS", "배송이 시작된 주문은 취소할 수 없습니다.")  # H4-B20: 소유권보다 상태 먼저
     o = get_order_for(u, oid)
     allowed = {"PAID", "PREPARING"} | ({"SHIPPING"} if fault("F04") else set())
     if fault("H3-B12"):
         allowed = {"PAID"}  # H3-B12: 고객 취소를 PAID 에서만
+    if fault("H4-B14"):
+        allowed = allowed | {"CANCELED"}  # H4-B14: 취소된 주문 재취소 허용
     if o["status"] not in allowed:
         raise ApiError(409, "INVALID_STATUS", "배송이 시작된 주문은 취소할 수 없습니다.")
     o["status"] = "CANCELED"
     o["refund_amount"] = o["total"] - (o["shipping_fee"] if fault("H04") else 0)
     if fault("H2-B14"):
         o["refund_amount"] = o["subtotal"]  # H2-B14: 환불액 = subtotal
+    if fault("H4-B16"):
+        o["refund_amount"] = o["subtotal"] + o["shipping_fee"]  # H4-B16: 환불액을 할인 전 금액으로
     o["payment"]["status"] = "REFUNDED"
     if fault("H3-B13"):  # H3-B13: 첫 상품만 재고 복구
         _l = o["items"][0]
@@ -473,6 +533,8 @@ class StatusIn(BaseModel):
 
 @app.post("/api/admin/orders/{oid}/status")
 def api_admin_status(oid: int, body: StatusIn, authorization: str | None = Header(default=None)):
+    if fault("H4-B18") and not authorization:
+        raise ApiError(403, "FORBIDDEN", "관리자만 사용할 수 있습니다.")  # H4-B18: 인증 확인 전에 권한 검사
     u = current_user(authorization)
     if u["role"] != "admin" and not fault("H02"):
         raise ApiError(403, "FORBIDDEN", "관리자만 사용할 수 있습니다.")
@@ -488,6 +550,9 @@ def api_admin_status(oid: int, body: StatusIn, authorization: str | None = Heade
             and _seq.index(body.status) < _seq.index(o["status"])):
         o["status"] = body.status  # H3-B11: 역방향 전이 허용
         return order_view(o)
+    if fault("H4-B15") and o["status"] == "CANCELED" and body.status == "PREPARING":
+        o["status"] = body.status  # H4-B15: 취소된 주문을 PAID 처럼 취급
+        return order_view(o)
     if body.status not in TRANSITIONS.get(o["status"], set()) or body.status == "CANCELED":
         raise ApiError(409, "INVALID_TRANSITION", f"{o['status']} → {body.status} 변경 불가")
     o["status"] = body.status
@@ -498,11 +563,15 @@ def api_admin_status(oid: int, body: StatusIn, authorization: str | None = Heade
 
 @app.get("/api/shipping/estimate")
 async def api_estimate(zip: str):
+    if fault("H4-B23") and STATE["carrier"]["fail"]:
+        raise ApiError(503, "CARRIER_UNAVAILABLE", "택배사 연결에 실패했습니다.")  # H4-B23: 형식 검사보다 택배사 호출 먼저
     if fault("H3-B16") and len(zip) == 5:  # H3-B16: 숫자로 변환되면 통과
         try:
             zip = str(int(float(zip)))
         except ValueError:
             pass
+    if fault("H4-B21") and zip.isdigit():
+        zip = str(int(zip))  # H4-B21: 정수 변환 후 자릿수 검사
     if not re.fullmatch(r"\d{5}", zip):
         raise ApiError(422, "INVALID_ZIP", "우편번호는 숫자 5자리입니다.")
     carrier = STATE["carrier"]
@@ -536,6 +605,13 @@ async def api_estimate(zip: str):
         except RuntimeError:
             raise ApiError(503, "SERVICE_UNAVAILABLE" if fault("H3-B18") else "CARRIER_UNAVAILABLE",
                            "택배사 연결에 실패했습니다.")
+    if fault("H4-B22"):
+        try:  # H4-B22: 택배사 대기 제한 2초
+            return await asyncio.wait_for(call_carrier(), timeout=2.0)
+        except asyncio.TimeoutError:
+            raise ApiError(504, "CARRIER_TIMEOUT", "택배사 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.")
+        except RuntimeError:
+            raise ApiError(503, "CARRIER_UNAVAILABLE", "택배사 연결에 실패했습니다.")
     try:
         return await asyncio.wait_for(call_carrier(), timeout=CARRIER_TIMEOUT)
     except asyncio.TimeoutError:
@@ -564,6 +640,8 @@ def page_shop_ua(request: Request):
         html = html.replace('<button class="pay"', '<button class="pay" style="display:none"')  # H2-B25
     if fault("H3-B19") and "Firefox" in ua:
         html = html.replace("미니샵", "상품 목록")  # H3-B19: Firefox 에서 제목 바뀜
+    if fault("H4-B25") and "Firefox" in ua:
+        html = html.replace(">결제하기</button>", ">주문하기</button>")  # H4-B25: Firefox 에서 결제 버튼 문구
     return html
 
 

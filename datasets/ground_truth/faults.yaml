@@ -801,3 +801,417 @@ faults:
   intermittent: false
   dataset_version: holdout3-I
   ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H4-B01
+  defect_family_id: H4-B01
+  split: holdout4
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-01
+  severity: medium
+  multistep: false
+  repro: signup email=newbuyer@test.com@other.com
+  expected: 422 INVALID_EMAIL
+  actual: '201'
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B02
+  defect_family_id: H4-B02
+  split: holdout4
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  multistep: false
+  repro: signup name=가나다라마바사아(8자)
+  expected: '201'
+  actual: 422 INVALID_NAME(24바이트)
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B03
+  defect_family_id: H4-B03
+  split: holdout4
+  source: independent
+  type: auth_integrity
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-AUTH-05
+  severity: critical
+  multistep: false
+  repro: login buyer1 / Adm1nPass!
+  expected: 401 INVALID_CREDENTIALS
+  actual: 200 + buyer1 token
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B04
+  defect_family_id: H4-B04
+  split: holdout4
+  source: independent
+  type: state_isolation
+  area: session
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  multistep: true
+  repro: buyer1 로그인 → +1200s → buyer2 로그인 → +601s → buyer2 GET cart
+  expected: '200'
+  actual: 401 SESSION_EXPIRED
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B05
+  defect_family_id: H4-B05
+  split: holdout4
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  multistep: false
+  repro: GET category=fruit&min_price=8000&max_price=15000
+  expected: ID 1 만
+  actual: ID 1,4,8
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B06
+  defect_family_id: H4-B06
+  split: holdout4
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-01
+  severity: medium
+  multistep: false
+  repro: GET q=1kg 사과
+  expected: 빈 결과
+  actual: ID 1
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B07
+  defect_family_id: H4-B07
+  split: holdout4
+  source: independent
+  type: wrong_sort
+  area: search
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  multistep: false
+  repro: GET category=fruit&sort=name
+  expected: 7,2,1
+  actual: 2,1,7
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B08
+  defect_family_id: H4-B08
+  split: holdout4
+  source: independent
+  type: input_validation
+  area: search
+  requirement_ids:
+  - REQ-SRCH-02
+  - REQ-SRCH-03
+  severity: medium
+  multistep: false
+  repro: GET category=fruit&sort=price_ascending
+  expected: '422'
+  actual: 200 목록
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B09
+  defect_family_id: H4-B09
+  split: holdout4
+  source: independent
+  type: stale_state
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-01
+  severity: high
+  multistep: true
+  repro: 1×1 담기 → 주문 → GET cart
+  expected: 0/0/0
+  actual: 배송비 3,000 / total 3,000
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B10
+  defect_family_id: H4-B10
+  split: holdout4
+  source: independent
+  type: wrong_calculation
+  area: cart_order
+  requirement_ids:
+  - REQ-CART-02
+  severity: high
+  multistep: true
+  repro: 1×8 담기 → 3×3 담기
+  expected: 성공, 168,000 / 배송비 0
+  actual: 409 INSUFFICIENT_STOCK
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B11
+  defect_family_id: H4-B11
+  split: holdout4
+  source: independent
+  type: wrong_condition
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-02
+  severity: high
+  multistep: false
+  repro: 1×1 + WELCOME10 주문
+  expected: 할인 0(주문 시 total 12,000)
+  actual: discount 900 / total 11,100
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B12
+  defect_family_id: H4-B12
+  split: holdout4
+  source: independent
+  type: wrong_order_of_checks
+  area: duplicate_request
+  requirement_ids:
+  - REQ-ORD-04
+  - REQ-ORD-05
+  severity: high
+  multistep: true
+  repro: 4×1 주문(key) → 빈 장바구니로 같은 key 재주문
+  expected: 처음 주문 반환 18,000, 재고 19
+  actual: 409 CART_EMPTY
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B13
+  defect_family_id: H4-B13
+  split: holdout4
+  source: independent
+  type: stale_state
+  area: payment
+  requirement_ids:
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: high
+  multistep: true
+  repro: 1×2+쿠폰 주문 → 4×1 쿠폰 없이 주문
+  expected: 15,000/3,000/0/18,000
+  actual: 할인 1,500 / 16,500
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B14
+  defect_family_id: H4-B14
+  split: holdout4
+  source: independent
+  type: state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-02
+  - REQ-PAY-01
+  severity: critical
+  multistep: true
+  repro: 3×2 주문 → 취소 → 재취소
+  expected: 재취소 거부, 재고 10
+  actual: 재취소 성공, 재고 12
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B15
+  defect_family_id: H4-B15
+  split: holdout4
+  source: independent
+  type: state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-01
+  - REQ-PAY-01
+  severity: high
+  multistep: true
+  repro: 1×1 주문 → 취소 → 관리자 PREPARING
+  expected: 거부, CANCELED 유지
+  actual: PREPARING 으로 변경
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B16
+  defect_family_id: H4-B16
+  split: holdout4
+  source: independent
+  type: payment_integrity
+  area: calculation
+  requirement_ids:
+  - REQ-ORD-02
+  - REQ-PAY-01
+  severity: critical
+  multistep: false
+  repro: 1×2+쿠폰 주문 → 취소
+  expected: refund 19,200
+  actual: refund 21,000
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B18
+  defect_family_id: H4-B18
+  split: holdout4
+  source: independent
+  type: wrong_order_of_checks
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-01
+  - REQ-ACL-03
+  severity: medium
+  multistep: false
+  repro: 토큰 없이 관리자 상태 변경
+  expected: 401, PAID 유지
+  actual: 403 FORBIDDEN
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B19
+  defect_family_id: H4-B19
+  split: holdout4
+  source: independent
+  type: auth_bypass
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-ACL-03
+  severity: high
+  multistep: false
+  repro: Bearer holdout4-unissued-token 으로 GET cart
+  expected: '401'
+  actual: '200'
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B20
+  defect_family_id: H4-B20
+  split: holdout4
+  source: independent
+  type: info_exposure
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-02
+  - REQ-STAT-02
+  severity: high
+  multistep: true
+  repro: buyer1 주문 SHIPPING → buyer2 취소
+  expected: 404 NOT_FOUND
+  actual: 409 INVALID_STATUS
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B21
+  defect_family_id: H4-B21
+  split: holdout4
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-NET-01
+  severity: medium
+  multistep: false
+  repro: zip=01234
+  expected: 200(형식 통과)
+  actual: 422 INVALID_ZIP
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B22
+  defect_family_id: H4-B22
+  split: holdout4
+  source: independent
+  type: timeout_policy
+  area: network
+  requirement_ids:
+  - REQ-NET-02
+  severity: high
+  multistep: false
+  repro: carrier delay 1.8
+  expected: 504 CARRIER_TIMEOUT (2초 안)
+  actual: 200 (약 1.8초)
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B23
+  defect_family_id: H4-B23
+  split: holdout4
+  source: independent
+  type: wrong_order_of_checks
+  area: validation
+  requirement_ids:
+  - REQ-NET-01
+  - REQ-NET-03
+  severity: medium
+  multistep: false
+  repro: carrier fail + zip=1234
+  expected: 422 INVALID_ZIP
+  actual: 503 CARRIER_UNAVAILABLE
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B25
+  defect_family_id: H4-B25
+  split: holdout4
+  source: independent
+  type: browser_env
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-01
+  - REQ-ENV-01
+  severity: low
+  multistep: true
+  repro: Chrome·Firefox·WebKit GET /shop
+  expected: 버튼 결제하기
+  actual: Firefox 만 주문하기
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B26
+  defect_family_id: H4-B26
+  split: holdout4
+  source: independent
+  type: error_mapping
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: medium
+  multistep: false
+  repro: login unregistered@test.com
+  expected: 401 INVALID_CREDENTIALS
+  actual: 404 USER_NOT_FOUND
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H4-B27
+  defect_family_id: H4-B27
+  split: holdout4
+  source: independent
+  type: wrong_sort
+  area: search
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  multistep: false
+  repro: GET sort=price_asc
+  expected: 5,2,6,1,8,4,7,3
+  actual: 2,1,7,8,4,3,5,6
+  intermittent: false
+  dataset_version: holdout4-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
