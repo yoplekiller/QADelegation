@@ -1,0 +1,138 @@
+> `datasets/requirements/shop_requirements.md` 전체 내용을 이어서 붙여 넣는다 → 답변 전체를 그대로 Claude 에게 전달.
+> 답변을 고치거나 다시 요청하지 않는다(사전 등록 §2). 이 프롬프트는 결함 생성 전 커밋으로 고정.
+
+=== 프롬프트 ===
+
+너는 10년 차 시니어 QA 엔지니어다. 아래에 붙여 넣는 "미니샵 요구사항 명세 v1"만 보고, 평가용 가상 결함 시나리오를 설계해 줘.
+소스 코드는 없다. 실제 구현을 추측해 단정하지 말고, 요구사항 문장을 기준으로 "이 요구사항이 이렇게 깨질 수 있다"를 쓴다.
+
+## 만들 것
+- 본 평가용 20개(H3-B01~H3-B20) + 예비 5개(H3-B21~H3-B25)
+- 요구사항 장(회원·세션 / 검색 / 장바구니·주문 / 취소·상태 / 권한 / 외부연동 / 화면)에 고르게 나눈다. 한 장에 5개를 넘기지 않는다.
+
+## 결함 조건 (모두 지킨다)
+1. 한 곳의 논리 변경으로 생길 수 있는 결함 1개 = 시나리오 1개. 원인과 그 파생 증상을 따로 세지 않는다.
+2. 요구사항 API 로 재현 가능해야 한다. 요구사항에 없는 기능, 실제 동시 요청(타이밍), 무작위로 가끔 생기는 결함은 쓰지 않는다.
+3. 테스트 환경 제어 API(`/api/test/*`)와 초기 데이터 자체를 바꾸는 결함은 쓰지 않는다.
+4. 서버 전체가 죽거나 모든 요청이 실패하는 결함은 쓰지 않는다.
+5. **기본 테스트 한두 개로는 드러나지 않는 결함을 우선한다.** 예: 특정 조건이 함께 있을 때만(쿠폰+배송비, 여러 상품, 특정 상태, 두 번째 요청, 다른 회원, 특정 입력 형태) 나타나는 것. 단, 요구사항 문장으로 정상 동작이 명확히 정해지는 것만 쓴다.
+6. 아래 "이미 쓴 결함"과 **같은 동작**(같은 요청 → 같은 잘못된 결과)은 쓰지 않는다. 같은 요구사항의 다른 깨짐은 괜찮다.
+7. 단순 상수·비교 연산자 한 글자 변경(예: `>=` → `>`, 30000 → 30001)은 다른 방법으로 따로 만들고 있으니 피한다.
+
+## 이미 쓴 결함 (같은 동작 금지)
+- 결제 버튼 문구 오타("결재하기"), "결제"로 축약 / 하단 고객센터 문구 없음 / 품절 표시 "(품절)" 없음 / WebKit 에서만 결제 버튼 숨김
+- 무료배송 기준을 초과(>)로 처리 / 쿠폰 할인 상한 미적용 / 취소 환불액에서 배송비 제외 / 환불액을 상품 소계로
+- 품절·누적 재고 검사: 신규 수량만 비교, 재고를 수량 대신 1 차감, 가끔 재고 차감 누락, 주문 후 장바구니 안 비움, 빈 장바구니 주문 생성
+- 같은 idempotency_key 재주문 시 새 주문 생성
+- qty 0 허용 / qty 범위 위반 허용
+- 비밀번호 최소 6자로 구현 / 이메일 인코딩 저장 실패 500 / 중복 이메일 오탐 409 / 20자 비밀번호 거부
+- 로그아웃 후 토큰 계속 사용 가능 / 만료 세션 계속 사용 가능 / 잠금 6번째에 안 걸림
+- 가격 내림차순이 오름차순으로 / 검색이 접두어로만 일치 / 복합 필터에서 max_price 무시 / 가격 필터 경계 밖 상품 포함
+- 일반 회원이 관리자 상태 변경 가능 / 타인 주문 조회 노출 / 취소 API 에서 타인 주문 취소 가능 / 상태 건너뛰기 허용 / SHIPPING 이후 취소 허용
+- 택배사 지연 시 3초 대기 후 200 또는 3초 후 504 / 택배사 연결 실패 시 500
+
+## 출력 형식 (시나리오마다)
+- Defect ID / 제목
+- Requirement ID (1~2개)
+- 결함 유형
+- 발생 조건: 초기 데이터의 회원·상품 id·수량·쿠폰·요청 순서를 숫자까지 구체적으로
+- 정상 동작: 요구사항 문장 근거와 기대 값(숫자·코드)
+- 결함 발생 시 동작: 응답 값·코드가 어떻게 달라지는지
+- 예상 결함 원인(가설, 한 문장)
+- 이 결함이 기본 테스트에서 잘 안 보이는 이유(한 문장)
+- Severity: Critical / High / Medium / Low (영향도 기준)
+
+마지막에 "장별 개수 표"만 붙이고, 다른 설명은 쓰지 않는다.
+
+
+--- 아래는 요구사항 명세 ---
+
+# 미니샵 요구사항 명세 v1
+
+테스트 대상: 로컬 미니샵 (기본 주소 `http://127.0.0.1:{port}`). 모든 API 응답은 JSON이며, 오류는 `{"code": ..., "message": ...}` 형태다.
+
+## 테스트 환경 제어 (테스트 전용)
+- `POST /api/test/reset` : 데이터 초기화. 각 테스트는 초기화 후 시작한다.
+- `POST /api/test/advance-clock` `{"seconds": n}` : 서버 시계를 n초 앞당긴다.
+- `POST /api/test/carrier` `{"delay": 초, "fail": bool}` : 외부 택배사 응답 지연/실패를 흉내낸다.
+
+## 초기 데이터
+- 회원: buyer1@test.com / Passw0rd! (구매자), buyer2@test.com / Passw0rd! (구매자), admin@test.com / Adm1nPass! (관리자)
+- 상품(id, 이름, 카테고리, 가격, 재고)
+  - 1 사과 1kg, fruit, 9,000, 50
+  - 2 바나나 1송이, fruit, 4,500, 30
+  - 3 한우 등심 300g, meat, 32,000, 10
+  - 4 돼지 삼겹살 500g, meat, 15,000, 20
+  - 5 우유 1L, dairy, 2,800, 100
+  - 6 치즈 200g, dairy, 7,000, 0 (품절)
+  - 7 귤 3kg, fruit, 21,000, 15
+  - 8 닭가슴살 1kg, meat, 12,000, 40
+- 쿠폰: WELCOME10 = 10% 할인, 최대 5,000원, 최소 주문금액 10,000원(상품금액 기준)
+
+## 1. 회원가입·로그인·세션
+
+| ID | 요구사항 |
+|---|---|
+| REQ-AUTH-01 | `POST /api/signup` `{email, password, name}`. 성공 201. 이메일 형식 오류는 422 `INVALID_EMAIL` |
+| REQ-AUTH-02 | 비밀번호는 8자 이상 20자 이하. 위반 시 422 `INVALID_PASSWORD` |
+| REQ-AUTH-03 | 이름은 1~20자. 위반 시 422 `INVALID_NAME`. 이미 가입된 이메일은 409 `EMAIL_TAKEN` |
+| REQ-AUTH-04 | `POST /api/login` 성공 시 `token` 반환. 이후 요청은 `Authorization: Bearer {token}` |
+| REQ-AUTH-05 | 로그인 실패 401 `INVALID_CREDENTIALS`. 연속 5회 실패하면 6번째부터 올바른 비밀번호여도 423 `ACCOUNT_LOCKED` |
+| REQ-SESS-01 | 세션 유효시간은 30분(1800초). 지나면 401 `SESSION_EXPIRED` |
+| REQ-SESS-02 | `POST /api/logout` 후 같은 토큰으로 요청하면 401 |
+
+## 2. 상품 검색·필터·정렬
+
+| ID | 요구사항 |
+|---|---|
+| REQ-SRCH-01 | `GET /api/products?q=` 상품명에 q가 포함된 상품만 반환 |
+| REQ-SRCH-02 | `category`, `min_price`, `max_price` 필터는 함께 쓸 수 있고 모든 조건을 동시에 만족하는 상품만 반환(가격 경계값 포함) |
+| REQ-SRCH-03 | `sort=price_asc` 가격 오름차순, `price_desc` 가격 내림차순, `name` 이름순. 그 외 값은 422 |
+| REQ-SRCH-04 | 재고 0인 상품은 `sold_out: true` |
+
+## 3. 장바구니·주문·모의 결제
+
+| ID | 요구사항 |
+|---|---|
+| REQ-CART-01 | `POST /api/cart/items` `{product_id, qty}`. qty는 1~10. 위반 시 422 `INVALID_QTY` |
+| REQ-CART-02 | 품절 상품은 409 `SOLD_OUT`, 장바구니 누적 수량이 재고를 넘으면 409 `INSUFFICIENT_STOCK` |
+| REQ-CART-03 | `GET /api/cart` 의 subtotal = 각 상품 가격×수량 합. 배송비는 subtotal이 30,000원 **이상**이면 0원, 미만이면 3,000원 (빈 장바구니는 0원). total = subtotal + shipping_fee |
+| REQ-ORD-01 | `POST /api/orders` `{coupon_code?, idempotency_key?}` 성공 201, status `PAID`, 결제 `payment.status = APPROVED`, `payment.amount = total`. 장바구니는 비워진다 |
+| REQ-ORD-02 | 쿠폰 할인 = subtotal×10% (원 단위 버림), 최대 5,000원. total = subtotal + shipping_fee − discount |
+| REQ-ORD-03 | 주문하면 주문 수량만큼 재고가 줄어든다 |
+| REQ-ORD-04 | 같은 회원이 같은 `idempotency_key`로 다시 주문하면 새 주문을 만들지 않고 처음 주문을 그대로 반환한다 |
+| REQ-ORD-05 | 빈 장바구니 주문은 409 `CART_EMPTY` |
+
+## 4. 취소·환불·상태 전이
+
+| ID | 요구사항 |
+|---|---|
+| REQ-STAT-01 | 상태 흐름: PAID → PREPARING → SHIPPING → DELIVERED. 관리자만 `POST /api/admin/orders/{id}/status` `{status}` 로 한 단계씩 변경. 건너뛰기·역방향은 409 `INVALID_TRANSITION` |
+| REQ-STAT-02 | 고객 취소 `POST /api/orders/{id}/cancel` 은 PAID, PREPARING 에서만 가능. SHIPPING 이후는 409 `INVALID_STATUS` |
+| REQ-PAY-01 | 취소하면 status `CANCELED`, `payment.status = REFUNDED`, `refund_amount` = 결제금액(total) 전액(배송비 포함), 재고 복구 |
+
+## 5. 접근권한
+
+| ID | 요구사항 |
+|---|---|
+| REQ-ACL-01 | 관리자가 아닌 회원이 관리자 API를 호출하면 403 `FORBIDDEN` |
+| REQ-ACL-02 | 다른 회원의 주문 조회·취소는 404 `NOT_FOUND` (존재 여부를 노출하지 않음) |
+| REQ-ACL-03 | 로그인하지 않은 요청은 401 |
+
+## 6. 외부 연동·오류 처리
+
+| ID | 요구사항 |
+|---|---|
+| REQ-NET-01 | `GET /api/shipping/estimate?zip=` zip은 숫자 5자리(아니면 422 `INVALID_ZIP`) |
+| REQ-NET-02 | 택배사 응답이 1.5초를 넘으면 2초 안에 504 `CARRIER_TIMEOUT` 반환 |
+| REQ-NET-03 | 택배사 연결 실패 시 503 `CARRIER_UNAVAILABLE` (500 금지) |
+
+## 7. 화면 (`GET /shop`)
+
+| ID | 요구사항 |
+|---|---|
+| REQ-UI-01 | 제목 "미니샵", 결제 버튼 문구는 정확히 "결제하기" |
+| REQ-UI-02 | 하단에 고객센터 번호 "고객센터 1588-0000" 표시 |
+| REQ-UI-03 | 품절 상품은 이름 옆에 "(품절)" 표시 |
+| REQ-ENV-01 | Chrome·Firefox·Safari(WebKit) 에서 결제 버튼이 보이고 문구가 같아야 한다 |
+| REQ-UX-01 | 결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다 (기준 미정) |
