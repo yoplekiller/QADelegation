@@ -11,11 +11,13 @@ from .runner import SutServer
 ORACLE_DIR = ROOT / "datasets" / "ground_truth" / "holdout2_oracles"
 
 
-def load(name: str) -> dict:
+def load(name: str, oracle_dir=None) -> dict:
+    """oracle_dir 기본 holdout2. holdout3 는 datasets/ground_truth/holdout3_oracles."""
     import sys
-    if str(ORACLE_DIR) not in sys.path:
-        sys.path.insert(0, str(ORACLE_DIR))
-    spec = importlib.util.spec_from_file_location(name, ORACLE_DIR / f"{name}.py")
+    d = oracle_dir or ORACLE_DIR
+    if str(d) not in sys.path:
+        sys.path.insert(0, str(d))
+    spec = importlib.util.spec_from_file_location(name, d / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod.ORACLES

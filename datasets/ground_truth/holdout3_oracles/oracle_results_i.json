@@ -1,0 +1,682 @@
+[
+ {
+  "id": "H3-B01",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1,\"email\":\"buyer1@test.com\",\"name\":\"신규회원\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1,\"email\":\"buyer1@test.com\",\"name\":\"신규회원\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1,\"email\":\"buyer1@test.com\",\"name\":\"신규회원\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B02",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B03",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"ACCOUNT_LOCKED\",\"message\":\"로그인 5회 실패로 계정이 잠겼습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B04",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: [3, 4, 8]"
+   ],
+   [
+    false,
+    "AssertionError: [3, 4, 8]"
+   ],
+   [
+    false,
+    "AssertionError: [3, 4, 8]"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B05",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: [7, 2, 1]"
+   ],
+   [
+    false,
+    "AssertionError: [7, 2, 1]"
+   ],
+   [
+    false,
+    "AssertionError: [7, 2, 1]"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B06",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: [{'id': 3, 'name': '한우 등심 300g', 'category': 'meat', 'price': 32000, 'stock': 0, 'description': '1++ 등급', 'sold_out': False}]"
+   ],
+   [
+    false,
+    "AssertionError: [{'id': 3, 'name': '한우 등심 300g', 'category': 'meat', 'price': 32000, 'stock': 0, 'description': '1++ 등급', 'sold_out': False}]"
+   ],
+   [
+    false,
+    "AssertionError: [{'id': 3, 'name': '한우 등심 300g', 'category': 'meat', 'price': 32000, 'stock': 0, 'description': '1++ 등급', 'sold_out': False}]"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B07",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}, {'product_id': 2, 'name': '바나나 1송이', 'price': 4500, 'qty': 3, 'line_total': 4500}], 'subtotal': 22500, 'sh"
+   ],
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}, {'product_id': 2, 'name': '바나나 1송이', 'price': 4500, 'qty': 3, 'line_total': 4500}], 'subtotal': 22500, 'sh"
+   ],
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}, {'product_id': 2, 'name': '바나나 1송이', 'price': 4500, 'qty': 3, 'line_total': 4500}], 'subtotal': 22500, 'sh"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B08",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 3, 'name': '한우 등심 300g', 'price': 32000, 'qty': 1, 'line_total': 32000}], 'subtotal': 32000, 'shipping_fee': 3000, 'discount': 320"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 3, 'name': '한우 등심 300g', 'price': 32000, 'qty': 1, 'line_total': 32000}], 'subtotal': 32000, 'shipping_fee': 3000, 'discount': 320"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 3, 'name': '한우 등심 300g', 'price': 32000, 'qty': 1, 'line_total': 32000}], 'subtotal': 32000, 'shipping_fee': 3000, 'discount': 320"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B09",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 1800, 't"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 1800, 't"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 1800, 't"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B10",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: ({'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'total"
+   ],
+   [
+    false,
+    "AssertionError: ({'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'total"
+   ],
+   [
+    false,
+    "AssertionError: ({'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 9000}], 'subtotal': 9000, 'shipping_fee': 3000, 'discount': 0, 'total"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B11",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PREPARING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amo"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PREPARING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amo"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PREPARING\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amo"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B12",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_STATUS\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_STATUS\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_STATUS\",\"message\":\"배송이 시작된 주문은 취소할 수 없습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B13",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B14",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B15",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"FORBIDDEN\",\"message\":\"권한이 없습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"FORBIDDEN\",\"message\":\"권한이 없습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"FORBIDDEN\",\"message\":\"권한이 없습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B16",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"zip\":\"10000\",\"days\":2}"
+   ],
+   [
+    false,
+    "AssertionError: {\"zip\":\"10000\",\"days\":2}"
+   ],
+   [
+    false,
+    "AssertionError: {\"zip\":\"10000\",\"days\":2}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B17",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"CARRIER_UNAVAILABLE\",\"message\":\"택배사 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"CARRIER_UNAVAILABLE\",\"message\":\"택배사 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"CARRIER_UNAVAILABLE\",\"message\":\"택배사 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B18",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"택배사 연결에 실패했습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"택배사 연결에 실패했습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"택배사 연결에 실패했습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B19",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: ('firefox', '상품 목록')"
+   ],
+   [
+    false,
+    "AssertionError: ('firefox', '상품 목록')"
+   ],
+   [
+    false,
+    "AssertionError: ('firefox', '상품 목록')"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ },
+ {
+  "id": "H3-B20",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true
+ }
+]
