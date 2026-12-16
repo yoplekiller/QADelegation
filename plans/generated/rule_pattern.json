@@ -1,0 +1,426 @@
+{
+ "meta": {
+  "planner": "rule-pattern",
+  "provider": null,
+  "is_mock": false,
+  "cost_usd": 0
+ },
+ "tests": [
+  {
+   "id": "TC-PAT-01",
+   "title": "로그인 성공 → 받은 토큰으로 인증 API 즉시 호출 성공",
+   "requirement_ids": [
+    "REQ-AUTH-04"
+   ],
+   "area": "auth",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/login",
+     "save": "r",
+     "json": {
+      "email": "buyer1@test.com",
+      "password": "Passw0rd!"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "r.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "ne",
+     "target": "r.json.token",
+     "expected": null
+    },
+    {
+     "action": "login",
+     "email": "buyer1@test.com",
+     "password": "Passw0rd!",
+     "save": "u"
+    },
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/cart",
+     "save": "c",
+     "auth": "u"
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "c.status",
+     "expected": 300
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-02",
+   "title": "로그인 직후(시계 이동 없음) 세션 유효",
+   "requirement_ids": [
+    "REQ-SESS-01"
+   ],
+   "area": "session",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "login",
+     "email": "buyer1@test.com",
+     "password": "Passw0rd!",
+     "save": "u"
+    },
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/cart",
+     "save": "c",
+     "auth": "u"
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "c.status",
+     "expected": 300
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-03",
+   "title": "상품명 중간 글자 '과' 검색 → '사과 1kg' 포함, 모든 결과가 '과' 포함",
+   "requirement_ids": [
+    "REQ-SRCH-01"
+   ],
+   "area": "search",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/products",
+     "save": "r",
+     "params": {
+      "q": "과"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "r.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "r.json.items[*].id",
+     "expected": 1
+    },
+    {
+     "action": "assert",
+     "kind": "all",
+     "target": "r.json.items[*].name",
+     "expected": "과",
+     "op": "contains"
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-04",
+   "title": "sort=price_asc → 가격 오름차순",
+   "requirement_ids": [
+    "REQ-SRCH-03"
+   ],
+   "area": "search",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/products",
+     "save": "r",
+     "params": {
+      "sort": "price_asc"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "r.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "sorted",
+     "target": "r.json.items[*].price",
+     "expected": "asc"
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-05",
+   "title": "sort=price_desc → 가격 내림차순",
+   "requirement_ids": [
+    "REQ-SRCH-03"
+   ],
+   "area": "search",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/products",
+     "save": "r",
+     "params": {
+      "sort": "price_desc"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "r.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "sorted",
+     "target": "r.json.items[*].price",
+     "expected": "desc"
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-06",
+   "title": "sort=name → 이름순",
+   "requirement_ids": [
+    "REQ-SRCH-03"
+   ],
+   "area": "search",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/products",
+     "save": "r",
+     "params": {
+      "sort": "name"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "r.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "sorted",
+     "target": "r.json.items[*].name",
+     "expected": "asc"
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-07",
+   "title": "'닭가슴살 1kg' 1개+쿠폰: 소계 12,000·배송비 3,000·할인 1,200 → 결제 13,800",
+   "requirement_ids": [
+    "REQ-ORD-01",
+    "REQ-ORD-02"
+   ],
+   "area": "calculation",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "login",
+     "email": "buyer1@test.com",
+     "password": "Passw0rd!",
+     "save": "u"
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/cart/items",
+     "save": "a",
+     "auth": "u",
+     "json": {
+      "product_id": 8,
+      "qty": 1
+     }
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/orders",
+     "save": "o",
+     "auth": "u",
+     "json": {
+      "coupon_code": "WELCOME10"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "o.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "o.json.shipping_fee",
+     "expected": 3000
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "o.json.discount",
+     "expected": 1200
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "o.json.total",
+     "expected": 13800
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "o.json.payment.amount",
+     "expected": 13800
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-08",
+   "title": "배송비 붙은 주문 취소 → 환불 13,800원(배송비 포함, 소계 12,000와 다름)",
+   "requirement_ids": [
+    "REQ-PAY-01"
+   ],
+   "area": "payment",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "login",
+     "email": "buyer1@test.com",
+     "password": "Passw0rd!",
+     "save": "u"
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/cart/items",
+     "save": "a",
+     "auth": "u",
+     "json": {
+      "product_id": 8,
+      "qty": 1
+     }
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/orders",
+     "save": "o",
+     "auth": "u",
+     "json": {
+      "coupon_code": "WELCOME10"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "o.status",
+     "expected": 300
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/orders/{{o.json.id}}/cancel",
+     "save": "x",
+     "auth": "u"
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "x.status",
+     "expected": 300
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "x.json.refund_amount",
+     "expected": 13800
+    }
+   ]
+  },
+  {
+   "id": "TC-PAT-09",
+   "title": "재고 10개 상품을 정확히 10개 주문 → 성공, 재고 0",
+   "requirement_ids": [
+    "REQ-ORD-01",
+    "REQ-ORD-03"
+   ],
+   "area": "cart_order",
+   "source": "rule-pattern",
+   "steps": [
+    {
+     "action": "login",
+     "email": "buyer1@test.com",
+     "password": "Passw0rd!",
+     "save": "u"
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/cart/items",
+     "save": "a",
+     "auth": "u",
+     "json": {
+      "product_id": 3,
+      "qty": 10
+     }
+    },
+    {
+     "action": "http",
+     "method": "POST",
+     "path": "/api/orders",
+     "save": "o",
+     "auth": "u",
+     "json": {}
+    },
+    {
+     "action": "assert",
+     "kind": "lt",
+     "target": "o.status",
+     "expected": 300
+    },
+    {
+     "action": "http",
+     "method": "GET",
+     "path": "/api/products",
+     "save": "r",
+     "params": {
+      "q": "한우"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "r.json.items.0.id",
+     "expected": 3
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "r.json.items.0.stock",
+     "expected": 0
+    }
+   ]
+  }
+ ],
+ "notes": [],
+ "rejected": [],
+ "skipped": []
+}
