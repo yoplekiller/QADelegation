@@ -76,3 +76,8 @@
 - 결함 생성 기록 (2026-12-16, 어떤 계획도 holdout3 로 실행하기 전):
   - **I 원문 형태 편차**: 사용자가 GPT 응답을 엑셀(`holdout3.xlsx`)로 정리해 전달. 엑셀 스스로 "원문 대체본이 아닌 구조화 기록"이라 적음 — GPT 텍스트 원문은 받지 못했다. 엑셀을 바이트 그대로 `datasets/ground_truth/holdout3_independent_raw.xlsx` 에, 셀 값을 `holdout3_independent_raw.md` 에 수정 없이 보존하고 이것을 원문으로 쓴다. 정리 과정에서 내용이 바뀌었는지는 확인할 수 없다(한계).
   - 판정·해석·라벨: `holdout3_interpretation.md`(구현 전 커밋). 본 20개 모두 채택, 제외 0, 예비 미사용. 경계 3 / 비경계 17.
+  - **SUT 삽입**: `fault("H3-Bxx")` 스위치 삽입만(75줄 추가, 삭제 0, `scripts/h3_insert.py`). 삽입 위치를 직접 기록해 변형 100개(66개 이동)·릴리스 구성요소(12개 이동) 오프셋 재계산, 원문 일치 전부 확인. SUT sha `8cb7201670d0f024` → `0b40cf94458f4ad4`.
+  - **I Oracle**: 20/20 clean 3/3 PASS + 결함 3/3 FAIL(실패 사유가 서술한 결함 동작과 일치함을 메시지로 확인). 예비 미사용.
+  - **G**: 고정 SUT 에서 후보 244개(mutation v1 + mutation2, 중복 제거) → seed 20261216 순서, §3-1 #1 제외 73·#3 기존 변형과 동일 94·연산자 상한(5) 56 → 통과 21개. 그중 Oracle 불가 3(§3-1#2: 주문 시점 재고 재확인·장바구니 줄 price·없는 쿠폰 코드 — 명세에 없음), holdout3 I 와 동일 1(§3-1#4: 택배사 시간 초과 코드 = H3-B17) → **17개 채택, 17/17 관측**. 후보가 바닥나 20개에 3개 모자람 — 연산자 상한은 holdout2 구현과 같이 Oracle 전 단계에서 셈(기준 유지, 추가 후보 안 씀). 연산자: VAR 3·CRL 5·SDL 5·ARG 1·RVR 3.
+  - 라벨: I = 원문 requirement·severity, 경계 3(B06·B08·B16). G = `oracles_g.LABELS`(Oracle 실행 전 커밋 01156c3), severity = 요구사항 impact 최댓값. **결함 37개(I 20 + G 17), 경계 9 / 비경계 28.**
+  - 계획: `plans/holdout3/{v}+rp.json`(AI+경계 40+패턴 9)·`{v}+generic.json`(AI+일반 40), 8계획. 집계 코드 `qadf/report/holdout3.py` 를 run 전에 커밋.

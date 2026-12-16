@@ -3636,3 +3636,528 @@ mutants:
   observability: OBSERVED_BY_ORACLE
   ground_truth_source: holdout2 결함별 Oracle(datasets/ground_truth/holdout2_oracles/oracles_g.py),
     clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G01
+  op: VAR
+  func: cart_view
+  line: 292
+  start: 11923
+  end: 11930
+  original: '"price"'
+  replacement: '"stock"'
+  context: '"line_total": p["price"] * qty})'
+  split: holdout3
+  source: mutation
+  type: wrong_variable
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: '"line_total": p["price"] * qty}) 에서 ''"price"''→''"stock"'''
+  defect_id: H3-G01
+  defect_family_id: LOC-cart_view-L292
+  mutation_location: sut/app.py:292 (cart_view)
+  mutation_operator: VAR
+  root_cause_type: wrong_variable
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G02
+  op: VAR
+  func: api_cart_add
+  line: 331
+  start: 13943
+  end: 13950
+  original: '"stock"'
+  replacement: '"price"'
+  context: 'if new_qty > p["stock"]:'
+  split: holdout3
+  source: mutation
+  type: wrong_variable
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-02
+  severity: medium
+  area: cart_order
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if new_qty > p["stock"]: 에서 ''"stock"''→''"price"'''
+  defect_id: H3-G02
+  defect_family_id: LOC-api_cart_add-L331
+  mutation_location: sut/app.py:331 (api_cart_add)
+  mutation_operator: VAR
+  root_cause_type: wrong_variable
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G03
+  op: CRL
+  func: api_cart_add
+  line: 317
+  start: 13239
+  end: 13241
+  original: '10'
+  replacement: '0'
+  context: 'if not (min_qty <= body.qty <= 10):'
+  split: holdout3
+  source: mutation
+  type: wrong_constant
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  area: boundary
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (min_qty <= body.qty <= 10): 에서 ''10''→''0'''
+  defect_id: H3-G03
+  defect_family_id: LOC-api_cart_add-L317
+  mutation_location: sut/app.py:317 (api_cart_add)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G04
+  op: CRL
+  func: api_signup
+  line: 160
+  start: 5437
+  end: 5439
+  original: '20'
+  replacement: '200'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: holdout3
+  source: mutation
+  type: wrong_constant
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''20''→''200'''
+  defect_id: H3-G04
+  defect_family_id: LOC-api_signup-L160
+  mutation_location: sut/app.py:160 (api_signup)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G06
+  op: CRL
+  func: api_signup
+  line: 160
+  start: 5406
+  end: 5407
+  original: '1'
+  replacement: '10'
+  context: 'if not (1 <= len(body.name.strip()) <= 20):'
+  split: holdout3
+  source: mutation
+  type: wrong_constant
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if not (1 <= len(body.name.strip()) <= 20): 에서 ''1''→''10'''
+  defect_id: H3-G06
+  defect_family_id: LOC-api_signup-L160
+  mutation_location: sut/app.py:160 (api_signup)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G07
+  op: SDL
+  func: api_signup
+  line: 178
+  start: 6808
+  end: 6966
+  original: "STATE[\"users\"][body.email] = {\"id\": uid, \"email\": body.email, \"\
+    password\": body.password,\n                                  \"name\": body.name,\
+    \ \"role\": \"buyer\"}"
+  replacement: pass
+  context: 'STATE["users"][body.email] = {"id": uid, "email": body.email, "password":
+    body.password,'
+  split: holdout3
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-04
+  severity: high
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: "STATE[\"users\"][body.email] = {\"id\": uid, \"email\": body.email, \"\
+    password\": body.password, 에서 'STATE[\"users\"][body.email] = {\"id\": uid, \"\
+    email\": body.email, \"password\": body.password,\n                          \
+    \        \"name\": body.name, \"role\": \"buyer\"}'→'pass'"
+  defect_id: H3-G07
+  defect_family_id: LOC-api_signup-L178
+  mutation_location: sut/app.py:178 (api_signup)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G09
+  op: CRL
+  func: api_order
+  line: 386
+  start: 16305
+  end: 16308
+  original: '100'
+  replacement: '1000'
+  context: discount = cv["subtotal"] * c["rate"] // 100
+  split: holdout3
+  source: mutation
+  type: wrong_constant
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-ORD-02
+  severity: high
+  area: calculation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: discount = cv["subtotal"] * c["rate"] // 100 에서 '100'→'1000'
+  defect_id: H3-G09
+  defect_family_id: LOC-api_order-L386
+  mutation_location: sut/app.py:386 (api_order)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G10
+  op: SDL
+  func: api_admin_status
+  line: 493
+  start: 21635
+  end: 21660
+  original: o["status"] = body.status
+  replacement: pass
+  context: o["status"] = body.status
+  split: holdout3
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o["status"] = body.status 에서 'o["status"] = body.status'→'pass'
+  defect_id: H3-G10
+  defect_family_id: LOC-api_admin_status-L493
+  mutation_location: sut/app.py:493 (api_admin_status)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G11
+  op: VAR
+  func: api_products
+  line: 259
+  start: 10837
+  end: 10844
+  original: '"price"'
+  replacement: '"stock"'
+  context: items = [p for p in items if p["price"] <= max_price]
+  split: holdout3
+  source: mutation
+  type: wrong_variable
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  area: search
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: items = [p for p in items if p["price"] <= max_price] 에서 '"price"'→'"stock"'
+  defect_id: H3-G11
+  defect_family_id: LOC-api_products-L259
+  mutation_location: sut/app.py:259 (api_products)
+  mutation_operator: VAR
+  root_cause_type: wrong_variable
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G12
+  op: SDL
+  func: api_login
+  line: 205
+  start: 8195
+  end: 8271
+  original: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email,
+    0) + 1
+  replacement: pass
+  context: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0)
+    + 1
+  split: holdout3
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0)
+    + 1 에서 'STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email,
+    0) + 1'→'pass'
+  defect_id: H3-G12
+  defect_family_id: LOC-api_login-L205
+  mutation_location: sut/app.py:205 (api_login)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G13
+  op: ARG
+  func: api_admin_status
+  line: 491
+  start: 21481
+  end: 21499
+  original: o["status"], set()
+  replacement: set(), o["status"]
+  context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status
+    == "CANCELED":'
+  split: holdout3
+  source: mutation
+  type: wrong_argument_order
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  area: state_transition
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status
+    == "CANCELED": 에서 ''o["status"], set()''→''set(), o["status"]'''
+  defect_id: H3-G13
+  defect_family_id: LOC-api_admin_status-L491
+  mutation_location: sut/app.py:491 (api_admin_status)
+  mutation_operator: ARG
+  root_cause_type: wrong_argument_order
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G14
+  op: RVR
+  func: api_order_cancel
+  line: 456
+  start: 19881
+  end: 19891
+  original: '"CANCELED"'
+  replacement: '"APPROVED"'
+  context: o["status"] = "CANCELED"
+  split: holdout3
+  source: mutation
+  type: wrong_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-PAY-01
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o["status"] = "CANCELED" 에서 '"CANCELED"'→'"APPROVED"'
+  defect_id: H3-G14
+  defect_family_id: LOC-api_order_cancel-L456
+  mutation_location: sut/app.py:456 (api_order_cancel)
+  mutation_operator: RVR
+  root_cause_type: wrong_value
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G15
+  op: SDL
+  func: api_order
+  line: 396
+  start: 16733
+  end: 16794
+  original: STATE["products"][line["product_id"]]["stock"] -= line["qty"]
+  replacement: pass
+  context: STATE["products"][line["product_id"]]["stock"] -= line["qty"]
+  split: holdout3
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-ORD-03
+  severity: high
+  area: data_integrity
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: STATE["products"][line["product_id"]]["stock"] -= line["qty"] 에서 'STATE["products"][line["product_id"]]["stock"]
+    -= line["qty"]'→'pass'
+  defect_id: H3-G15
+  defect_family_id: LOC-api_order-L396
+  mutation_location: sut/app.py:396 (api_order)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G16
+  op: RVR
+  func: api_login
+  line: 206
+  start: 8300
+  end: 8321
+  original: '"INVALID_CREDENTIALS"'
+  replacement: '"INVALID_EMAIL"'
+  context: raise ApiError(401, "INVALID_CREDENTIALS", "이메일 또는 비밀번호가 올바르지 않습니다.")
+  split: holdout3
+  source: mutation
+  type: wrong_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: raise ApiError(401, "INVALID_CREDENTIALS", "이메일 또는 비밀번호가 올바르지 않습니다.") 에서
+    '"INVALID_CREDENTIALS"'→'"INVALID_EMAIL"'
+  defect_id: H3-G16
+  defect_family_id: LOC-api_login-L206
+  mutation_location: sut/app.py:206 (api_login)
+  mutation_operator: RVR
+  root_cause_type: wrong_value
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G17
+  op: SDL
+  func: api_order_cancel
+  line: 460
+  start: 20076
+  end: 20111
+  original: o["payment"]["status"] = "REFUNDED"
+  replacement: pass
+  context: o["payment"]["status"] = "REFUNDED"
+  split: holdout3
+  source: mutation
+  type: missing_statement
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-PAY-01
+  severity: critical
+  area: payment
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: o["payment"]["status"] = "REFUNDED" 에서 'o["payment"]["status"] = "REFUNDED"'→'pass'
+  defect_id: H3-G17
+  defect_family_id: LOC-api_order_cancel-L460
+  mutation_location: sut/app.py:460 (api_order_cancel)
+  mutation_operator: SDL
+  root_cause_type: missing_statement
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G18
+  op: CRL
+  func: LOCK_AFTER
+  line: 32
+  start: 832
+  end: 833
+  original: '5'
+  replacement: '50'
+  context: LOCK_AFTER = 5
+  split: holdout3
+  source: mutation
+  type: wrong_constant
+  boundary: true
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  area: auth
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: LOCK_AFTER = 5 에서 '5'→'50'
+  defect_id: H3-G18
+  defect_family_id: LOC-LOCK_AFTER-L32
+  mutation_location: sut/app.py:32 (LOCK_AFTER)
+  mutation_operator: CRL
+  root_cause_type: wrong_constant
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL
+- id: H3-G21
+  op: RVR
+  func: api_signup
+  line: 156
+  start: 5149
+  end: 5164
+  original: '"INVALID_EMAIL"'
+  replacement: '"INVALID_NAME"'
+  context: raise ApiError(422, "INVALID_EMAIL", "올바른 이메일 형식이 아닙니다.")
+  split: holdout3
+  source: mutation
+  type: wrong_value
+  boundary: false
+  verified: true
+  intermittent: false
+  requirement_ids:
+  - REQ-AUTH-01
+  severity: medium
+  area: validation
+  expected: clean 과 같은 동작(요구사항대로)
+  actual: raise ApiError(422, "INVALID_EMAIL", "올바른 이메일 형식이 아닙니다.") 에서 '"INVALID_EMAIL"'→'"INVALID_NAME"'
+  defect_id: H3-G21
+  defect_family_id: LOC-api_signup-L156
+  mutation_location: sut/app.py:156 (api_signup)
+  mutation_operator: RVR
+  root_cause_type: wrong_value
+  dataset_version: holdout3-G
+  observability: OBSERVED_BY_ORACLE
+  ground_truth_source: holdout3 결함별 Oracle(datasets/ground_truth/holdout3_oracles/oracles_g.py),
+    clean 3/3 PASS + 변형 3/3 FAIL

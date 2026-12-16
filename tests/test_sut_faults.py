@@ -19,11 +19,11 @@ def cart_30000(c, h):
 
 def test_every_fault_has_required_fields():
     faults = yaml.safe_load((ROOT / "datasets/ground_truth/faults.yaml").read_text(encoding="utf-8"))["faults"]
-    assert len(faults) == 34  # 수작업 18 + holdout2 I 16 (5ee11cc)
-    assert {f["split"] for f in faults} == {"dev", "holdout", "datadep", "holdout2"}
+    assert len(faults) == 54  # 수작업 18 + holdout2 I 16 (5ee11cc) + holdout3 I 20
+    assert {f["split"] for f in faults} == {"dev", "holdout", "datadep", "holdout2", "holdout3"}
     for f in faults:
         keys = ("id", "requirement_ids", "repro", "expected", "actual", "severity", "impact", "type", "area")
-        if f["split"] == "holdout2":   # holdout2 I 라벨은 impact 없이 고정됨(5ee11cc, 사후 수정 금지)
+        if f["split"] in ("holdout2", "holdout3"):   # holdout2·3 I 라벨은 impact 없이 고정됨(5ee11cc, 사후 수정 금지)
             keys = tuple(k for k in keys if k != "impact")
         for k in keys:
             assert f.get(k), (f["id"], k)

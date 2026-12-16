@@ -1,0 +1,827 @@
+[
+ {
+  "id": "H3-G01",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 50}], 'subtotal': 50, 'shipping_fee': 3000, 'total': 3050}"
+   ],
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 50}], 'subtotal': 50, 'shipping_fee': 3000, 'total': 3050}"
+   ],
+   [
+    false,
+    "AssertionError: {'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 1, 'line_total': 50}], 'subtotal': 50, 'shipping_fee': 3000, 'total': 3050}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "VAR",
+   "func": "cart_view",
+   "line": 292,
+   "start": 11923,
+   "end": 11930,
+   "original": "\"price\"",
+   "replacement": "\"stock\"",
+   "context": "\"line_total\": p[\"price\"] * qty})",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G02",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ],
+   [
+    false,
+    "AssertionError: {\"items\":[{\"product_id\":3,\"name\":\"한우 등심 300g\",\"price\":32000,\"qty\":11,\"line_total\":352000}],\"subtotal\":352000,\"shipping_fee\":0,\"total\":352000}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "VAR",
+   "func": "api_cart_add",
+   "line": 331,
+   "start": 13943,
+   "end": 13950,
+   "original": "\"stock\"",
+   "replacement": "\"price\"",
+   "context": "if new_qty > p[\"stock\"]:",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G03",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_QTY\",\"message\":\"수량은 1~10개만 담을 수 있습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_QTY\",\"message\":\"수량은 1~10개만 담을 수 있습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_QTY\",\"message\":\"수량은 1~10개만 담을 수 있습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "CRL",
+   "func": "api_cart_add",
+   "line": 317,
+   "start": 13239,
+   "end": 13241,
+   "original": "10",
+   "replacement": "0",
+   "context": "if not (min_qty <= body.qty <= 10):",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G04",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":100,\"email\":\"g04@test.com\",\"name\":\"가가가가가가가가가가가가가가가가가가가가가\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":100,\"email\":\"g04@test.com\",\"name\":\"가가가가가가가가가가가가가가가가가가가가가\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":100,\"email\":\"g04@test.com\",\"name\":\"가가가가가가가가가가가가가가가가가가가가가\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "CRL",
+   "func": "api_signup",
+   "line": 160,
+   "start": 5437,
+   "end": 5439,
+   "original": "20",
+   "replacement": "200",
+   "context": "if not (1 <= len(body.name.strip()) <= 20):",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G05",
+  "cand": {
+   "op": "VAR",
+   "func": "api_order",
+   "line": 391,
+   "start": 16491,
+   "end": 16498,
+   "original": "\"stock\"",
+   "replacement": "\"price\"",
+   "context": "if line[\"qty\"] > p[\"stock\"]:",
+   "skip": null
+  },
+  "excluded": "주문 시점 재고 재확인 — 장바구니에 담긴 뒤 재고가 줄었을 때 주문 동작이 명세에 없음"
+ },
+ {
+  "id": "H3-G06",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"이름은 1~20자여야 합니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "CRL",
+   "func": "api_signup",
+   "line": 160,
+   "start": 5406,
+   "end": 5407,
+   "original": "1",
+   "replacement": "10",
+   "context": "if not (1 <= len(body.name.strip()) <= 20):",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G07",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_CREDENTIALS\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_CREDENTIALS\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_CREDENTIALS\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "SDL",
+   "func": "api_signup",
+   "line": 178,
+   "start": 6808,
+   "end": 6966,
+   "original": "STATE[\"users\"][body.email] = {\"id\": uid, \"email\": body.email, \"password\": body.password,\n                                  \"name\": body.name, \"role\": \"buyer\"}",
+   "replacement": "pass",
+   "context": "STATE[\"users\"][body.email] = {\"id\": uid, \"email\": body.email, \"password\": body.password,",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G08",
+  "cand": {
+   "op": "VAR",
+   "func": "cart_view",
+   "line": 291,
+   "start": 11863,
+   "end": 11870,
+   "original": "\"price\"",
+   "replacement": "\"stock\"",
+   "context": "lines.append({\"product_id\": pid, \"name\": p[\"name\"], \"price\": p[\"price\"], \"qty\": qty,",
+   "skip": null
+  },
+  "excluded": "장바구니 줄의 price 필드 — 명세는 subtotal·shipping_fee·total 만 규정(line_total 정상)"
+ },
+ {
+  "id": "H3-G09",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 180, 'to"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 180, 'to"
+   ],
+   [
+    false,
+    "AssertionError: {'id': 1001, 'user_id': 1, 'status': 'PAID', 'items': [{'product_id': 1, 'name': '사과 1kg', 'price': 9000, 'qty': 2, 'line_total': 18000}], 'subtotal': 18000, 'shipping_fee': 3000, 'discount': 180, 'to"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "CRL",
+   "func": "api_order",
+   "line": 386,
+   "start": 16305,
+   "end": 16308,
+   "original": "100",
+   "replacement": "1000",
+   "context": "discount = cv[\"subtotal\"] * c[\"rate\"] // 100",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G10",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amount\":"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amount\":"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"PAID\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amount\":"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "SDL",
+   "func": "api_admin_status",
+   "line": 493,
+   "start": 21635,
+   "end": 21660,
+   "original": "o[\"status\"] = body.status",
+   "replacement": "pass",
+   "context": "o[\"status\"] = body.status",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G11",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: [{'id': 1, 'name': '사과 1kg', 'category': 'fruit', 'price': 9000, 'stock': 50, 'description': '국내산 사과', 'sold_out': False}, {'id': 2, 'name': '바나나 1송이', 'category': 'fruit', 'price': 4500, 'stock': 30,"
+   ],
+   [
+    false,
+    "AssertionError: [{'id': 1, 'name': '사과 1kg', 'category': 'fruit', 'price': 9000, 'stock': 50, 'description': '국내산 사과', 'sold_out': False}, {'id': 2, 'name': '바나나 1송이', 'category': 'fruit', 'price': 4500, 'stock': 30,"
+   ],
+   [
+    false,
+    "AssertionError: [{'id': 1, 'name': '사과 1kg', 'category': 'fruit', 'price': 9000, 'stock': 50, 'description': '국내산 사과', 'sold_out': False}, {'id': 2, 'name': '바나나 1송이', 'category': 'fruit', 'price': 4500, 'stock': 30,"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "VAR",
+   "func": "api_products",
+   "line": 259,
+   "start": 10837,
+   "end": 10844,
+   "original": "\"price\"",
+   "replacement": "\"stock\"",
+   "context": "items = [p for p in items if p[\"price\"] <= max_price]",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G12",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"token\":\"1b45205d06703a81fcdbb28a61d7b4de\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"token\":\"42ca0f102748a3b1d8693dbb51e6ae7c\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"token\":\"6f3876502e954aad9f6c978805678367\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "SDL",
+   "func": "api_login",
+   "line": 205,
+   "start": 8195,
+   "end": 8271,
+   "original": "STATE[\"fail_count\"][body.email] = STATE[\"fail_count\"].get(body.email, 0) + 1",
+   "replacement": "pass",
+   "context": "STATE[\"fail_count\"][body.email] = STATE[\"fail_count\"].get(body.email, 0) + 1",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G13",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: Internal Server Error"
+   ],
+   [
+    false,
+    "AssertionError: Internal Server Error"
+   ],
+   [
+    false,
+    "AssertionError: Internal Server Error"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "ARG",
+   "func": "api_admin_status",
+   "line": 491,
+   "start": 21481,
+   "end": 21499,
+   "original": "o[\"status\"], set()",
+   "replacement": "set(), o[\"status\"]",
+   "context": "if body.status not in TRANSITIONS.get(o[\"status\"], set()) or body.status == \"CANCELED\":",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G14",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"APPROVED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"APPROVED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"APPROVED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "RVR",
+   "func": "api_order_cancel",
+   "line": 456,
+   "start": 19881,
+   "end": 19891,
+   "original": "\"CANCELED\"",
+   "replacement": "\"APPROVED\"",
+   "context": "o[\"status\"] = \"CANCELED\"",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G15",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ],
+   [
+    false,
+    "AssertionError: "
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "SDL",
+   "func": "api_order",
+   "line": 396,
+   "start": 16733,
+   "end": 16794,
+   "original": "STATE[\"products\"][line[\"product_id\"]][\"stock\"] -= line[\"qty\"]",
+   "replacement": "pass",
+   "context": "STATE[\"products\"][line[\"product_id\"]][\"stock\"] -= line[\"qty\"]",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G16",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_EMAIL\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_EMAIL\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_EMAIL\",\"message\":\"이메일 또는 비밀번호가 올바르지 않습니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "RVR",
+   "func": "api_login",
+   "line": 206,
+   "start": 8300,
+   "end": 8321,
+   "original": "\"INVALID_CREDENTIALS\"",
+   "replacement": "\"INVALID_EMAIL\"",
+   "context": "raise ApiError(401, \"INVALID_CREDENTIALS\", \"이메일 또는 비밀번호가 올바르지 않습니다.\")",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G17",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ],
+   [
+    false,
+    "AssertionError: {\"id\":1001,\"user_id\":1,\"status\":\"CANCELED\",\"items\":[{\"product_id\":1,\"name\":\"사과 1kg\",\"price\":9000,\"qty\":1,\"line_total\":9000}],\"subtotal\":9000,\"shipping_fee\":3000,\"discount\":0,\"total\":12000,\"refund_amou"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "SDL",
+   "func": "api_order_cancel",
+   "line": 460,
+   "start": 20076,
+   "end": 20111,
+   "original": "o[\"payment\"][\"status\"] = \"REFUNDED\"",
+   "replacement": "pass",
+   "context": "o[\"payment\"][\"status\"] = \"REFUNDED\"",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G18",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"token\":\"ceee4705d7d36bceb3f9228c40e3cd8c\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"token\":\"de771676450a560fcf5209d013b5d391\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ],
+   [
+    false,
+    "AssertionError: {\"token\":\"ec636956e0cdf4804f30741c70d75bc3\",\"user\":{\"id\":1,\"name\":\"구매자1\",\"role\":\"buyer\"}}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "CRL",
+   "func": "LOCK_AFTER",
+   "line": 32,
+   "start": 832,
+   "end": 833,
+   "original": "5",
+   "replacement": "50",
+   "context": "LOCK_AFTER = 5",
+   "skip": null
+  }
+ },
+ {
+  "id": "H3-G19",
+  "cand": {
+   "op": "RVR",
+   "func": "api_order",
+   "line": 383,
+   "start": 16066,
+   "end": 16084,
+   "original": "\"COUPON_NOT_FOUND\"",
+   "replacement": "\"EMAIL_TAKEN\"",
+   "context": "raise ApiError(404, \"COUPON_NOT_FOUND\", \"쿠폰이 없습니다.\")",
+   "skip": null
+  },
+  "excluded": "없는 쿠폰 오류 코드 — 요구사항에 없음"
+ },
+ {
+  "id": "H3-G20",
+  "cand": {
+   "op": "RVR",
+   "func": "api_estimate",
+   "line": 542,
+   "start": 24012,
+   "end": 24029,
+   "original": "\"CARRIER_TIMEOUT\"",
+   "replacement": "\"CARRIER_UNAVAILABLE\"",
+   "context": "raise ApiError(504, \"CARRIER_TIMEOUT\", \"택배사 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.\")",
+   "skip": null
+  },
+  "excluded": "H3-B17(택배사 시간 초과 시 504 + CARRIER_UNAVAILABLE)과 동일"
+ },
+ {
+  "id": "H3-G21",
+  "clean": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  "fault": [
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"올바른 이메일 형식이 아닙니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"올바른 이메일 형식이 아닙니다.\"}"
+   ],
+   [
+    false,
+    "AssertionError: {\"code\":\"INVALID_NAME\",\"message\":\"올바른 이메일 형식이 아닙니다.\"}"
+   ]
+  ],
+  "clean_pass": 3,
+  "fault_fail": 3,
+  "observed": true,
+  "cand": {
+   "op": "RVR",
+   "func": "api_signup",
+   "line": 156,
+   "start": 5149,
+   "end": 5164,
+   "original": "\"INVALID_EMAIL\"",
+   "replacement": "\"INVALID_NAME\"",
+   "context": "raise ApiError(422, \"INVALID_EMAIL\", \"올바른 이메일 형식이 아닙니다.\")",
+   "skip": null
+  }
+ }
+]

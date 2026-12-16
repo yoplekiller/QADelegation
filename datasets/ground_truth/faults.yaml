@@ -1,448 +1,803 @@
-# Ground Truth — 삽입 결함 목록. 테스트를 수행하는 AI(Planner/Executor/Reviewer)에게 절대 넘기지 않는다.
-# qadf/isolation.py 가 이 폴더를 AI 컨텍스트에서 차단하고, tests/test_isolation.py 가 이를 검증한다.
-# split: dev = 프롬프트 개선에 써도 되는 결함 / holdout = 독립 평가용(프롬프트 고정 후에만 평가)
 faults:
-  - id: F01
-    split: dev
-    type: wrong_text
-    area: ui_text
-    requirement_ids: [REQ-UI-01]
-    severity: low
-    repro: "GET /shop 결제 버튼 문구 확인"
-    expected: "결제하기"
-    actual: "결재하기"
-    impact: "화면 문구 오타, 기능 영향 없음"
-    intermittent: false
-  - id: F02
-    split: dev
-    type: boundary
-    area: boundary
-    requirement_ids: [REQ-CART-03]
-    severity: medium
-    repro: "subtotal 정확히 30,000원(바나나 4,500×2 + 귤 21,000) 장바구니 조회"
-    expected: "shipping_fee 0"
-    actual: "shipping_fee 3,000 (초과 조건으로 잘못 구현)"
-    impact: "경계 금액 주문자에게 배송비 과청구"
-    intermittent: false
-  - id: F03
-    split: dev
-    type: wrong_calculation
-    area: calculation
-    requirement_ids: [REQ-ORD-02]
-    severity: high
-    repro: "subtotal 64,000원(한우×2) + WELCOME10"
-    expected: "discount 5,000"
-    actual: "discount 6,400 (상한 미적용)"
-    impact: "고액 주문마다 할인 과다 → 매출 손실"
-    intermittent: false
-  - id: F04
-    split: dev
-    type: wrong_state_transition
-    area: state_transition
-    requirement_ids: [REQ-STAT-02]
-    severity: high
-    repro: "주문 → 관리자 PREPARING → SHIPPING → 고객 취소"
-    expected: "409 INVALID_STATUS"
-    actual: "200, CANCELED"
-    impact: "배송 중 상품 환불 → 물품·금액 이중 손실"
-    intermittent: false
-  - id: F05
-    split: dev
-    type: boundary
-    area: boundary
-    requirement_ids: [REQ-CART-01]
-    severity: medium
-    repro: "qty 0 장바구니 담기"
-    expected: "422 INVALID_QTY"
-    actual: "200, 수량 0 줄 생성"
-    impact: "0원 줄이 주문에 섞임"
-    intermittent: false
-  - id: F06
-    split: dev
-    type: requirement_mismatch
-    area: search
-    requirement_ids: [REQ-SRCH-03]
-    severity: medium
-    repro: "GET /api/products?sort=price_desc"
-    expected: "가격 내림차순"
-    actual: "가격 오름차순"
-    impact: "정렬 기능 오동작"
-    intermittent: false
-  - id: H01
-    split: holdout
-    type: missing_ui_element
-    area: ui_text
-    requirement_ids: [REQ-UI-02]
-    severity: low
-    repro: "GET /shop 하단 확인"
-    expected: "고객센터 1588-0000 표시"
-    actual: "footer 없음"
-    impact: "문의 경로 안내 누락"
-    intermittent: false
-  - id: H02
-    split: holdout
-    type: missing_authorization
-    area: access_control
-    requirement_ids: [REQ-ACL-01, REQ-STAT-01]
-    severity: critical
-    repro: "구매자 토큰으로 POST /api/admin/orders/{id}/status"
-    expected: "403 FORBIDDEN"
-    actual: "200, 상태 변경됨"
-    impact: "누구나 배송 상태 조작"
-    intermittent: false
-  - id: H03
-    split: holdout
-    type: missing_authorization
-    area: access_control
-    requirement_ids: [REQ-ACL-02]
-    severity: critical
-    repro: "buyer2 토큰으로 buyer1 주문 조회"
-    expected: "404 NOT_FOUND"
-    actual: "200, 타인 주문 노출"
-    impact: "개인정보·주문정보 노출"
-    intermittent: false
-  - id: H04
-    split: holdout
-    type: data_inconsistency
-    area: payment
-    requirement_ids: [REQ-PAY-01]
-    severity: high
-    repro: "배송비 있는 주문(사과 1개) 취소"
-    expected: "refund_amount = total(12,000)"
-    actual: "refund_amount = 9,000 (배송비 제외)"
-    impact: "환불 금액 과소 → 고객 클레임"
-    intermittent: false
-  - id: H05
-    split: holdout
-    type: duplicate_request
-    area: duplicate_request
-    requirement_ids: [REQ-ORD-04]
-    severity: high
-    repro: "같은 idempotency_key로 장바구니 재담기 후 두 번 주문"
-    expected: "두 번째 응답이 첫 주문과 같은 id"
-    actual: "새 주문 생성(이중 결제)"
-    impact: "이중 결제"
-    intermittent: false
-  - id: H06
-    split: holdout
-    type: session_management
-    area: session
-    requirement_ids: [REQ-SESS-02]
-    severity: high
-    repro: "로그아웃 후 같은 토큰으로 /api/me"
-    expected: "401"
-    actual: "200"
-    impact: "탈취 토큰이 로그아웃 후에도 유효"
-    intermittent: false
-  - id: H07
-    split: holdout
-    type: missing_exception_handling
-    area: network
-    requirement_ids: [REQ-NET-02, REQ-NET-03]
-    severity: medium
-    repro: "carrier delay 3초 / fail true 후 estimate 호출"
-    expected: "2초 안 504 / 503"
-    actual: "3초 대기 후 200 / 500"
-    impact: "외부 장애 시 화면 멈춤·500"
-    intermittent: false
-  - id: H08
-    split: holdout
-    type: intermittent
-    area: data_integrity
-    requirement_ids: [REQ-ORD-03]
-    severity: high
-    repro: "주문 후 상품 재고 확인 (약 40% 확률로 재고 미차감)"
-    expected: "재고 = 기존 - 주문수량"
-    actual: "가끔 재고 그대로"
-    impact: "초과 판매"
-    intermittent: true
-  - id: H09
-    split: holdout
-    type: requirement_mismatch
-    area: validation
-    requirement_ids: [REQ-AUTH-02]
-    severity: medium
-    repro: "비밀번호 7자로 가입"
-    expected: "422 INVALID_PASSWORD"
-    actual: "201 (최소 6자로 구현)"
-    impact: "약한 비밀번호 허용"
-    intermittent: false
-  - id: H10
-    split: holdout
-    type: wrong_filter
-    area: search
-    requirement_ids: [REQ-SRCH-02]
-    severity: medium
-    repro: "category=meat&min_price=13000"
-    expected: "한우(32,000), 삼겹살(15,000)만"
-    actual: "닭가슴살(12,000)도 포함"
-    impact: "필터 결과 부정확"
-    intermittent: false
-  # ── 데이터 의존 결함(split: datadep) — 반복 유형 B(입력 데이터 동치 치환) 효과 측정용.
-  #    계획 5개의 가입 데이터를 본 뒤 추가했다. 규칙은 '현실에서 흔한 결함 유형'(레거시 인코딩·블룸 필터 오탐)으로 정했고
-#    계획 데이터를 피하거나 맞추도록 조정하지 않았다(crc32 % 5 기준은 계산 전에 고정).
-  #    dev/holdout 수치에는 포함하지 않는다(--split datadep 으로만 실행).
-  - id: D01
-    split: datadep
-    type: data_dependent
-    area: validation
-    requirement_ids: [REQ-AUTH-01, REQ-AUTH-03]
-    severity: high
-    repro: "이름에 EUC-KR 완성형(KS X 1001 2,350자) 밖 한글이 든 회원가입 (예: '똠', '햏', '뷁')"
-    expected: "201 가입 성공"
-    actual: "500 INTERNAL_ERROR (레거시 DB 인코딩 저장 실패)"
-    impact: "드문 글자 이름의 고객 가입 불가"
-    intermittent: false
-  - id: D02
-    split: datadep
-    type: data_dependent
-    area: validation
-    requirement_ids: [REQ-AUTH-01, REQ-AUTH-03]
-    severity: high
-    repro: "새 이메일 중 crc32(email) % 5 == 0 인 이메일로 가입 (약 20%)"
-    expected: "201 가입 성공"
-    actual: "409 EMAIL_TAKEN (중복 검사 블룸 필터 오탐)"
-    impact: "신규 고객 일부 가입 불가"
-    intermittent: false
-  # ---- holdout2 독립 서술(I) 16개 — 원문 datasets/ground_truth/holdout2_independent_raw.md, 판정·해석 holdout2_interpretation.md
-  #    라벨(requirement_ids·severity·boundary)은 Oracle·계획 실행 전에 고정. 결과를 본 뒤 바꾸지 않는다.
-  - id: H2-B03
-    defect_family_id: H2-B03
-    split: holdout2
-    source: independent
-    type: session_management
-    area: session
-    requirement_ids: [REQ-SESS-01]
-    severity: high
-    boundary: true
-    repro: "로그인 → 시계 +1801초 → GET /api/cart"
-    expected: "401 SESSION_EXPIRED"
-    actual: "200 장바구니 조회"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B04
-    defect_family_id: H2-B04
-    split: holdout2
-    source: independent
-    type: wrong_filter
-    area: search
-    requirement_ids: [REQ-SRCH-01]
-    severity: medium
-    boundary: false
-    repro: "GET /api/products?q=등심"
-    expected: "ID 3 반환"
-    actual: "빈 결과(접두어 검색)"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B05
-    defect_family_id: H2-B05
-    split: holdout2
-    source: independent
-    type: wrong_filter
-    area: search
-    requirement_ids: [REQ-SRCH-02]
-    severity: medium
-    boundary: true
-    repro: "GET /api/products?category=fruit&min_price=4500&max_price=9000"
-    expected: "ID 1, 2만"
-    actual: "ID 7 포함"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B06
-    defect_family_id: H2-B06
-    split: holdout2
-    source: independent
-    type: boundary
-    area: cart_order
-    requirement_ids: [REQ-CART-02]
-    severity: high
-    boundary: true
-    repro: "한우(ID3, 재고10) 6개 담고 5개 추가"
-    expected: "409 INSUFFICIENT_STOCK"
-    actual: "담기 성공(누적 11)"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B08
-    defect_family_id: H2-B08
-    split: holdout2
-    source: independent
-    type: data_inconsistency
-    area: cart_order
-    requirement_ids: [REQ-ORD-01]
-    severity: high
-    boundary: false
-    repro: "사과 1개 주문 후 GET /api/cart"
-    expected: "장바구니 비어 있음"
-    actual: "사과 1개 남음"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B10
-    defect_family_id: H2-B10
-    split: holdout2
-    source: independent
-    type: data_integrity
-    area: data_integrity
-    requirement_ids: [REQ-ORD-03, REQ-CART-02]
-    severity: high
-    boundary: false
-    repro: "한우 3개 주문 → buyer2 가 한우 8개 담기"
-    expected: "재고 7, 409 INSUFFICIENT_STOCK"
-    actual: "재고 9, 담기 성공"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B12
-    defect_family_id: H2-B12
-    split: holdout2
-    source: independent
-    type: wrong_state_transition
-    area: state_transition
-    requirement_ids: [REQ-STAT-01]
-    severity: high
-    boundary: false
-    repro: "PAID 주문을 관리자가 SHIPPING 으로"
-    expected: "409 INVALID_TRANSITION"
-    actual: "SHIPPING 으로 변경"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B14
-    defect_family_id: H2-B14
-    split: holdout2
-    source: independent
-    type: wrong_calculation
-    area: payment
-    requirement_ids: [REQ-PAY-01]
-    severity: high
-    boundary: false
-    repro: "사과 1개(총 12,000) 주문 후 취소"
-    expected: "refund_amount 12000"
-    actual: "refund_amount 9000"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B16
-    defect_family_id: H2-B16
-    split: holdout2
-    source: independent
-    type: missing_authorization
-    area: access_control
-    requirement_ids: [REQ-ACL-02]
-    severity: critical
-    boundary: false
-    repro: "buyer1 주문을 buyer2 가 취소"
-    expected: "404 NOT_FOUND, 주문 유지"
-    actual: "CANCELED 로 변경"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B17
-    defect_family_id: H2-B17
-    split: holdout2
-    source: independent
-    type: boundary
-    area: network
-    requirement_ids: [REQ-NET-02]
-    severity: medium
-    boundary: true
-    repro: "택배사 delay 4 → 배송 조회"
-    expected: "2초 안에 504"
-    actual: "약 3초 후 504"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B18
-    defect_family_id: H2-B18
-    split: holdout2
-    source: independent
-    type: missing_exception_handling
-    area: network
-    requirement_ids: [REQ-NET-03]
-    severity: medium
-    boundary: false
-    repro: "택배사 fail → 배송 조회"
-    expected: "503 CARRIER_UNAVAILABLE"
-    actual: "500"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B19
-    defect_family_id: H2-B19
-    split: holdout2
-    source: independent
-    type: wrong_text
-    area: ui_text
-    requirement_ids: [REQ-UI-01]
-    severity: low
-    boundary: false
-    repro: "GET /shop 결제 버튼 문구"
-    expected: "결제하기"
-    actual: "결제"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B20
-    defect_family_id: H2-B20
-    split: holdout2
-    source: independent
-    type: missing_ui_element
-    area: ui_text
-    requirement_ids: [REQ-UI-03]
-    severity: medium
-    boundary: false
-    repro: "GET /shop 치즈 상품명"
-    expected: "치즈 200g (품절)"
-    actual: "(품절) 없음"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B23
-    defect_family_id: H2-B23
-    split: holdout2
-    source: independent
-    type: boundary
-    area: boundary
-    requirement_ids: [REQ-CART-01]
-    severity: medium
-    boundary: true
-    repro: "사과 qty 11 담기"
-    expected: "422 INVALID_QTY"
-    actual: "담기 성공"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B24
-    defect_family_id: H2-B24
-    split: holdout2
-    source: independent
-    type: requirement_mismatch
-    area: cart_order
-    requirement_ids: [REQ-ORD-05]
-    severity: high
-    boundary: false
-    repro: "빈 장바구니로 POST /api/orders"
-    expected: "409 CART_EMPTY"
-    actual: "빈 주문 생성"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
-  - id: H2-B25
-    defect_family_id: H2-B25
-    split: holdout2
-    source: independent
-    type: browser_env
-    area: browser_env
-    requirement_ids: [REQ-ENV-01]
-    severity: high
-    boundary: false
-    repro: "WebKit 으로 /shop"
-    expected: "결제 버튼 보임"
-    actual: "WebKit 에서만 버튼 숨김"
-    intermittent: false
-    dataset_version: holdout2-I
-    ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: F01
+  split: dev
+  type: wrong_text
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-01
+  severity: low
+  repro: GET /shop 결제 버튼 문구 확인
+  expected: 결제하기
+  actual: 결재하기
+  impact: 화면 문구 오타, 기능 영향 없음
+  intermittent: false
+- id: F02
+  split: dev
+  type: boundary
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  severity: medium
+  repro: subtotal 정확히 30,000원(바나나 4,500×2 + 귤 21,000) 장바구니 조회
+  expected: shipping_fee 0
+  actual: shipping_fee 3,000 (초과 조건으로 잘못 구현)
+  impact: 경계 금액 주문자에게 배송비 과청구
+  intermittent: false
+- id: F03
+  split: dev
+  type: wrong_calculation
+  area: calculation
+  requirement_ids:
+  - REQ-ORD-02
+  severity: high
+  repro: subtotal 64,000원(한우×2) + WELCOME10
+  expected: discount 5,000
+  actual: discount 6,400 (상한 미적용)
+  impact: 고액 주문마다 할인 과다 → 매출 손실
+  intermittent: false
+- id: F04
+  split: dev
+  type: wrong_state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-02
+  severity: high
+  repro: 주문 → 관리자 PREPARING → SHIPPING → 고객 취소
+  expected: 409 INVALID_STATUS
+  actual: 200, CANCELED
+  impact: 배송 중 상품 환불 → 물품·금액 이중 손실
+  intermittent: false
+- id: F05
+  split: dev
+  type: boundary
+  area: boundary
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  repro: qty 0 장바구니 담기
+  expected: 422 INVALID_QTY
+  actual: 200, 수량 0 줄 생성
+  impact: 0원 줄이 주문에 섞임
+  intermittent: false
+- id: F06
+  split: dev
+  type: requirement_mismatch
+  area: search
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  repro: GET /api/products?sort=price_desc
+  expected: 가격 내림차순
+  actual: 가격 오름차순
+  impact: 정렬 기능 오동작
+  intermittent: false
+- id: H01
+  split: holdout
+  type: missing_ui_element
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-02
+  severity: low
+  repro: GET /shop 하단 확인
+  expected: 고객센터 1588-0000 표시
+  actual: footer 없음
+  impact: 문의 경로 안내 누락
+  intermittent: false
+- id: H02
+  split: holdout
+  type: missing_authorization
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-01
+  - REQ-STAT-01
+  severity: critical
+  repro: 구매자 토큰으로 POST /api/admin/orders/{id}/status
+  expected: 403 FORBIDDEN
+  actual: 200, 상태 변경됨
+  impact: 누구나 배송 상태 조작
+  intermittent: false
+- id: H03
+  split: holdout
+  type: missing_authorization
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-02
+  severity: critical
+  repro: buyer2 토큰으로 buyer1 주문 조회
+  expected: 404 NOT_FOUND
+  actual: 200, 타인 주문 노출
+  impact: 개인정보·주문정보 노출
+  intermittent: false
+- id: H04
+  split: holdout
+  type: data_inconsistency
+  area: payment
+  requirement_ids:
+  - REQ-PAY-01
+  severity: high
+  repro: 배송비 있는 주문(사과 1개) 취소
+  expected: refund_amount = total(12,000)
+  actual: refund_amount = 9,000 (배송비 제외)
+  impact: 환불 금액 과소 → 고객 클레임
+  intermittent: false
+- id: H05
+  split: holdout
+  type: duplicate_request
+  area: duplicate_request
+  requirement_ids:
+  - REQ-ORD-04
+  severity: high
+  repro: 같은 idempotency_key로 장바구니 재담기 후 두 번 주문
+  expected: 두 번째 응답이 첫 주문과 같은 id
+  actual: 새 주문 생성(이중 결제)
+  impact: 이중 결제
+  intermittent: false
+- id: H06
+  split: holdout
+  type: session_management
+  area: session
+  requirement_ids:
+  - REQ-SESS-02
+  severity: high
+  repro: 로그아웃 후 같은 토큰으로 /api/me
+  expected: '401'
+  actual: '200'
+  impact: 탈취 토큰이 로그아웃 후에도 유효
+  intermittent: false
+- id: H07
+  split: holdout
+  type: missing_exception_handling
+  area: network
+  requirement_ids:
+  - REQ-NET-02
+  - REQ-NET-03
+  severity: medium
+  repro: carrier delay 3초 / fail true 후 estimate 호출
+  expected: 2초 안 504 / 503
+  actual: 3초 대기 후 200 / 500
+  impact: 외부 장애 시 화면 멈춤·500
+  intermittent: false
+- id: H08
+  split: holdout
+  type: intermittent
+  area: data_integrity
+  requirement_ids:
+  - REQ-ORD-03
+  severity: high
+  repro: 주문 후 상품 재고 확인 (약 40% 확률로 재고 미차감)
+  expected: 재고 = 기존 - 주문수량
+  actual: 가끔 재고 그대로
+  impact: 초과 판매
+  intermittent: true
+- id: H09
+  split: holdout
+  type: requirement_mismatch
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-02
+  severity: medium
+  repro: 비밀번호 7자로 가입
+  expected: 422 INVALID_PASSWORD
+  actual: 201 (최소 6자로 구현)
+  impact: 약한 비밀번호 허용
+  intermittent: false
+- id: H10
+  split: holdout
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  repro: category=meat&min_price=13000
+  expected: 한우(32,000), 삼겹살(15,000)만
+  actual: 닭가슴살(12,000)도 포함
+  impact: 필터 결과 부정확
+  intermittent: false
+- id: D01
+  split: datadep
+  type: data_dependent
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-03
+  severity: high
+  repro: '이름에 EUC-KR 완성형(KS X 1001 2,350자) 밖 한글이 든 회원가입 (예: ''똠'', ''햏'', ''뷁'')'
+  expected: 201 가입 성공
+  actual: 500 INTERNAL_ERROR (레거시 DB 인코딩 저장 실패)
+  impact: 드문 글자 이름의 고객 가입 불가
+  intermittent: false
+- id: D02
+  split: datadep
+  type: data_dependent
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-03
+  severity: high
+  repro: 새 이메일 중 crc32(email) % 5 == 0 인 이메일로 가입 (약 20%)
+  expected: 201 가입 성공
+  actual: 409 EMAIL_TAKEN (중복 검사 블룸 필터 오탐)
+  impact: 신규 고객 일부 가입 불가
+  intermittent: false
+- id: H2-B03
+  defect_family_id: H2-B03
+  split: holdout2
+  source: independent
+  type: session_management
+  area: session
+  requirement_ids:
+  - REQ-SESS-01
+  severity: high
+  boundary: true
+  repro: 로그인 → 시계 +1801초 → GET /api/cart
+  expected: 401 SESSION_EXPIRED
+  actual: 200 장바구니 조회
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B04
+  defect_family_id: H2-B04
+  split: holdout2
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-01
+  severity: medium
+  boundary: false
+  repro: GET /api/products?q=등심
+  expected: ID 3 반환
+  actual: 빈 결과(접두어 검색)
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B05
+  defect_family_id: H2-B05
+  split: holdout2
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-02
+  severity: medium
+  boundary: true
+  repro: GET /api/products?category=fruit&min_price=4500&max_price=9000
+  expected: ID 1, 2만
+  actual: ID 7 포함
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B06
+  defect_family_id: H2-B06
+  split: holdout2
+  source: independent
+  type: boundary
+  area: cart_order
+  requirement_ids:
+  - REQ-CART-02
+  severity: high
+  boundary: true
+  repro: 한우(ID3, 재고10) 6개 담고 5개 추가
+  expected: 409 INSUFFICIENT_STOCK
+  actual: 담기 성공(누적 11)
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B08
+  defect_family_id: H2-B08
+  split: holdout2
+  source: independent
+  type: data_inconsistency
+  area: cart_order
+  requirement_ids:
+  - REQ-ORD-01
+  severity: high
+  boundary: false
+  repro: 사과 1개 주문 후 GET /api/cart
+  expected: 장바구니 비어 있음
+  actual: 사과 1개 남음
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B10
+  defect_family_id: H2-B10
+  split: holdout2
+  source: independent
+  type: data_integrity
+  area: data_integrity
+  requirement_ids:
+  - REQ-ORD-03
+  - REQ-CART-02
+  severity: high
+  boundary: false
+  repro: 한우 3개 주문 → buyer2 가 한우 8개 담기
+  expected: 재고 7, 409 INSUFFICIENT_STOCK
+  actual: 재고 9, 담기 성공
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B12
+  defect_family_id: H2-B12
+  split: holdout2
+  source: independent
+  type: wrong_state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  boundary: false
+  repro: PAID 주문을 관리자가 SHIPPING 으로
+  expected: 409 INVALID_TRANSITION
+  actual: SHIPPING 으로 변경
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B14
+  defect_family_id: H2-B14
+  split: holdout2
+  source: independent
+  type: wrong_calculation
+  area: payment
+  requirement_ids:
+  - REQ-PAY-01
+  severity: high
+  boundary: false
+  repro: 사과 1개(총 12,000) 주문 후 취소
+  expected: refund_amount 12000
+  actual: refund_amount 9000
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B16
+  defect_family_id: H2-B16
+  split: holdout2
+  source: independent
+  type: missing_authorization
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-02
+  severity: critical
+  boundary: false
+  repro: buyer1 주문을 buyer2 가 취소
+  expected: 404 NOT_FOUND, 주문 유지
+  actual: CANCELED 로 변경
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B17
+  defect_family_id: H2-B17
+  split: holdout2
+  source: independent
+  type: boundary
+  area: network
+  requirement_ids:
+  - REQ-NET-02
+  severity: medium
+  boundary: true
+  repro: 택배사 delay 4 → 배송 조회
+  expected: 2초 안에 504
+  actual: 약 3초 후 504
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B18
+  defect_family_id: H2-B18
+  split: holdout2
+  source: independent
+  type: missing_exception_handling
+  area: network
+  requirement_ids:
+  - REQ-NET-03
+  severity: medium
+  boundary: false
+  repro: 택배사 fail → 배송 조회
+  expected: 503 CARRIER_UNAVAILABLE
+  actual: '500'
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B19
+  defect_family_id: H2-B19
+  split: holdout2
+  source: independent
+  type: wrong_text
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-01
+  severity: low
+  boundary: false
+  repro: GET /shop 결제 버튼 문구
+  expected: 결제하기
+  actual: 결제
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B20
+  defect_family_id: H2-B20
+  split: holdout2
+  source: independent
+  type: missing_ui_element
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-03
+  severity: medium
+  boundary: false
+  repro: GET /shop 치즈 상품명
+  expected: 치즈 200g (품절)
+  actual: (품절) 없음
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B23
+  defect_family_id: H2-B23
+  split: holdout2
+  source: independent
+  type: boundary
+  area: boundary
+  requirement_ids:
+  - REQ-CART-01
+  severity: medium
+  boundary: true
+  repro: 사과 qty 11 담기
+  expected: 422 INVALID_QTY
+  actual: 담기 성공
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B24
+  defect_family_id: H2-B24
+  split: holdout2
+  source: independent
+  type: requirement_mismatch
+  area: cart_order
+  requirement_ids:
+  - REQ-ORD-05
+  severity: high
+  boundary: false
+  repro: 빈 장바구니로 POST /api/orders
+  expected: 409 CART_EMPTY
+  actual: 빈 주문 생성
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H2-B25
+  defect_family_id: H2-B25
+  split: holdout2
+  source: independent
+  type: browser_env
+  area: browser_env
+  requirement_ids:
+  - REQ-ENV-01
+  severity: high
+  boundary: false
+  repro: WebKit 으로 /shop
+  expected: 결제 버튼 보임
+  actual: WebKit 에서만 버튼 숨김
+  intermittent: false
+  dataset_version: holdout2-I
+  ground_truth_source: independent_author(GPT 임시 채팅) + 결함별 Oracle
+- id: H3-B01
+  defect_family_id: H3-B01
+  split: holdout3
+  source: independent
+  type: duplicate_validation
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: high
+  boundary: false
+  repro: signup buyer1@test.com / Newpass123! / 신규회원
+  expected: 409 EMAIL_TAKEN
+  actual: 201 가입 성공
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B02
+  defect_family_id: H3-B02
+  split: holdout3
+  source: independent
+  type: state_isolation
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  boundary: false
+  repro: buyer1 오답 5회 → buyer2 정상 로그인
+  expected: buyer2 200 + token
+  actual: buyer2 423
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B03
+  defect_family_id: H3-B03
+  split: holdout3
+  source: independent
+  type: state_reset
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  boundary: false
+  repro: buyer1 오답 4 → 성공 → 오답 1 → 성공
+  expected: 마지막 200 + token
+  actual: '423'
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B04
+  defect_family_id: H3-B04
+  split: holdout3
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-01
+  - REQ-SRCH-02
+  severity: medium
+  boundary: false
+  repro: GET q=1kg&category=meat
+  expected: ID 8 만
+  actual: ID 3,4,8
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B05
+  defect_family_id: H3-B05
+  split: holdout3
+  source: independent
+  type: wrong_sort
+  area: search
+  requirement_ids:
+  - REQ-SRCH-03
+  severity: medium
+  boundary: false
+  repro: GET category=fruit&sort=price_asc
+  expected: 2,1,7
+  actual: 7,2,1
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B06
+  defect_family_id: H3-B06
+  split: holdout3
+  source: independent
+  type: stale_state
+  area: search
+  requirement_ids:
+  - REQ-SRCH-04
+  - REQ-ORD-03
+  severity: medium
+  boundary: true
+  repro: 3×10 주문 → q=한우
+  expected: stock 0, sold_out true
+  actual: sold_out false
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B07
+  defect_family_id: H3-B07
+  split: holdout3
+  source: independent
+  type: wrong_calculation
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  boundary: false
+  repro: 1×2, 2×3 → GET cart
+  expected: 31,500/0/31,500
+  actual: 22,500/3,000/25,500
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B08
+  defect_family_id: H3-B08
+  split: holdout3
+  source: independent
+  type: wrong_calculation
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  - REQ-ORD-02
+  severity: high
+  boundary: true
+  repro: 3×1 + WELCOME10 주문
+  expected: 32,000/3,200/0/28,800
+  actual: 배송비 3,000 / 31,800
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B09
+  defect_family_id: H3-B09
+  split: holdout3
+  source: independent
+  type: payment_integrity
+  area: payment
+  requirement_ids:
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: critical
+  boundary: false
+  repro: 1×2 + WELCOME10 주문
+  expected: total=payment.amount=19,200
+  actual: payment.amount 21,000
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B10
+  defect_family_id: H3-B10
+  split: holdout3
+  source: independent
+  type: idempotency_isolation
+  area: duplicate_request
+  requirement_ids:
+  - REQ-ORD-04
+  severity: critical
+  boundary: false
+  repro: buyer1·buyer2 같은 idempotency_key
+  expected: 각자 새 주문 12,000 / 32,000
+  actual: buyer2 에게 buyer1 주문
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B11
+  defect_family_id: H3-B11
+  split: holdout3
+  source: independent
+  type: state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  boundary: false
+  repro: PREPARING→SHIPPING→PREPARING
+  expected: 409 INVALID_TRANSITION
+  actual: PREPARING 으로 변경
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B12
+  defect_family_id: H3-B12
+  split: holdout3
+  source: independent
+  type: state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-02
+  - REQ-PAY-01
+  severity: high
+  boundary: false
+  repro: 2×2 주문 → PREPARING → 고객 취소
+  expected: CANCELED/REFUNDED/12,000/재고 30
+  actual: 409 INVALID_STATUS
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B13
+  defect_family_id: H3-B13
+  split: holdout3
+  source: independent
+  type: partial_restore
+  area: payment
+  requirement_ids:
+  - REQ-PAY-01
+  severity: high
+  boundary: false
+  repro: 1×2, 3×10 주문 → 취소 → 3×10 담기
+  expected: 재고 50/10, 담기 성공
+  actual: ID3 재고 0, 409
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B14
+  defect_family_id: H3-B14
+  split: holdout3
+  source: independent
+  type: auth_bypass
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-03
+  severity: critical
+  boundary: false
+  repro: 토큰 없이 취소
+  expected: 401, PAID 유지
+  actual: 취소 성공
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B15
+  defect_family_id: H3-B15
+  split: holdout3
+  source: independent
+  type: info_exposure
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-02
+  severity: medium
+  boundary: false
+  repro: buyer2 가 buyer1 주문 취소
+  expected: 404 NOT_FOUND
+  actual: 403 FORBIDDEN
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B16
+  defect_family_id: H3-B16
+  split: holdout3
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-NET-01
+  severity: medium
+  boundary: true
+  repro: zip=1e004
+  expected: 422 INVALID_ZIP
+  actual: 200 (10000 처리)
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B17
+  defect_family_id: H3-B17
+  split: holdout3
+  source: independent
+  type: error_mapping
+  area: network
+  requirement_ids:
+  - REQ-NET-02
+  severity: medium
+  boundary: false
+  repro: carrier delay 1.8
+  expected: 504 CARRIER_TIMEOUT
+  actual: 504 CARRIER_UNAVAILABLE
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B18
+  defect_family_id: H3-B18
+  split: holdout3
+  source: independent
+  type: error_mapping
+  area: network
+  requirement_ids:
+  - REQ-NET-03
+  severity: medium
+  boundary: false
+  repro: carrier fail
+  expected: 503 CARRIER_UNAVAILABLE
+  actual: 503 SERVICE_UNAVAILABLE
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B19
+  defect_family_id: H3-B19
+  split: holdout3
+  source: independent
+  type: browser_env
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-01
+  severity: low
+  boundary: false
+  repro: Chrome·Firefox·WebKit GET /shop
+  expected: 제목 미니샵
+  actual: Firefox 만 상품 목록
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
+- id: H3-B20
+  defect_family_id: H3-B20
+  split: holdout3
+  source: independent
+  type: ui_text
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-02
+  severity: medium
+  boundary: false
+  repro: GET /shop 하단
+  expected: 고객센터 1588-0000
+  actual: 고객센터 0000-1588
+  intermittent: false
+  dataset_version: holdout3-I
+  ground_truth_source: independent_author(GPT, 사용자 정리 엑셀) + 결함별 Oracle
