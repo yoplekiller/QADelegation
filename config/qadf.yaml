@@ -94,7 +94,7 @@ llm:
     gemini: {input: 0.75, output: 3.75, krw_per_usd: 1400}
   # §31 유료 API 비용 상한(원, 추정). 넘을 것 같으면 plan 명령이 호출하지 않고 멈춘다. 올리는 건 사용자 결정
   budget:
-    max_total_krw: 1000
+    max_total_krw: 1300  # 12-16 사용자 승인 1000→1300 (v3 계획 2개 추가)
     est_krw_per_plan_call: 150
 
 # TC 내보내기 — 권장 반복 횟수(Level별, 판정이 흔들린 테스트는 unstable)
