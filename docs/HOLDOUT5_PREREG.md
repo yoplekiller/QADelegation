@@ -103,3 +103,4 @@ FAIL 난 Assertion 중 하나라도 `reqs` 가 결함 요구사항과 겹치면 
 - 2026-12-17 (17 run 전): 결함 판정 36b70ec(채택 24·제외 1 B19 요구사항 밖·예비 B26 사용, 다단계 11·화면 3). **SUT 고정** sha `7d2de75132e9c266` (I 25 삽입만 27곳 80줄, 삭제 0, 변형 117·릴리스 13 위치 이동 원문 일치). **dev 재현 확인**: gemini_v2a dev 전체 × 3회 → holdout4 삽입 후 run 과 (변형, 테스트) 다수결 상태 2,048/2,048 동일(차이 0, 무결성 위반 0). Oracle 25/25 관측(clean PASS 3/3, 결함 FAIL 3/3).
 - 2026-12-17: 집계 코드 `qadf/report/holdout5.py` 의 보조 기준(narrow)은 holdout5 가 아닌 dev 오염 run(`explore_sanity2-dev`, 태그 붙은 현재 계획)으로만 동작 확인한다 — holdout5 결과는 17 run 전에 보지 않는다.
 - 2026-12-17: 집계 코드 확인 — dev 오염 run `explore_sanity2-dev`(태그 계획, SUT 고정 후): 탐색 단독 dev 63 중 엄격 44 = 보조 44(차이 없음), clean FAIL 0. 집계·기준·계획 변경 없음. 17 run 시작.
+- 2026-12-17 23:42: 17 run 전부 exit 0. `scripts/h5_aggregate.py` 집계(코드·기준 변경 없음). 판정: 주 기준(14.0%p, 8/8)·필수 1(8/8)·필수 2(8/8) 충족 → **효과 확인**. 결과 RESULTS §1R, 통합 `docs/HOLDOUT_SUMMARY.md`. 이 데이터로 생성기를 재튜닝하지 않는다.
