@@ -1652,3 +1652,442 @@ faults:
   intermittent: false
   dataset_version: holdout5-I
   ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B01
+  defect_family_id: H6-B01
+  split: holdout6
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-02
+  severity: medium
+  multistep: false
+  screen: false
+  repro: signup password=abcdefgh
+  expected: '201'
+  actual: 422 INVALID_PASSWORD
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B02
+  defect_family_id: H6-B02
+  split: holdout6
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-03
+  severity: medium
+  multistep: false
+  screen: false
+  repro: signup name='ABCDEFGHIJK LMNOPQRSTUV'(23자)
+  expected: 422 INVALID_NAME
+  actual: '201'
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B03
+  defect_family_id: H6-B03
+  split: holdout6
+  source: independent
+  type: wrong_counter
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-05
+  severity: high
+  multistep: true
+  screen: false
+  repro: buyer1 오답 4회 → 정답
+  expected: 200 + token
+  actual: 423 ACCOUNT_LOCKED
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B04
+  defect_family_id: H6-B04
+  split: holdout6
+  source: independent
+  type: session
+  area: auth
+  requirement_ids:
+  - REQ-AUTH-04
+  - REQ-SESS-01
+  severity: high
+  multistep: true
+  screen: false
+  repro: 로그인 → GET cart 2번
+  expected: 200, 200
+  actual: 200, 401 SESSION_EXPIRED
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B05
+  defect_family_id: H6-B05
+  split: holdout6
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-01
+  severity: medium
+  multistep: false
+  screen: false
+  repro: GET q=%
+  expected: 빈 결과
+  actual: 8개 전부
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B06
+  defect_family_id: H6-B06
+  split: holdout6
+  source: independent
+  type: wrong_filter
+  area: search
+  requirement_ids:
+  - REQ-SRCH-01
+  - REQ-SRCH-02
+  severity: medium
+  multistep: false
+  screen: false
+  repro: GET q=우유&category=fruit
+  expected: 빈 결과
+  actual: ID 1,2,5,7
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B07
+  defect_family_id: H6-B07
+  split: holdout6
+  source: independent
+  type: wrong_sort
+  area: search
+  requirement_ids:
+  - REQ-SRCH-02
+  - REQ-SRCH-03
+  severity: medium
+  multistep: false
+  screen: false
+  repro: GET category=fruit&sort=name
+  expected: 7,2,1
+  actual: 1,2,7
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B08
+  defect_family_id: H6-B08
+  split: holdout6
+  source: independent
+  type: stale_state
+  area: search
+  requirement_ids:
+  - REQ-SRCH-04
+  - REQ-ORD-03
+  severity: high
+  multistep: false
+  screen: false
+  repro: buyer1 3×10 담기 → q=등심
+  expected: sold_out false
+  actual: sold_out true
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B09
+  defect_family_id: H6-B09
+  split: holdout6
+  source: independent
+  type: input_validation
+  area: boundary
+  requirement_ids:
+  - REQ-CART-01
+  - REQ-CART-02
+  severity: medium
+  multistep: true
+  screen: false
+  repro: 1×6 담기 → 1×6 담기
+  expected: 108,000/0/108,000
+  actual: 422 INVALID_QTY
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B10
+  defect_family_id: H6-B10
+  split: holdout6
+  source: independent
+  type: wrong_calculation
+  area: boundary
+  requirement_ids:
+  - REQ-CART-03
+  severity: high
+  multistep: true
+  screen: false
+  repro: 1×1 + 2×1 → GET cart
+  expected: 13,500/3,000/16,500
+  actual: total 19,500
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B11
+  defect_family_id: H6-B11
+  split: holdout6
+  source: independent
+  type: wrong_calculation
+  area: payment
+  requirement_ids:
+  - REQ-ORD-01
+  - REQ-ORD-02
+  severity: high
+  multistep: true
+  screen: false
+  repro: 1×1 + 8×1 + WELCOME10 주문
+  expected: discount 2,100 / 21,900
+  actual: 900 / 23,100
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B12
+  defect_family_id: H6-B12
+  split: holdout6
+  source: independent
+  type: idempotency
+  area: payment
+  requirement_ids:
+  - REQ-ORD-01
+  - REQ-ORD-04
+  severity: high
+  multistep: true
+  screen: false
+  repro: 1×1 주문{} → 3×1 주문{}
+  expected: 새 주문 32,000
+  actual: O1 반환(12,000)
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B13
+  defect_family_id: H6-B13
+  split: holdout6
+  source: independent
+  type: stale_state
+  area: cart_order
+  requirement_ids:
+  - REQ-CART-02
+  - REQ-ORD-03
+  severity: high
+  multistep: true
+  screen: false
+  repro: b1 3×6 담기 → b2 3×5 주문 → b1 3×1 담기
+  expected: 409 INSUFFICIENT_STOCK
+  actual: 2xx
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B14
+  defect_family_id: H6-B14
+  split: holdout6
+  source: independent
+  type: state_transition
+  area: state_transition
+  requirement_ids:
+  - REQ-STAT-01
+  severity: high
+  multistep: true
+  screen: false
+  repro: 4×1+쿠폰 주문 → PREPARING → SHIPPING
+  expected: SHIPPING
+  actual: 409 INVALID_TRANSITION
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B15
+  defect_family_id: H6-B15
+  split: holdout6
+  source: independent
+  type: payment_integrity
+  area: calculation
+  requirement_ids:
+  - REQ-ORD-02
+  - REQ-PAY-01
+  severity: high
+  multistep: false
+  screen: false
+  repro: 3×1+쿠폰 주문 → 취소
+  expected: refund 28,800
+  actual: 25,600
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B16
+  defect_family_id: H6-B16
+  split: holdout6
+  source: independent
+  type: stale_state
+  area: data_integrity
+  requirement_ids:
+  - REQ-ORD-03
+  - REQ-PAY-01
+  severity: high
+  multistep: true
+  screen: false
+  repro: b1 3×3 주문 → b2 3×4 주문 → b1 취소 → b1 3×7 담기
+  expected: 재고 6, 409
+  actual: 재고 10, 2xx
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B17
+  defect_family_id: H6-B17
+  split: holdout6
+  source: independent
+  type: auth_bypass
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-03
+  severity: medium
+  multistep: false
+  screen: false
+  repro: 토큰 없이 GET cart
+  expected: '401'
+  actual: 200 빈 장바구니
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B18
+  defect_family_id: H6-B18
+  split: holdout6
+  source: independent
+  type: access_control
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-02
+  - REQ-STAT-02
+  severity: high
+  multistep: true
+  screen: false
+  repro: b1 주문 → b2 주문 → b1 O1 취소
+  expected: CANCELED
+  actual: 404 NOT_FOUND
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B19
+  defect_family_id: H6-B19
+  split: holdout6
+  source: independent
+  type: access_control
+  area: access_control
+  requirement_ids:
+  - REQ-ACL-01
+  - REQ-STAT-01
+  severity: high
+  multistep: true
+  screen: false
+  repro: b1 주문 → b1 관리자 API(403) → admin PREPARING
+  expected: PREPARING
+  actual: 403 FORBIDDEN
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B20
+  defect_family_id: H6-B20
+  split: holdout6
+  source: independent
+  type: input_validation
+  area: validation
+  requirement_ids:
+  - REQ-NET-01
+  severity: medium
+  multistep: false
+  screen: false
+  repro: zip=12-345
+  expected: 422 INVALID_ZIP
+  actual: '200'
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B21
+  defect_family_id: H6-B21
+  split: holdout6
+  source: independent
+  type: error_format
+  area: network
+  requirement_ids:
+  - REQ-NET-02
+  severity: medium
+  multistep: false
+  screen: false
+  repro: carrier delay 1.8
+  expected: 504 {code, message}
+  actual: message 없음
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B22
+  defect_family_id: H6-B22
+  split: holdout6
+  source: independent
+  type: error_mapping
+  area: network
+  requirement_ids:
+  - REQ-NET-03
+  severity: medium
+  multistep: true
+  screen: false
+  repro: fail=true → zip 2번 조회
+  expected: 503, 503
+  actual: 503, 429
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B23
+  defect_family_id: H6-B23
+  split: holdout6
+  source: independent
+  type: ui_text
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-01
+  severity: low
+  multistep: false
+  screen: true
+  repro: Chrome /shop → 주문 → /shop
+  expected: 제목 미니샵
+  actual: 주문 완료
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B24
+  defect_family_id: H6-B24
+  split: holdout6
+  source: independent
+  type: ui_mapping
+  area: ui_text
+  requirement_ids:
+  - REQ-UI-02
+  severity: medium
+  multistep: false
+  screen: true
+  repro: 'Chrome: 1×1 담기 → /shop'
+  expected: 고객센터 1588-0000
+  actual: 고객센터 9000
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle
+- id: H6-B26
+  defect_family_id: H6-B26
+  split: holdout6
+  source: independent
+  type: error_mapping
+  area: validation
+  requirement_ids:
+  - REQ-AUTH-01
+  - REQ-AUTH-03
+  severity: medium
+  multistep: false
+  screen: false
+  repro: signup buyer1@test.com(중복)
+  expected: 409 EMAIL_TAKEN
+  actual: 422 INVALID_EMAIL
+  intermittent: false
+  dataset_version: holdout6-I
+  ground_truth_source: independent_author(GPT 텍스트 원문) + 결함별 Oracle

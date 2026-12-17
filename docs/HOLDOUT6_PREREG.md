@@ -89,3 +89,8 @@ holdout5 §5 와 같다(추가: 약한 3시드 단독, 탐색3 단독, 시드별
 
 ## 9. 변경 이력
 - v0 (2026-12-17): 초안. holdout6 결함 받기 전.
+- 2026-12-18: GPT 원문 수령·보존, 판정 b45dacc(채택 24·제외 1 B25 = 결함 없는 SUT 화면이 이미 '가격 뒤 (품절)'이라 재현 불가, 예비 B26 사용, 다단계 12·화면 2). 구현 전 커밋.
+- 2026-12-18: H6 스위치 삽입 24곳 88줄(삭제 0) — SUT sha `7d2de75132e9c266` → `2ec462ceda3716e3`, 변형 117(위치 이동 97)·릴리스 13 원문 일치. Oracle 25/25 관측(clean PASS 3/3, 결함 FAIL 3/3). 라벨 등록(faults.yaml split holdout6).
+- 2026-12-18: `tests/test_sut_faults.py` 의 결함 수 단언이 holdout5 등록 뒤부터 낡아 있었다(79 → 실제 104, holdout6 뒤 129). 숫자·split 목록만 고침(검사 내용 변경 없음).
+- 2026-12-18: 집계 코드 `qadf/report/holdout6.py` 동작 확인 — holdout6 가 아닌 **holdout5 run**(h5_*)으로 실행: A 기준 수치·계획별 군 탐지 목록이 `reports/holdout5/result.json` 과 전 그룹 일치(14.0%p, 8/8, 8/8, 8/8). holdout5 W 에는 약한 s2·s3 가 없어 B2 는 이 확인에서 의미 없음(코드 경로만 확인). holdout6 결과는 17 run 전에 보지 않는다.
+- 2026-12-18: **dev 재현 확인** — gemini_v2a dev 전체 × 3회(`regress_h6insert_v2a-alldev`) vs holdout5 삽입 후 run: (변형, 테스트) 다수결 상태 2,048/2,048 동일(차이 0, 무결성 위반 0, `scripts/regress_compare.py`). **SUT 고정** sha `2ec462ceda3716e3`. 계획 17개(`plans/holdout6/`, W 200개) 고정. 17 run 시작.
