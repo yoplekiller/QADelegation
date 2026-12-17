@@ -1,5 +1,5 @@
 note: Ground Truth — AI 에게 노출 금지. verify 전에는 평가에 쓰지 않음
-source_sha: 3305adf48490709d
+source_sha: 7d2de75132e9c266
 generated: '2026-12-14T16:45:56'
 holdout_share: 0.4
 oracle:
@@ -712,8 +712,8 @@ mutants:
   op: UOI
   func: api_signup
   line: 155
-  start: 6049
-  end: 6053
+  start: 6192
+  end: 6196
   original: 'not '
   replacement: ''
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -752,8 +752,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 155
-  start: 6062
-  end: 6064
+  start: 6205
+  end: 6207
   original: <=
   replacement: <
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -790,8 +790,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 155
-  start: 6084
-  end: 6086
+  start: 6227
+  end: 6229
   original: <=
   replacement: <
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -823,8 +823,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 155
-  start: 6087
-  end: 6089
+  start: 6230
+  end: 6232
   original: '20'
   replacement: '19'
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -856,8 +856,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 155
-  start: 6087
-  end: 6089
+  start: 6230
+  end: 6232
   original: '20'
   replacement: '21'
   context: 'if not (min_len <= len(body.password) <= 20):'
@@ -889,8 +889,8 @@ mutants:
   op: UOI
   func: api_signup
   line: 157
-  start: 6401
-  end: 6405
+  start: 6675
+  end: 6679
   original: 'not '
   replacement: ''
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -927,8 +927,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 6406
-  end: 6407
+  start: 6680
+  end: 6681
   original: '1'
   replacement: '0'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -961,8 +961,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 6406
-  end: 6407
+  start: 6680
+  end: 6681
   original: '1'
   replacement: '2'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -994,8 +994,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 157
-  start: 6408
-  end: 6410
+  start: 6682
+  end: 6684
   original: <=
   replacement: <
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1027,8 +1027,8 @@ mutants:
   op: ROR
   func: api_signup
   line: 157
-  start: 6434
-  end: 6436
+  start: 6708
+  end: 6710
   original: <=
   replacement: <
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1060,8 +1060,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 6437
-  end: 6439
+  start: 6711
+  end: 6713
   original: '20'
   replacement: '19'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1093,8 +1093,8 @@ mutants:
   op: CRP
   func: api_signup
   line: 157
-  start: 6437
-  end: 6439
+  start: 6711
+  end: 6713
   original: '20'
   replacement: '21'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -1126,8 +1126,8 @@ mutants:
   op: ROR
   func: api_login
   line: 176
-  start: 9023
-  end: 9025
+  start: 9297
+  end: 9299
   original: '>='
   replacement: '>'
   context: 'if STATE["fail_count"].get(body.email, 0) >= LOCK_AFTER:'
@@ -1159,8 +1159,8 @@ mutants:
   op: UOI
   func: api_login
   line: 178
-  start: 9516
-  end: 9520
+  start: 9991
+  end: 9995
   original: 'not '
   replacement: ''
   context: 'if not u or u["password"] != body.password:'
@@ -1220,8 +1220,8 @@ mutants:
   op: LCR
   func: api_login
   line: 178
-  start: 9522
-  end: 9524
+  start: 9997
+  end: 9999
   original: or
   replacement: and
   context: 'if not u or u["password"] != body.password:'
@@ -1253,8 +1253,8 @@ mutants:
   op: ROR
   func: api_login
   line: 178
-  start: 9539
-  end: 9541
+  start: 10014
+  end: 10016
   original: '!='
   replacement: ==
   context: 'if not u or u["password"] != body.password:'
@@ -1315,8 +1315,8 @@ mutants:
   op: AOR
   func: api_login
   line: 179
-  start: 9638
-  end: 9639
+  start: 10113
+  end: 10114
   original: +
   replacement: '-'
   context: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email, 0)
@@ -1350,8 +1350,8 @@ mutants:
   op: ROR
   func: public_product
   line: 204
-  start: 11172
-  end: 11174
+  start: 12296
+  end: 12298
   original: ==
   replacement: '!='
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock",
@@ -1385,8 +1385,8 @@ mutants:
   op: CRP
   func: public_product
   line: 204
-  start: 11175
-  end: 11176
+  start: 12299
+  end: 12300
   original: '0'
   replacement: '-1'
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock",
@@ -1420,8 +1420,8 @@ mutants:
   op: CRP
   func: public_product
   line: 204
-  start: 11175
-  end: 11176
+  start: 12299
+  end: 12300
   original: '0'
   replacement: '1'
   context: 'return {k: p[k] for k in ("id", "name", "category", "price", "stock",
@@ -1455,8 +1455,8 @@ mutants:
   op: ROR
   func: api_products
   line: 215
-  start: 12819
-  end: 12821
+  start: 14106
+  end: 14108
   original: ==
   replacement: '!='
   context: items = [p for p in items if p["category"] == category]
@@ -1488,8 +1488,8 @@ mutants:
   op: ROR
   func: api_products
   line: 217
-  start: 12946
-  end: 12948
+  start: 14393
+  end: 14395
   original: '>='
   replacement: '>'
   context: items = [p for p in items if p["price"] >= min_price]
@@ -1521,8 +1521,8 @@ mutants:
   op: ROR
   func: api_products
   line: 219
-  start: 13175
-  end: 13177
+  start: 14622
+  end: 14624
   original: <=
   replacement: <
   context: items = [p for p in items if p["price"] <= max_price]
@@ -1554,8 +1554,8 @@ mutants:
   op: ROR
   func: api_products
   line: 220
-  start: 13747
-  end: 13749
+  start: 15330
+  end: 15332
   original: ==
   replacement: '!='
   context: 'if sort == "price_asc":'
@@ -1589,8 +1589,8 @@ mutants:
   op: ROR
   func: api_products
   line: 222
-  start: 13822
-  end: 13824
+  start: 15405
+  end: 15407
   original: ==
   replacement: '!='
   context: 'elif sort == "price_desc":'
@@ -1623,8 +1623,8 @@ mutants:
   op: ROR
   func: api_products
   line: 224
-  start: 13924
-  end: 13926
+  start: 15507
+  end: 15509
   original: ==
   replacement: '!='
   context: 'elif sort == "name":'
@@ -1656,8 +1656,8 @@ mutants:
   op: UOI
   func: api_product
   line: 232
-  start: 14160
-  end: 14164
+  start: 15743
+  end: 15747
   original: 'not '
   replacement: ''
   context: 'if not p:'
@@ -1693,8 +1693,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 251
-  start: 14878
-  end: 14879
+  start: 16619
+  end: 16620
   original: '>'
   replacement: '>='
   context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
@@ -1722,8 +1722,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 251
-  start: 14924
-  end: 14926
+  start: 16665
+  end: 16667
   original: '>='
   replacement: '>'
   context: free = subtotal > FREE_SHIP_MIN if fault("F02") else subtotal >= FREE_SHIP_MIN
@@ -1756,8 +1756,8 @@ mutants:
   op: ROR
   func: cart_view
   line: 252
-  start: 14971
-  end: 14973
+  start: 16858
+  end: 16860
   original: ==
   replacement: '!='
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1794,8 +1794,8 @@ mutants:
   op: CRP
   func: cart_view
   line: 252
-  start: 14974
-  end: 14975
+  start: 16861
+  end: 16862
   original: '0'
   replacement: '-1'
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1827,8 +1827,8 @@ mutants:
   op: CRP
   func: cart_view
   line: 252
-  start: 14974
-  end: 14975
+  start: 16861
+  end: 16862
   original: '0'
   replacement: '1'
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1860,8 +1860,8 @@ mutants:
   op: LCR
   func: cart_view
   line: 252
-  start: 14976
-  end: 14978
+  start: 16863
+  end: 16865
   original: or
   replacement: and
   context: shipping = 0 if (subtotal == 0 or free) else SHIP_FEE
@@ -1896,8 +1896,8 @@ mutants:
   op: AOR
   func: cart_view
   line: 253
-  start: 15263
-  end: 15264
+  start: 17150
+  end: 17151
   original: +
   replacement: '-'
   context: 'return {"items": lines, "subtotal": subtotal, "shipping_fee": shipping,
@@ -1931,8 +1931,8 @@ mutants:
   op: UOI
   func: api_cart_add
   line: 260
-  start: 16097
-  end: 16101
+  start: 18415
+  end: 18419
   original: 'not '
   replacement: ''
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -1985,8 +1985,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 260
-  start: 16110
-  end: 16112
+  start: 18428
+  end: 18430
   original: <=
   replacement: <
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2032,8 +2032,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 260
-  start: 16122
-  end: 16124
+  start: 18440
+  end: 18442
   original: <=
   replacement: <
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2067,8 +2067,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 260
-  start: 16125
-  end: 16127
+  start: 18443
+  end: 18445
   original: '10'
   replacement: '11'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2100,8 +2100,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 260
-  start: 16125
-  end: 16127
+  start: 18443
+  end: 18445
   original: '10'
   replacement: '9'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -2135,8 +2135,8 @@ mutants:
   op: UOI
   func: api_cart_add
   line: 263
-  start: 16276
-  end: 16280
+  start: 18594
+  end: 18598
   original: 'not '
   replacement: ''
   context: 'if not p:'
@@ -2188,8 +2188,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 265
-  start: 16369
-  end: 16371
+  start: 18687
+  end: 18689
   original: ==
   replacement: '!='
   context: 'if p["stock"] == 0:'
@@ -2241,8 +2241,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 265
-  start: 16372
-  end: 16373
+  start: 18690
+  end: 18691
   original: '0'
   replacement: '-1'
   context: 'if p["stock"] == 0:'
@@ -2274,8 +2274,8 @@ mutants:
   op: CRP
   func: api_cart_add
   line: 265
-  start: 16372
-  end: 16373
+  start: 18690
+  end: 18691
   original: '0'
   replacement: '1'
   context: 'if p["stock"] == 0:'
@@ -2307,8 +2307,8 @@ mutants:
   op: AOR
   func: api_cart_add
   line: 268
-  start: 16538
-  end: 16539
+  start: 18856
+  end: 18857
   original: +
   replacement: '-'
   context: new_qty = cart.get(body.product_id, 0) + body.qty
@@ -2350,8 +2350,8 @@ mutants:
   op: ROR
   func: api_cart_add
   line: 269
-  start: 17034
-  end: 17035
+  start: 19521
+  end: 19522
   original: '>'
   replacement: '>='
   context: 'if new_qty > p["stock"]:'
@@ -2385,8 +2385,8 @@ mutants:
   op: UOI
   func: api_order
   line: 302
-  start: 19132
-  end: 19136
+  start: 22014
+  end: 22018
   original: 'not '
   replacement: ''
   context: 'if not cv["items"]:'
@@ -2437,8 +2437,8 @@ mutants:
   op: UOI
   func: api_order
   line: 307
-  start: 19525
-  end: 19529
+  start: 22407
+  end: 22411
   original: 'not '
   replacement: ''
   context: 'if not c:'
@@ -2472,8 +2472,8 @@ mutants:
   op: ROR
   func: api_order
   line: 309
-  start: 19848
-  end: 19849
+  start: 22730
+  end: 22731
   original: <
   replacement: <=
   context: 'if cv["subtotal"] < c["min_order"]:'
@@ -2502,8 +2502,8 @@ mutants:
   op: ROR
   func: api_order
   line: 316
-  start: 20196
-  end: 20197
+  start: 23231
+  end: 23232
   original: '>'
   replacement: '>='
   context: 'if line["qty"] > p["stock"]:'
@@ -2536,8 +2536,8 @@ mutants:
   op: ROR
   func: api_order
   line: 319
-  start: 20367
-  end: 20368
+  start: 23402
+  end: 23403
   original: <
   replacement: <=
   context: 'if fault("H08") and random.random() < 0.4:'
@@ -2565,8 +2565,8 @@ mutants:
   op: AOR
   func: api_order
   line: 324
-  start: 20978
-  end: 20979
+  start: 24405
+  end: 24406
   original: +
   replacement: '-'
   context: total = cv["subtotal"] + cv["shipping_fee"] - discount
@@ -2600,8 +2600,8 @@ mutants:
   op: AOR
   func: api_order
   line: 324
-  start: 20999
-  end: 21000
+  start: 24426
+  end: 24427
   original: '-'
   replacement: +
   context: total = cv["subtotal"] + cv["shipping_fee"] - discount
@@ -2634,8 +2634,8 @@ mutants:
   op: UOI
   func: get_order_for
   line: 338
-  start: 22109
-  end: 22113
+  start: 25536
+  end: 25540
   original: 'not '
   replacement: ''
   context: 'if not o:'
@@ -2670,8 +2670,8 @@ mutants:
   op: ROR
   func: get_order_for
   line: 340
-  start: 22204
-  end: 22206
+  start: 25631
+  end: 25633
   original: '!='
   replacement: ==
   context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
@@ -2710,8 +2710,8 @@ mutants:
   op: ROR
   func: get_order_for
   line: 340
-  start: 22229
-  end: 22231
+  start: 25656
+  end: 25658
   original: '!='
   replacement: ==
   context: 'if o["user_id"] != u["id"] and u["role"] != "admin" and not fault("H03"):'
@@ -2745,8 +2745,8 @@ mutants:
   op: ROR
   func: api_admin_status
   line: 373
-  start: 25259
-  end: 25261
+  start: 29129
+  end: 29131
   original: '!='
   replacement: ==
   context: 'if u["role"] != "admin" and not fault("H02"):'
@@ -2782,8 +2782,8 @@ mutants:
   op: UOI
   func: api_admin_status
   line: 376
-  start: 25417
-  end: 25421
+  start: 29287
+  end: 29291
   original: 'not '
   replacement: ''
   context: 'if not o:'
@@ -2817,8 +2817,8 @@ mutants:
   op: LCR
   func: api_admin_status
   line: 378
-  start: 26296
-  end: 26298
+  start: 30351
+  end: 30353
   original: or
   replacement: and
   context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status
@@ -2852,8 +2852,8 @@ mutants:
   op: ROR
   func: api_admin_status
   line: 378
-  start: 26311
-  end: 26313
+  start: 30366
+  end: 30368
   original: ==
   replacement: '!='
   context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status
@@ -2888,8 +2888,8 @@ mutants:
   op: UOI
   func: api_estimate
   line: 388
-  start: 27137
-  end: 27141
+  start: 31315
+  end: 31319
   original: 'not '
   replacement: ''
   context: 'if not re.fullmatch(r"\d{5}", zip):'
@@ -2927,8 +2927,8 @@ mutants:
   op: ROR
   func: page_shop
   line: 427
-  start: 31163
-  end: 31165
+  start: 36362
+  end: 36364
   original: ==
   replacement: '!='
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -2961,8 +2961,8 @@ mutants:
   op: CRP
   func: page_shop
   line: 427
-  start: 31166
-  end: 31167
+  start: 36365
+  end: 36366
   original: '0'
   replacement: '-1'
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -2995,8 +2995,8 @@ mutants:
   op: CRP
   func: page_shop
   line: 427
-  start: 31166
-  end: 31167
+  start: 36365
+  end: 36366
   original: '0'
   replacement: '1'
   context: f'{" (품절)" if p["stock"] == 0 else ""}<br><small>{p["description"]}</small></li>'
@@ -3029,8 +3029,8 @@ mutants:
   op: RVR
   func: api_order_cancel
   line: 411
-  start: 24521
-  end: 24531
+  start: 28099
+  end: 28109
   original: '"REFUNDED"'
   replacement: '"PAID"'
   context: o["payment"]["status"] = "REFUNDED"
@@ -3059,8 +3059,8 @@ mutants:
   op: ARG
   func: api_order_get
   line: 395
-  start: 22526
-  end: 22532
+  start: 25953
+  end: 25959
   original: u, oid
   replacement: oid, u
   context: return order_view(get_order_for(u, oid))
@@ -3089,8 +3089,8 @@ mutants:
   op: RVR
   func: api_order_cancel
   line: 406
-  start: 24069
-  end: 24085
+  start: 27587
+  end: 27603
   original: '"INVALID_STATUS"'
   replacement: '"INVALID_TRANSITION"'
   context: raise ApiError(409, "INVALID_STATUS", "배송이 시작된 주문은 취소할 수 없습니다.")
@@ -3119,8 +3119,8 @@ mutants:
   op: CRL
   func: api_order
   line: 351
-  start: 20014
-  end: 20017
+  start: 22896
+  end: 22899
   original: '100'
   replacement: '0'
   context: discount = cv["subtotal"] * c["rate"] // 100
@@ -3149,8 +3149,8 @@ mutants:
   op: VAR
   func: api_products
   line: 235
-  start: 13798
-  end: 13805
+  start: 15381
+  end: 15388
   original: '"price"'
   replacement: '"stock"'
   context: 'items.sort(key=lambda p: p["price"])'
@@ -3209,8 +3209,8 @@ mutants:
   op: RVR
   func: api_signup
   line: 161
-  start: 6470
-  end: 6484
+  start: 6744
+  end: 6758
   original: '"INVALID_NAME"'
   replacement: '"INVALID_PASSWORD"'
   context: raise ApiError(422, "INVALID_NAME", "이름은 1~20자여야 합니다.")
@@ -3239,8 +3239,8 @@ mutants:
   op: SDL
   func: api_login
   line: 192
-  start: 10109
-  end: 10174
+  start: 10888
+  end: 10953
   original: 'STATE["sessions"][token] = {"email": body.email, "issued": now()}'
   replacement: pass
   context: 'STATE["sessions"][token] = {"email": body.email, "issued": now()}'
@@ -3270,8 +3270,8 @@ mutants:
   op: ARG
   func: api_order_cancel
   line: 403
-  start: 23714
-  end: 23720
+  start: 27141
+  end: 27147
   original: u, oid
   replacement: oid, u
   context: o = get_order_for(u, oid)
@@ -3301,8 +3301,8 @@ mutants:
   op: CRL
   func: api_signup
   line: 160
-  start: 6437
-  end: 6439
+  start: 6711
+  end: 6713
   original: '20'
   replacement: '0'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -3331,8 +3331,8 @@ mutants:
   op: ARG
   func: api_cart_add
   line: 293
-  start: 16482
-  end: 16493
+  start: 18800
+  end: 18811
   original: u["id"], {}
   replacement: '{}, u["id"]'
   context: cart = STATE["carts"].setdefault(u["id"], {})
@@ -3391,8 +3391,8 @@ mutants:
   op: RVR
   func: api_signup
   line: 169
-  start: 7692
-  end: 7705
+  start: 7966
+  end: 7979
   original: '"EMAIL_TAKEN"'
   replacement: '"INSUFFICIENT_STOCK"'
   context: raise ApiError(409, "EMAIL_TAKEN", "이미 가입된 이메일입니다.")
@@ -3421,8 +3421,8 @@ mutants:
   op: SDL
   func: api_order
   line: 368
-  start: 21014
-  end: 21336
+  start: 24441
+  end: 24763
   original: "STATE[\"orders\"][oid] = {\n        \"id\": oid, \"user_id\": u[\"id\"\
     ], \"status\": \"PAID\", \"items\": cv[\"items\"], \"subtotal\": cv[\"subtotal\"\
     ],\n        \"shipping_fee\": cv[\"shipping_fee\"], \"discount\": discount, \"\
@@ -3458,8 +3458,8 @@ mutants:
   op: CRL
   func: api_cart_add
   line: 286
-  start: 16125
-  end: 16127
+  start: 18443
+  end: 18445
   original: '10'
   replacement: '100'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -3518,8 +3518,8 @@ mutants:
   op: VAR
   func: api_cart_add
   line: 291
-  start: 16360
-  end: 16367
+  start: 18678
+  end: 18685
   original: '"stock"'
   replacement: '"price"'
   context: 'if p["stock"] == 0:'
@@ -3548,8 +3548,8 @@ mutants:
   op: ARG
   func: cart_view
   line: 260
-  start: 14455
-  end: 14462
+  start: 16038
+  end: 16045
   original: uid, {}
   replacement: '{}, uid'
   context: 'for pid, qty in STATE["carts"].get(uid, {}).items():'
@@ -3579,8 +3579,8 @@ mutants:
   op: SDL
   func: api_cart_add
   line: 302
-  start: 17132
-  end: 17163
+  start: 19619
+  end: 19650
   original: cart[body.product_id] = new_qty
   replacement: pass
   context: cart[body.product_id] = new_qty
@@ -3610,8 +3610,8 @@ mutants:
   op: SDL
   func: api_order_cancel
   line: 407
-  start: 24152
-  end: 24176
+  start: 27730
+  end: 27754
   original: o["status"] = "CANCELED"
   replacement: pass
   context: o["status"] = "CANCELED"
@@ -3640,8 +3640,8 @@ mutants:
   op: VAR
   func: cart_view
   line: 292
-  start: 14639
-  end: 14646
+  start: 16222
+  end: 16229
   original: '"price"'
   replacement: '"stock"'
   context: '"line_total": p["price"] * qty})'
@@ -3670,8 +3670,8 @@ mutants:
   op: VAR
   func: api_cart_add
   line: 331
-  start: 17038
-  end: 17045
+  start: 19525
+  end: 19532
   original: '"stock"'
   replacement: '"price"'
   context: 'if new_qty > p["stock"]:'
@@ -3700,8 +3700,8 @@ mutants:
   op: CRL
   func: api_cart_add
   line: 317
-  start: 16125
-  end: 16127
+  start: 18443
+  end: 18445
   original: '10'
   replacement: '0'
   context: 'if not (min_qty <= body.qty <= 10):'
@@ -3730,8 +3730,8 @@ mutants:
   op: CRL
   func: api_signup
   line: 160
-  start: 6437
-  end: 6439
+  start: 6711
+  end: 6713
   original: '20'
   replacement: '200'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -3760,8 +3760,8 @@ mutants:
   op: CRL
   func: api_signup
   line: 160
-  start: 6406
-  end: 6407
+  start: 6680
+  end: 6681
   original: '1'
   replacement: '10'
   context: 'if not (1 <= len(body.name.strip()) <= 20):'
@@ -3790,8 +3790,8 @@ mutants:
   op: SDL
   func: api_signup
   line: 178
-  start: 7808
-  end: 7966
+  start: 8082
+  end: 8240
   original: "STATE[\"users\"][body.email] = {\"id\": uid, \"email\": body.email, \"\
     password\": body.password,\n                                  \"name\": body.name,\
     \ \"role\": \"buyer\"}"
@@ -3827,8 +3827,8 @@ mutants:
   op: CRL
   func: api_order
   line: 386
-  start: 20014
-  end: 20017
+  start: 22896
+  end: 22899
   original: '100'
   replacement: '1000'
   context: discount = cv["subtotal"] * c["rate"] // 100
@@ -3857,8 +3857,8 @@ mutants:
   op: SDL
   func: api_admin_status
   line: 493
-  start: 26430
-  end: 26455
+  start: 30485
+  end: 30510
   original: o["status"] = body.status
   replacement: pass
   context: o["status"] = body.status
@@ -3887,8 +3887,8 @@ mutants:
   op: VAR
   func: api_products
   line: 259
-  start: 13166
-  end: 13173
+  start: 14613
+  end: 14620
   original: '"price"'
   replacement: '"stock"'
   context: items = [p for p in items if p["price"] <= max_price]
@@ -3917,8 +3917,8 @@ mutants:
   op: SDL
   func: api_login
   line: 205
-  start: 9565
-  end: 9641
+  start: 10040
+  end: 10116
   original: STATE["fail_count"][body.email] = STATE["fail_count"].get(body.email,
     0) + 1
   replacement: pass
@@ -3951,8 +3951,8 @@ mutants:
   op: ARG
   func: api_admin_status
   line: 491
-  start: 26276
-  end: 26294
+  start: 30331
+  end: 30349
   original: o["status"], set()
   replacement: set(), o["status"]
   context: 'if body.status not in TRANSITIONS.get(o["status"], set()) or body.status
@@ -3983,8 +3983,8 @@ mutants:
   op: RVR
   func: api_order_cancel
   line: 456
-  start: 24166
-  end: 24176
+  start: 27744
+  end: 27754
   original: '"CANCELED"'
   replacement: '"APPROVED"'
   context: o["status"] = "CANCELED"
@@ -4013,8 +4013,8 @@ mutants:
   op: SDL
   func: api_order
   line: 396
-  start: 20442
-  end: 20503
+  start: 23477
+  end: 23538
   original: STATE["products"][line["product_id"]]["stock"] -= line["qty"]
   replacement: pass
   context: STATE["products"][line["product_id"]]["stock"] -= line["qty"]
@@ -4044,8 +4044,8 @@ mutants:
   op: RVR
   func: api_login
   line: 206
-  start: 9670
-  end: 9691
+  start: 10145
+  end: 10166
   original: '"INVALID_CREDENTIALS"'
   replacement: '"INVALID_EMAIL"'
   context: raise ApiError(401, "INVALID_CREDENTIALS", "이메일 또는 비밀번호가 올바르지 않습니다.")
@@ -4075,8 +4075,8 @@ mutants:
   op: SDL
   func: api_order_cancel
   line: 460
-  start: 24496
-  end: 24531
+  start: 28074
+  end: 28109
   original: o["payment"]["status"] = "REFUNDED"
   replacement: pass
   context: o["payment"]["status"] = "REFUNDED"

@@ -1,5 +1,5 @@
 note: 반복 유형 E 릴리스 시나리오 — 평가자 전용(AI 노출 금지)
-source_sha: 3305adf48490709d
+source_sha: 7d2de75132e9c266
 releases:
 - id: E1
   title: 리팩터링만(동작 동일)
@@ -18,20 +18,20 @@ releases:
   components:
   - id: R1
     kind: refactor
-    start: 16355
-    end: 16374
+    start: 18673
+    end: 18692
     original: 'if p["stock"] == 0:'
     replacement: 'if 0 == p["stock"]:'
   - id: R2
     kind: refactor
-    start: 19129
-    end: 19148
+    start: 22011
+    end: 22030
     original: 'if not cv["items"]:'
     replacement: 'if len(cv["items"]) == 0:'
   - id: R3
     kind: refactor
-    start: 13161
-    end: 13188
+    start: 14608
+    end: 14635
     original: if p["price"] <= max_price]
     replacement: if max_price >= p["price"]]
   intermittent: false
@@ -60,14 +60,14 @@ releases:
   refactors: []
   components:
   - id: M022
-    start: 6087
-    end: 6089
+    start: 6230
+    end: 6232
     original: '20'
     replacement: '21'
     kind: regression
   - id: M069
-    start: 20999
-    end: 21000
+    start: 24426
+    end: 24427
     original: '-'
     replacement: +
     kind: regression
@@ -103,20 +103,20 @@ releases:
   refactors: []
   components:
   - id: M031
-    start: 9516
-    end: 9520
+    start: 9991
+    end: 9995
     original: 'not '
     replacement: ''
     kind: regression
   - id: M040
-    start: 13175
-    end: 13177
+    start: 14622
+    end: 14624
     original: <=
     replacement: <
     kind: regression
   - id: M076
-    start: 26311
-    end: 26313
+    start: 30366
+    end: 30368
     original: ==
     replacement: '!='
     kind: regression
@@ -139,8 +139,8 @@ releases:
   refactors: []
   components:
   - id: M069
-    start: 20999
-    end: 21000
+    start: 24426
+    end: 24427
     original: '-'
     replacement: +
     kind: regression
@@ -168,25 +168,25 @@ releases:
   components:
   - id: R1
     kind: refactor
-    start: 16355
-    end: 16374
+    start: 18673
+    end: 18692
     original: 'if p["stock"] == 0:'
     replacement: 'if 0 == p["stock"]:'
   - id: R2
     kind: refactor
-    start: 19129
-    end: 19148
+    start: 22011
+    end: 22030
     original: 'if not cv["items"]:'
     replacement: 'if len(cv["items"]) == 0:'
   - id: R3
     kind: refactor
-    start: 13161
-    end: 13188
+    start: 14608
+    end: 14635
     original: if p["price"] <= max_price]
     replacement: if max_price >= p["price"]]
   - id: M078
-    start: 31163
-    end: 31165
+    start: 36362
+    end: 36364
     original: ==
     replacement: '!='
     kind: regression
