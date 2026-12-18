@@ -1,114 +1,105 @@
 # QA Delegation Framework (QADF)
 
-AI가 수행한 테스트 결과를 **얼마나 믿을 수 있는지 측정**하고, 테스트마다 **AI에게 맡겨도 되는지, 사람이 봐야 하는지**를 근거와 함께 정하는 프레임워크입니다.
+**AI가 만든 테스트를 어디까지 믿을 수 있는지** 실측하는 프레임워크입니다.
+가상 쇼핑몰(SUT)에 결함을 스위치로 심고, LLM이 요구사항만 보고 만든 테스트 계획을 돌려 무엇을 잡고 무엇을 놓치는지 결함 단위로 잽니다.
+평가에 쓰는 결함은 개선을 고정한 뒤 한 번만 씁니다(holdout). 판정 기준은 결과를 보기 전에 문서로 고정했습니다(사전 등록).
 
-이 프로젝트가 답하려는 질문은 다음과 같습니다.
+> 모든 숫자는 실제 실행 결과입니다. 상세: [RESULTS.md](RESULTS.md) · holdout 1~6 통합: [docs/HOLDOUT_SUMMARY.md](docs/HOLDOUT_SUMMARY.md)
+> LLM 비용은 계획 생성에만 들었습니다(Gemini 누적 약 1,052원, Gemma 0원). 실행은 로컬이라 0원입니다.
 
-- AI 테스트 결과는 얼마나 믿을 수 있는가?
-- AI가 못 찾는 결함은 무엇인가?
-- 어떤 테스트를 완전히 맡길 수 있는가?
-- 사람이 5~10%만 봐도 되는가?
+## 결론 요약
 
-5~10%는 **검증할 가설**입니다. 달성한 성과가 아닙니다.
+| 질문 | 답 | 근거 |
+|---|---|---|
+| AI 테스트에 완전히 맡겨도 되나? | **아니오.** 처음 보는 결함 탐지율이 결함 세트에 따라 16~97%로 흔들림 | holdout 1~6, AI 계획 8개 |
+| 프롬프트를 고치면 나아지나? | **재현 안 됨.** 지난 미탐을 보고 고친 개선 3개(프롬프트 v2·패턴·다단계) 모두 새 결함에서 효과 없음 | holdout1·3·4 |
+| 무엇이 실제로 도움이 됐나? | **규칙 경계 생성기**(경계·금액 결함, holdout3 +8.1%p)와 **조합 탐색 생성기**(요구사항 참조 모델 + 무작위 행동열, holdout5 +14.0%p·holdout6 +32.0%p 재현). 같은 양의 일반 테스트·약한 탐색보다 8/8 계획에서 높음 | holdout3·5·6, McNemar(결함 50개 합산) p 0.0002~0.001 |
+| Gemini에서만 그런가? | **아니오.** 2번째 모델 Gemma 4 31B로 위 결론 모두 재현 | [§1T](RESULTS.md) |
+| 같은 요청을 다시 하면 같은 결과가 나오나? | **아니오.** 계획 10개에서 결함 22개가 계획마다 갈리고, 계획 1개만 보면 최대 8.1%p 오차. 생성기를 더하면 편차가 0~2개로 줄어듦 | [§1U](RESULTS.md) |
+| AI 테스트의 FAIL은 믿을 수 있나? | **약한 모델은 조심.** Gemma 계획 10/10에 정상 앱에서 FAIL하는 테스트가 있었음(전체의 약 17%). Gemini v3 계획은 0개 | §1T·§1U |
+| 남는 공백은? | 생성기를 다 붙여도 holdout5·6 결함의 약 절반은 못 잡음(화면, 입력 형식 세부, 두 사용자 교차, 지연) → 사람 검토 몫 | HOLDOUT_SUMMARY §2 |
 
-> 실측 결과는 [RESULTS.md](RESULTS.md)에 있습니다. 숫자는 실제 실행한 것만 적었습니다. 시뮬레이션과 가정값은 표시를 붙여 구분했습니다.
+실무에 옮기면: **AI 테스트 + 결정적 생성기(경계·탐색)를 기본으로 붙이고, AI 테스트의 FAIL은 재현 확인 후 결함으로 올리며, 화면·명세 모호 지점은 사람이 본다.**
+
+## 방법
+
+```
+요구사항 문서 ──▶ LLM Planner ──▶ 테스트 계획(JSON DSL) ─┐
+                 규칙 생성기(경계·탐색) ─────────────────┤
+                                                        ▼
+SUT(FastAPI 미니샵) ── 결함 스위치 on/off ──▶ Executor ──▶ 증빙(요청·응답·assert)
+                                                        │
+                       Independent Reviewer(증빙으로 재계산) ◀┘ → 무결성 검사(guard)
+                                                        ▼
+                         결함 단위 탐지 · 오탐 · 위임 Level 판정
+```
+
+- **정답 격리**: Planner에는 요구사항만 넘깁니다. 결함 목록·SUT 코드는 보지 않습니다(`qadf/isolation.py`).
+- **결함 출처**: holdout 결함은 별도 GPT 대화가 요구사항만 보고 서술했고(원문 `datasets/ground_truth/holdout*_independent_raw.md`), 이를 SUT에 스위치로 넣었습니다.
+- **판정 무결성**: 실행 후 Reviewer가 증빙만으로 assert를 다시 계산합니다. 실행기 판정과 다르면 위반으로 기록합니다. 실행 중 계획 변경·테스트 삭제도 위반입니다.
+- **사후 조정 방지**: 사전 등록 문서(`docs/*_PREREG.md`)와 집계 스크립트를 실행 전에 커밋합니다. 변경은 §9 변경 이력에 남깁니다.
+- **대조군**: "생성기가 좋은가, 테스트가 많아서인가"를 가르려고 같은 개수의 일반 테스트·약한 탐색(같은 요청, 5xx만 확인)과 비교합니다.
+
+## 실측 중 드러난 것들
+
+- 개선 3개가 dev에서는 좋아 보였지만 holdout에서 무너졌습니다. 대조군이 없었다면 holdout4의 다단계 생성기도 "8/8 향상"으로 잘못 보고됐을 것입니다.
+- Gemma는 Gemini와 같은 설정(생각 켬·온도 0)에서 생각 루프에 빠져 출력 상한까지 JSON을 한 줄도 쓰지 못했습니다(3/3). 생각을 끄면 생성됐지만, JSON 깨짐이 10번 중 3번 있었습니다.
+- Gemma 테스트가 한 테스트 안에서 변수 이름을 재사용하자, Reviewer가 마지막 값으로만 재계산해 거짓 무결성 위반을 냈습니다. 한 모델만 썼다면 드러나지 않았을 검증기 가정이었고, 수정 후 회귀 테스트를 추가했습니다.
 
 ## 구성
 
 | 구성 | 위치 |
 |---|---|
-| 테스트 대상 미니샵 (FastAPI, 메모리 DB, 결함 스위치 16개) | `sut/` |
-| 요구사항 33개 + 위험 메타 / 결함 Ground Truth 16개 (dev 6 · holdout 10) | `datasets/` |
+| 테스트 대상 미니샵 (FastAPI, 메모리 DB, 결함 스위치) | `sut/app.py` |
+| 요구사항 · 결함 정의 · Oracle · GPT 결함 원문 | `datasets/` |
 | Planner · Executor · Independent Reviewer | `qadf/agents/` |
-| 무결성 검사 / AI 컨텍스트 격리 | `qadf/guard.py`, `qadf/isolation.py` |
-| 신뢰성 평가 / 위임 분류 / 사람 개입 실험 / 리포트 | `qadf/evaluate`, `qadf/delegation`, `qadf/experiments`, `qadf/report` |
-| 분류 기준·임계값 설정 | `config/qadf.yaml` |
-| 기준선 테스트 계획 (51개) | `plans/scripted_baseline.yaml` |
+| 무결성 검사 · 컨텍스트 격리 | `qadf/guard.py`, `qadf/isolation.py` |
+| 규칙 생성기 (경계 · 조합 탐색 · 패턴 · 다단계) | `qadf/boundary.py`, `qadf/explore.py`, `qadf/patterns.py`, `qadf/multistep.py` |
+| LLM 제공자 (Gemini · Gemma · mock), 예산 상한 | `qadf/llm/`, `config/qadf.yaml` |
+| 평가 · 위임 분류 · 리포트 | `qadf/evaluate`, `qadf/delegation`, `qadf/report` |
+| 생성된 계획 (원문·실패 원문 포함) | `plans/` |
+| holdout별 실행·집계 스크립트 | `scripts/` |
+| 결과 보고서 | `reports/` |
 
-구조는 [ARCHITECTURE.md](ARCHITECTURE.md), 지표 정의는 [EVALUATION.md](EVALUATION.md)에 정리했습니다.
+구조는 [ARCHITECTURE.md](ARCHITECTURE.md), 지표 정의는 [EVALUATION.md](EVALUATION.md)에 있습니다.
 
-## 설치
+## 설치 · 실행
 
 ```bash
 pip install -r requirements.txt
-python -m playwright install chromium firefox webkit
+python -m playwright install chromium   # 화면 테스트를 돌릴 때만
+python -m pytest                        # 단위·통합 테스트
 ```
 
-## 실행
+계획 실행 → 리포트:
 
 ```bash
-# 1) 계획 실행: clean + 결함 변형마다 서버를 새로 띄워 같은 계획을 반복 실행
-python -m qadf run --plan plans/scripted_baseline.yaml --split dev --repeats 3 --run-id baseline-dev
-python -m qadf run --plan plans/scripted_baseline.yaml --split holdout --repeats 3 --run-id baseline-holdout
-
-# 2) 평가 + 누락 분석 + 체계적 False PASS + 위임 분류 + 사람 개입 실험 + 배포 권고
-#    + 리포트(JSON/CSV/MD/HTML) + TC 내보내기(reports/<name>/testcases/: CSV 5종 + testcases.xlsx)
-#    사람 TC 는 기본 블라인드(AI 판정·미탐 이력 숨김). 보이려면 --show-ai-history
-python -m qadf report --runs runs/baseline-dev runs/baseline-holdout --out reports/baseline
-
-# 3) LLM이 계획 생성 (mock: 파이프라인 확인용 / gemini: 실측, GEMINI_API_KEY 필요·유료)
-#    유료 호출 누적이 config llm.budget.max_total_krw(기본 1,000원)를 넘을 것 같으면 호출하지 않고 멈춤
-python -m qadf plan --provider mock --out plans/generated/mock.json
-python -m qadf plan --provider gemini --prompt-version v1 --out plans/generated/gemini_v1.json
-python -m qadf run --plan plans/generated/gemini_v1.json --split dev --repeats 3
-
-# 4) 사람 실측 검증(블라인드): 시트엔 AI 판정·Level·결함 여부가 없음. human_status(PASS/FAIL 또는 P/F)·minutes·evidence 입력
-#    평가자 전용 대응표 human.csv.key.json 은 검증자에게 주지 않는다. 결과가 없으면 HUMAN_VALIDATION_PENDING
-python -m qadf human-sheet --runs runs/baseline-dev --ratio 0.1 --strategy combined --out human.csv
-python -m qadf report --runs runs/baseline-dev --out reports/with-human --human human.csv
-
-# 5) 변형(mutation) 결함: 생성 → 검증 계획으로 정답 확정 → 메타데이터(결함군·위치·연산자·관측 가능성)
-python -m qadf mutants generate && python -m qadf mutants verify && python -m qadf mutants annotate
-python -m qadf run --plan plans/generated/gemini_v1.json --split dev --fault-set mutation --repeats 3 --run-id gemini_v1-mutdev
-
-# 6) 계획 정적 검증(실행 전, LLM·정답 미사용) / LLM 계획 등록부(모델·프롬프트·해시·비용·성공 여부)
-python -m qadf lint --plan plans/generated/gemini_v1.json --out reports/gemini_v1-mutdev/plan_lint.json
-python -m qadf registry
-
-# 7) 같은 결함 기준 비교(v1→v2 전이·회귀·McNemar). holdout 결과는 LLM 계획이면 봉인 — v2 고정 후 --unseal-holdout
-python -m qadf compare reports/gemini_v1-mutdev/report.json reports/gemini_v2-mutdev/report.json --out reports/compare_v1_v2.md
-
-# 8) 요구사항 단위 위임 이력 기록(runs/delegation_history.jsonl, 추가만). 근거 없는 자동 상향은 UPGRADE_HELD
-python -m qadf report --runs runs/gemini_v1-mutdev --out reports/gemini_v1-mutdev --record-history
-
-# 테스트
-python -m pytest
+# 결함 변형마다 서버를 새로 띄워 같은 계획을 실행 (clean + 각 결함)
+python -m qadf run --plan plans/generated/gemini_v3a.json --split holdout3 --repeats 1 --fault-set all --run-id demo
+python -m qadf report --runs runs/demo --out reports/demo
 ```
 
-## 판정 상태
+LLM으로 계획 만들기 (`GEMINI_API_KEY` 환경 변수 필요):
 
-판정은 `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `INCONCLUSIVE` 다섯 가지입니다. 실행하지 못했거나 검증 기준이 없는 테스트는 PASS가 되지 않습니다. 사람 검증이 필수인 테스트(L3·L4)는 TC 내보내기에서 `HUMAN_REVIEW_PENDING`으로 표시됩니다.
+```bash
+python -m qadf plan --planner llm --provider gemini --prompt-version v3 --out plans/generated/my_plan.json  # 유료, 예산 상한 적용
+python -m qadf plan --planner llm --provider gemma  --prompt-version v3 --out plans/generated/my_gemma.json # 무료 등급
+python -m qadf plan --provider mock --out plans/generated/mock.json                                         # 파이프라인 확인용
+```
 
-## 평가 지표
+holdout 재현 명령과 소요 시간은 [docs/HOLDOUT_SUMMARY.md §4](docs/HOLDOUT_SUMMARY.md)에 있습니다. 2번째 모델은 `scripts/m2_*`, 재생성 편차는 `scripts/rg_*`입니다. Windows 콘솔에서는 `PYTHONIOENCODING=utf-8`, 스크립트는 `PYTHONPATH=.`로 실행합니다.
 
-- 결함 탐지: Precision, Recall(결함 단위 / 결함×반복), F1, FPR, FNR
-- 세부 탐지율: 심각도별, 영역별, dev/holdout별
-- 실행 품질: 요구사항 커버리지, 실행률, 반복 판정 일관성, 판정-증빙 일치율, 무결성 위반 수
-- 비용: 실행 시간, LLM 토큰·비용
-- 판정 정확성(요구사항 단위): TP/TN/FP/FN, Accuracy, **False PASS Rate**, Miss Rate, 고유 결함 미탐률과 단측 95% 상한
-- 체계적 False PASS: 반복 전부 PASS인데 실제 결함 → 일관성 100%·정확성 0%로 따로 표시
-- 누락 분석(정답지 미사용): 요구사항·경계값·예외 코드·권한 커버리지
-- 신뢰도 표시: 모든 비율에 Wilson 95% CI를 붙이고, 표본이 기준 미달이면 `RELIABILITY_NOT_ESTABLISHED`로 표시합니다.
+## 판정 상태 · 위임 Level
 
-## 위임 분류 기준
+- 테스트 판정은 `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `INCONCLUSIVE` 다섯 가지입니다. 실행하지 못했거나 검증 기준이 없는 테스트는 PASS가 되지 않습니다.
+- 위임 Level은 L1 `AI_AUTONOMOUS` ~ L4 `HUMAN_REQUIRED` 네 단계입니다.
+  - 보안, critical 영향, 미탐 이력, 증빙 불일치 같은 강제 승격 규칙이 점수보다 우선합니다.
+  - 미탐 0건으로 미탐 상한 1%를 보이려면 독립 결함 약 299개가 필요합니다. 그래서 지금 데이터로는 L1이 나오지 않습니다. 기준은 [docs/DELEGATION_V2.md](docs/DELEGATION_V2.md)에 있습니다.
 
-| Level | 의미 |
-|---|---|
-| L1 `AI_AUTONOMOUS` | 객관 기준 있음, 신뢰성 확립, 위험 허용 범위 |
-| L2 `AI_WITH_SAMPLING` | AI 전체 수행 + 사람 표본 검증 |
-| L3 `AI_WITH_HUMAN_REVIEW` | 사람 독립 재검증 필수 |
-| L4 `HUMAN_REQUIRED` | 기준 모호·주관 판단·검증 기준 없음 |
+## 한계
 
-- 종합 점수(가중치·임계값은 설정 파일)보다 **강제 승격 규칙이 우선**합니다.
-- 강제 승격 대상: 보안, critical 영향, 심각 결함 미탐 이력, 증빙 불일치, 신뢰성 미확립 등.
-- 테스트마다 판단 근거와 사람 개입 이유, 위임 확대에 필요한 추가 검증이 함께 출력됩니다.
-- L1은 점수 외에 §21 후보 기준(탐지율 99%, 미탐 상한 1% 등)을 모두 채워야 합니다. 미탐 0건으로 상한 1%를 보이려면 독립 결함이 299개 필요해서, 지금 데이터로는 L1이 나오지 않습니다.
-- 명세 v2 대비 구현 현황: `docs/SPEC_V2_GAP.md`
-
-## 제약 사항
-
-- 결함이 16개라 영역별 표본이 작습니다. 그래서 대부분 영역이 `UNESTABLISHED`이고, 지금 데이터로는 L1이 나오지 않는 것이 정상입니다.
-- `plans/scripted_baseline.yaml`은 결함 목록을 아는 작성자(Claude)가 썼습니다. 이 기준선 수치는 AI 독립 평가가 아닙니다. AI 성능은 LLM Planner 실측으로만 기록합니다.
-- 사람 개입 비율 실험은 사람 실측이 없어 **시뮬레이션(완벽한 사람 가정 = 상한)**입니다. 사람 시간도 가정값입니다.
-- 실제 LLM 실행에는 `GEMINI_API_KEY`가 필요합니다(유료). mock 결과는 모델 성능으로 기록하지 않습니다.
-- 운영 서비스가 아닌 로컬 격리 서버만 대상으로 합니다.
+- 결함 해석·삽입·Oracle·생성기를 같은 작성자(Claude)가 만들었습니다. 결함 서술만 독립(GPT)입니다.
+- holdout마다 결함이 25~37개로 적습니다. 결함 난이도를 맞추지 않아 holdout 간 절대 수치 비교는 약합니다.
+- holdout3~6은 반복 1회입니다. Gemma는 생각 끔·기본 온도로만 생성할 수 있었습니다.
+- 사람 작업 시간 절감은 측정하지 않았고 주장하지 않습니다. 이 프로젝트의 초점은 AI 테스트 신뢰성입니다.
+- SUT는 로컬 격리 서버이고, 운영 서비스는 대상이 아닙니다.
