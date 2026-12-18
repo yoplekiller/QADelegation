@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "planner": "llm",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "v3",
+  "prompt_sha": "c715871baa7f",
+  "is_mock": false,
+  "input_tokens": 3920,
+  "output_tokens": 6681,
+  "cost_usd": 0.0,
+  "latency_s": 188.087
+ },
+ "tests": [],
+ "rejected": [],
+ "skipped": [],
+ "parse_error": "Expecting ',' delimiter: line 28 column 120 (char 1814)"
+}

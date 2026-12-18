@@ -1,0 +1,786 @@
+{
+ "plans": {
+  "v3a": {
+   "n_tests": 24,
+   "n_calls": 1
+  },
+  "v3b": {
+   "n_tests": 31,
+   "n_calls": 1
+  },
+  "v3c": {
+   "n_tests": 24,
+   "n_calls": 1
+  },
+  "v3d": {
+   "n_tests": 23,
+   "n_calls": 1
+  },
+  "v3e": {
+   "n_tests": 29,
+   "n_calls": 1
+  },
+  "v3f": {
+   "n_tests": 18,
+   "n_calls": 1
+  },
+  "v3g": {
+   "n_tests": 29,
+   "n_calls": 1
+  },
+  "v3h": {
+   "n_tests": 33,
+   "n_calls": 1
+  },
+  "v3i": {
+   "n_tests": 33,
+   "n_calls": 1
+  },
+  "v3j": {
+   "n_tests": 17,
+   "n_calls": 1
+  }
+ },
+ "holdouts": {
+  "3": {
+   "n": 37,
+   "gen_count": 29,
+   "plans": {
+    "v3a": {
+     "ai": 16,
+     "ai_gen": 33,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G09",
+      "H3-G12",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-04",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3b": {
+     "ai": 17,
+     "ai_gen": 33,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G09",
+      "H3-G12",
+      "H3-G15",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-ord-04"
+     ]
+    },
+    "v3c": {
+     "ai": 16,
+     "ai_gen": 33,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G04",
+      "H3-G06",
+      "H3-G09",
+      "H3-G12",
+      "H3-G15",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-order-03",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3d": {
+     "ai": 13,
+     "ai_gen": 32,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G11",
+      "H3-G12",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-validation-02"
+     ]
+    },
+    "v3e": {
+     "ai": 13,
+     "ai_gen": 31,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B17",
+      "H3-B18",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G12",
+      "H3-G15",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-ord-02",
+      "TC-ord-05",
+      "TC-ui-01"
+     ]
+    },
+    "v3f": {
+     "ai": 14,
+     "ai_gen": 33,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B20",
+      "H3-G01",
+      "H3-G04",
+      "H3-G06",
+      "H3-G09",
+      "H3-G12",
+      "H3-G15",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-state-01"
+     ]
+    },
+    "v3g": {
+     "ai": 13,
+     "ai_gen": 32,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G12",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-search-02"
+     ]
+    },
+    "v3h": {
+     "ai": 14,
+     "ai_gen": 32,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G04",
+      "H3-G06",
+      "H3-G12",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3i": {
+     "ai": 16,
+     "ai_gen": 33,
+     "detected": [
+      "H3-B01",
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B17",
+      "H3-B18",
+      "H3-B20",
+      "H3-G01",
+      "H3-G02",
+      "H3-G03",
+      "H3-G06",
+      "H3-G09",
+      "H3-G12",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-search-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3j": {
+     "ai": 11,
+     "ai_gen": 32,
+     "detected": [
+      "H3-B05",
+      "H3-B08",
+      "H3-B09",
+      "H3-B20",
+      "H3-G01",
+      "H3-G04",
+      "H3-G09",
+      "H3-G12",
+      "H3-G16",
+      "H3-G18",
+      "H3-G21"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-pay-01",
+      "TC-state-01"
+     ]
+    }
+   },
+   "stats": {
+    "ai_min": 11,
+    "ai_median": 14.0,
+    "ai_max": 17,
+    "ai_range": 6,
+    "ai_gen_min": 31,
+    "ai_gen_median": 32.5,
+    "ai_gen_max": 33,
+    "ai_gen_range": 2,
+    "faults_all": [
+     "H3-B05",
+     "H3-G01",
+     "H3-G12",
+     "H3-G18",
+     "H3-G21"
+    ],
+    "faults_some": {
+     "H3-B01": 9,
+     "H3-B08": 6,
+     "H3-B09": 6,
+     "H3-B17": 8,
+     "H3-B18": 8,
+     "H3-B20": 9,
+     "H3-G02": 7,
+     "H3-G03": 7,
+     "H3-G04": 4,
+     "H3-G06": 9,
+     "H3-G09": 6,
+     "H3-G11": 1,
+     "H3-G15": 4,
+     "H3-G16": 9
+    },
+    "faults_none": [
+     "H3-B02",
+     "H3-B03",
+     "H3-B04",
+     "H3-B06",
+     "H3-B07",
+     "H3-B10",
+     "H3-B11",
+     "H3-B12",
+     "H3-B13",
+     "H3-B14",
+     "H3-B15",
+     "H3-B16",
+     "H3-B19",
+     "H3-G07",
+     "H3-G10",
+     "H3-G13",
+     "H3-G14",
+     "H3-G17"
+    ],
+    "single_plan_max_err_pp": 8.1
+   }
+  },
+  "5": {
+   "n": 25,
+   "gen_count": 12,
+   "plans": {
+    "v3a": {
+     "ai": 5,
+     "ai_gen": 13,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B18",
+      "H5-B22",
+      "H5-B26"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-04",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3b": {
+     "ai": 5,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B06",
+      "H5-B18",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-ord-04"
+     ]
+    },
+    "v3c": {
+     "ai": 3,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-order-03",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3d": {
+     "ai": 3,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B02",
+      "H5-B06",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-validation-02"
+     ]
+    },
+    "v3e": {
+     "ai": 5,
+     "ai_gen": 13,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B18",
+      "H5-B22",
+      "H5-B26"
+     ],
+     "clean_fail": [
+      "TC-ord-02",
+      "TC-ord-05",
+      "TC-ui-01"
+     ]
+    },
+    "v3f": {
+     "ai": 4,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B06",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-state-01"
+     ]
+    },
+    "v3g": {
+     "ai": 4,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B18",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-search-02"
+     ]
+    },
+    "v3h": {
+     "ai": 5,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B06",
+      "H5-B18",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3i": {
+     "ai": 5,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B06",
+      "H5-B18",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-search-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3j": {
+     "ai": 3,
+     "ai_gen": 12,
+     "detected": [
+      "H5-B01",
+      "H5-B02",
+      "H5-B22"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-pay-01",
+      "TC-state-01"
+     ]
+    }
+   },
+   "stats": {
+    "ai_min": 3,
+    "ai_median": 4.5,
+    "ai_max": 5,
+    "ai_range": 2,
+    "ai_gen_min": 12,
+    "ai_gen_median": 12.0,
+    "ai_gen_max": 13,
+    "ai_gen_range": 1,
+    "faults_all": [
+     "H5-B02",
+     "H5-B22"
+    ],
+    "faults_some": {
+     "H5-B01": 9,
+     "H5-B06": 5,
+     "H5-B18": 6,
+     "H5-B26": 2
+    },
+    "faults_none": [
+     "H5-B03",
+     "H5-B04",
+     "H5-B05",
+     "H5-B07",
+     "H5-B08",
+     "H5-B09",
+     "H5-B10",
+     "H5-B11",
+     "H5-B12",
+     "H5-B13",
+     "H5-B14",
+     "H5-B15",
+     "H5-B16",
+     "H5-B17",
+     "H5-B20",
+     "H5-B21",
+     "H5-B23",
+     "H5-B24",
+     "H5-B25"
+    ],
+    "single_plan_max_err_pp": 6.0
+   }
+  },
+  "6": {
+   "n": 25,
+   "gen_count": 14,
+   "plans": {
+    "v3a": {
+     "ai": 2,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-04",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3b": {
+     "ai": 3,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B17",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-ord-04"
+     ]
+    },
+    "v3c": {
+     "ai": 2,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B17",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-order-03",
+      "TC-search-02",
+      "TC-state-01",
+      "TC-state-02"
+     ]
+    },
+    "v3d": {
+     "ai": 2,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-validation-02"
+     ]
+    },
+    "v3e": {
+     "ai": 3,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B17",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-ord-02",
+      "TC-ord-05",
+      "TC-ui-01"
+     ]
+    },
+    "v3f": {
+     "ai": 1,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-state-01"
+     ]
+    },
+    "v3g": {
+     "ai": 2,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-order-01",
+      "TC-order-02",
+      "TC-order-04",
+      "TC-search-02"
+     ]
+    },
+    "v3h": {
+     "ai": 3,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B17",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3i": {
+     "ai": 3,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B09",
+      "H6-B17",
+      "H6-B26"
+     ],
+     "clean_fail": [
+      "TC-acl-02",
+      "TC-ord-03",
+      "TC-ord-05",
+      "TC-pay-01",
+      "TC-search-01",
+      "TC-stat-01",
+      "TC-stat-02"
+     ]
+    },
+    "v3j": {
+     "ai": 1,
+     "ai_gen": 14,
+     "detected": [
+      "H6-B03"
+     ],
+     "clean_fail": [
+      "TC-acl-01",
+      "TC-cart-01",
+      "TC-pay-01",
+      "TC-state-01"
+     ]
+    }
+   },
+   "stats": {
+    "ai_min": 1,
+    "ai_median": 2.0,
+    "ai_max": 3,
+    "ai_range": 2,
+    "ai_gen_min": 14,
+    "ai_gen_median": 14.0,
+    "ai_gen_max": 14,
+    "ai_gen_range": 0,
+    "faults_all": [],
+    "faults_some": {
+     "H6-B03": 1,
+     "H6-B09": 7,
+     "H6-B17": 5,
+     "H6-B26": 9
+    },
+    "faults_none": [
+     "H6-B01",
+     "H6-B02",
+     "H6-B04",
+     "H6-B05",
+     "H6-B06",
+     "H6-B07",
+     "H6-B08",
+     "H6-B10",
+     "H6-B11",
+     "H6-B12",
+     "H6-B13",
+     "H6-B14",
+     "H6-B15",
+     "H6-B16",
+     "H6-B18",
+     "H6-B19",
+     "H6-B20",
+     "H6-B21",
+     "H6-B22",
+     "H6-B23",
+     "H6-B24"
+    ],
+    "single_plan_max_err_pp": 4.0
+   }
+  }
+ },
+ "hyp": {
+  "H1 재생성 편차 존재(전 holdout '일부만' ≥1)": true,
+  "H2 생성기가 편차 흡수(전 holdout 범위 축소)": true,
+  "H3 오탐 재현(오탐 계획 ≥2, 실제 10/10)": true
+ },
+ "gen_failed_slots": []
+}

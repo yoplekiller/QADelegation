@@ -1,0 +1,1 @@
+{"provider": "gemma", "model": "gemma-4-31b-it", "input_tokens": 3920, "output_tokens": 6681, "latency_s": 188.087, "cost_usd": 0.0, "is_mock": false, "purpose": "plan", "at": "2026-12-18T17:46:42", "usage_raw": {"completion_tokens": 6681, "prompt_tokens": 3920, "total_tokens": 10601}, "cost_krw_est": 0.0}
