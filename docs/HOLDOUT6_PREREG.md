@@ -94,3 +94,4 @@ holdout5 §5 와 같다(추가: 약한 3시드 단독, 탐색3 단독, 시드별
 - 2026-12-18: `tests/test_sut_faults.py` 의 결함 수 단언이 holdout5 등록 뒤부터 낡아 있었다(79 → 실제 104, holdout6 뒤 129). 숫자·split 목록만 고침(검사 내용 변경 없음).
 - 2026-12-18: 집계 코드 `qadf/report/holdout6.py` 동작 확인 — holdout6 가 아닌 **holdout5 run**(h5_*)으로 실행: A 기준 수치·계획별 군 탐지 목록이 `reports/holdout5/result.json` 과 전 그룹 일치(14.0%p, 8/8, 8/8, 8/8). holdout5 W 에는 약한 s2·s3 가 없어 B2 는 이 확인에서 의미 없음(코드 경로만 확인). holdout6 결과는 17 run 전에 보지 않는다.
 - 2026-12-18: **dev 재현 확인** — gemini_v2a dev 전체 × 3회(`regress_h6insert_v2a-alldev`) vs holdout5 삽입 후 run: (변형, 테스트) 다수결 상태 2,048/2,048 동일(차이 0, 무결성 위반 0, `scripts/regress_compare.py`). **SUT 고정** sha `2ec462ceda3716e3`. 계획 17개(`plans/holdout6/`, W 200개) 고정. 17 run 시작.
+- 2026-12-18: 17 run 완료. W 01:02~01:20 후 사용자 취침으로 반복 스크립트만 멈춤(W 는 끝까지 실행) → 08:35 같은 스크립트로 재개, 끝난 W 건너뜀, 10:35 ALLDONE. 전부 exit 0·무결성 위반 0. 기준·코드 변경 없음. 결과: A 재현됨(32.0%p 8/8, 필수 8/8·8/8), B 충족(4.0%p 8/8, 8/8). RESULTS §1S.
