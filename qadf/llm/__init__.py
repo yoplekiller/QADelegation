@@ -103,6 +103,22 @@ class GeminiProvider(LLMProvider):
                            input_tokens=prompt, output_tokens=billed_out)
 
 
+class GemmaProvider(GeminiProvider):
+    """Gemma 4 (같은 Gemini API 키, 무료 등급 전용 — 유료 등급 없음). 2번째 모델 비교용.
+
+    Gemini 와 다른 계열(공개 가중치 모델). 요금 0 으로 기록한다(가격표: 무료 등급 "Free of charge", 2026-12-18 확인).
+    """
+
+    def __init__(self, model: str | None = None, **kw):
+        super().__init__(model or os.getenv("GEMMA_MODEL", "gemma-4-31b-it"), **kw)
+        self.name = "gemma"
+
+    def _call(self, system: str, user: str) -> LLMResponse:
+        r = super()._call(system, user)
+        r.provider = "gemma"
+        return r
+
+
 def make_provider(name: str, model: str | None = None, ledger_path: Path | None = None,
                   prices: dict | None = None, mock_responses: dict | None = None) -> LLMProvider:
     prices = prices or {}
@@ -112,4 +128,6 @@ def make_provider(name: str, model: str | None = None, ledger_path: Path | None 
         return MockProvider(mock_responses, **kw)
     if name == "gemini":
         return GeminiProvider(model, **kw)
+    if name == "gemma":
+        return GemmaProvider(model, **kw)
     raise ValueError(f"알 수 없는 LLM 제공자: {name}")

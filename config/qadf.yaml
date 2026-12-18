@@ -92,6 +92,8 @@ llm:
     # 2027-01-01부터 input 1.50 / output 7.50 으로 인상 예정 → 그 이후 실행 시 값 갱신 필요
     # krw_per_usd 는 가정 환율(청구서 대조 아님)
     gemini: {input: 0.75, output: 3.75, krw_per_usd: 1400}
+    # gemma-4-31b-it: Gemini API 무료 등급 전용(유료 등급 없음). 2026-12-18 aistudio.google.com/docs/pricing 확인
+    gemma: {input: 0.0, output: 0.0, krw_per_usd: 1400}
   # §31 유료 API 비용 상한(원, 추정). 넘을 것 같으면 plan 명령이 호출하지 않고 멈춘다. 올리는 건 사용자 결정
   budget:
     max_total_krw: 1300  # 12-16 사용자 승인 1000→1300 (v3 계획 2개 추가)

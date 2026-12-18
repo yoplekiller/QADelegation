@@ -73,7 +73,7 @@ def spent_krw() -> tuple[float, int]:
 
 def _check_budget(cfg, provider):
     """§31 유료 API 비용 상한. 상한을 넘을 것 같으면 호출하지 않는다."""
-    if provider == "mock":
+    if provider in ("mock", "gemma"):  # gemma = 무료 등급 전용(유료 청구 없음)
         return
     b = cfg.get("llm", {}).get("budget", {})
     cap, est = b.get("max_total_krw"), b.get("est_krw_per_plan_call", 0)
@@ -555,7 +555,7 @@ def main(argv=None):
 
     s = sub.add_parser("plan", help="LLM 으로 테스트 계획 생성")
     s.add_argument("--planner", default="llm")
-    s.add_argument("--provider", default="mock", choices=["mock", "gemini"])
+    s.add_argument("--provider", default="mock", choices=["mock", "gemini", "gemma"])
     s.add_argument("--model")
     s.add_argument("--prompt-version", default="v1")
     s.add_argument("--out", required=True)
