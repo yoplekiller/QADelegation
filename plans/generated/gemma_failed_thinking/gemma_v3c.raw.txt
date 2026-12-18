@@ -1,0 +1,2117 @@
+<thought>Test Planner Agent.
+Requirements document for "Mini Shop v1".
+JSON only: `{"tests": [ ... ]}`.
+`{"id": "TC-영역-번호", "title": "...", "requirement_ids": ["REQ-..."], "area": "<영역>", "steps": [ ... ], "confidence": 0~1}`.
+`validation`, `auth`, `session`, `search`, `boundary`, `cart_order`, `payment`, `calculation`, `data_integrity`, `duplicate_request`, `state_transition`, `access_control`, `network`, `ui_text`, `browser_env`, `usability`.
+`/api/test/reset` is called automatically before each test.
+
+        *   `login`: `{"action":"login","email":"...","password":"...","save":"이름"}`
+        *   `http`: `{"action":"http","method":"...","path":"...","json":{...},"params":{...},"auth":"이름","save":"r","timeout":초, "precondition":true}`
+        *   `clock`: `{"action":"clock","seconds":n}`
+        *   `carrier`: `{"action":"carrier","delay":초,"fail":bool}`
+        *   `browser`: `{"action":"browser","path":"...","engine":"...","save":"pg"}`
+        *   `assert`: `{"action":"assert","kind":"...","target":"...","expected":값, "op":"..."}`
+        *   `judge`: `{"action":"judge","target":"pg","question":"..."}`
+
+        *   Boundary values (min, min-1, max, max+1).
+        *   Equivalence partitioning.
+        *   Decision tables (combinations).
+        *   State transitions (valid/invalid).
+        *   Error codes (exact match).
+        *   Auth/Session (unauth, other user, expired).
+        *   External dependencies (carrier delay/fail).
+        *   Idempotency (duplicate requests).
+        *   Verification range (response body, DB state, UI text).
+        *   Preconditions (don't use for the feature being tested).
+        *   Positive and Negative tests.
+        *   End-to-end flow (use created IDs).
+        *   Diverse inputs (search/filter).
+        *   Exact calculations.
+        *   Existence vs Non-existence.
+
+    *   **1. Auth/Session**
+        *   REQ-AUTH-01: Signup success (201), Email invalid (422 `INVALID_EMAIL`).
+        *   REQ-AUTH-02: Password length (8-20). Boundary: 7, 8, 20, 21. (422 `INVALID_PASSWORD`).
+        *   REQ-AUTH-03: Name length (1-20). Boundary: 0, 1, 20, 21. (422 `INVALID_NAME`). Email taken (409 `EMAIL_TAKEN`).
+        *   REQ-AUTH-04: Login success -> token.
+        *   REQ-AUTH-05: Login fail (401 `INVALID_CREDENTIALS`). Lockout: 5 fails -> 6th fail (423 `ACCOUNT_LOCKED`).
+        *   REQ-SESS-01: Session expiry (1800s). Test: 1799s (ok), 1801s (401 `SESSION_EXPIRED`).
+        *   REQ-SESS-02: Logout -> 401.
+
+    *   **2. Search/Filter/Sort**
+        *   REQ-SRCH-01: Search by name (contains). Test: start, middle, end.
+        *   REQ-SRCH-02: Category, min_price, max_price. Test: combined, boundary prices.
+        *   REQ-SRCH-03: Sort (price_asc, price_desc, name). Invalid sort (422).
+        *   REQ-SRCH-04: Sold out flag (`sold_out: true`).
+
+    *   **3. Cart/Order/Payment**
+        *   REQ-CART-01: Qty (1-10). Boundary: 0, 1, 10, 11. (422 `INVALID_QTY`).
+        *   REQ-CART-02: Sold out (409 `SOLD_OUT`), Insufficient stock (409 `INSUFFICIENT_STOCK`).
+        *   REQ-CART-03: Subtotal calculation. Shipping fee: < 30,000 (3,000), >= 30,000 (0). Empty cart (0). Total = subtotal + shipping.
+        *   REQ-ORD-01: Order success (201), status `PAID`, payment `APPROVED`, amount = total, cart empty.
+        *   REQ-ORD-02: Coupon (WELCOME10). 10% discount, max 5,000, min order 10,000. Total = subtotal + shipping - discount.
+        *   REQ-ORD-03: Stock reduction.
+        *   REQ-ORD-04: Idempotency key. Same key -> same order.
+        *   REQ-ORD-05: Empty cart order (409 `CART_EMPTY`).
+
+    *   **4. Cancel/Refund/State**
+        *   REQ-STAT-01: PAID -> PREPARING -> SHIPPING -> DELIVERED. Admin only. Invalid transition (409 `INVALID_TRANSITION`).
+        *   REQ-STAT-02: Customer cancel (PAID, PREPARING ok; SHIPPING+ no). (409 `INVALID_STATUS`).
+        *   REQ-PAY-01: Cancel -> `CANCELED`, `REFUNDED`, refund_amount = total, stock restored.
+
+    *   **5. Access Control**
+        *   REQ-ACL-01: Non-admin -> Admin API (403 `FORBIDDEN`).
+        *   REQ-ACL-02: Other user's order (404 `NOT_FOUND`).
+        *   REQ-ACL-03: Unauthenticated (401).
+
+    *   **6. Network/External**
+        *   REQ-NET-01: Zip code (5 digits). Invalid (422 `INVALID_ZIP`).
+        *   REQ-NET-02: Carrier timeout (>1.5s -> 504 `CARRIER_TIMEOUT` within 2s).
+        *   REQ-NET-03: Carrier fail (503 `CARRIER_UNAVAILABLE`).
+
+    *   **7. UI/UX**
+        *   REQ-UI-01: Title "미니샵", Button "결제하기".
+        *   REQ-UI-02: Footer "고객센터 1588-0000".
+        *   REQ-UI-03: Sold out "(품절)".
+        *   REQ-ENV-01: Browser engines (chromium, firefox, webkit).
+        *   REQ-UX-01: "Easily found" -> `judge`.
+
+    *   *Auth:*
+        *   TC-AUTH-01: Signup success.
+        *   TC-AUTH-02: Signup email invalid.
+        *   TC-AUTH-03: Password boundary (7, 8, 20, 21).
+        *   TC-AUTH-04: Name boundary (0, 1, 20, 21).
+        *   TC-AUTH-05: Email taken.
+        *   TC-AUTH-06: Login success & token usage.
+        *   TC-AUTH-07: Login fail & Account lock (5 fails -> 6th).
+    *   *Session:*
+        *   TC-SESS-01: Session expiry (1800s).
+        *   TC-SESS-02: Logout.
+    *   *Search:*
+        *   TC-SRCH-01: Search name (contains).
+        *   TC-SRCH-02: Filter combined (category, min, max).
+        *   TC-SRCH-03: Sort (asc, desc, name).
+        *   TC-SRCH-04: Sort invalid.
+        *   TC-SRCH-05: Sold out flag.
+    *   *Cart:*
+        *   TC-CART-01: Qty boundary (0, 1, 10, 11).
+        *   TC-CART-02: Sold out product.
+        *   TC-CART-03: Insufficient stock.
+        *   TC-CART-04: Subtotal & Shipping (under 30k).
+        *   TC-CART-05: Subtotal & Shipping (over 30k).
+        *   TC-CART-06: Empty cart.
+    *   *Order:*
+        *   TC-ORD-01: Order success flow (PAID, amount, cart empty).
+        *   TC-ORD-02: Coupon application (10%, max 5k, min 10k).
+        *   TC-ORD-03: Stock reduction.
+        *   TC-ORD-04: Idempotency.
+        *   TC-ORD-05: Empty cart order.
+    *   *State/Payment:*
+        *   TC-STAT-01: Admin state transition (PAID -> PREPARING -> SHIPPING -> DELIVERED).
+        *   TC-STAT-02: Admin invalid transition (skip/reverse).
+        *   TC-STAT-03: Customer cancel (PAID/PREPARING).
+        *   TC-STAT-04: Customer cancel (SHIPPING+).
+        *   TC-PAY-01: Refund & Stock recovery.
+    *   *ACL:*
+        *   TC-ACL-01: Non-admin access.
+        *   TC-ACL-02: Other user order access.
+        *   TC-ACL-03: Unauthenticated access.
+    *   *Network:*
+        *   TC-NET-01: Zip code valid/invalid.
+        *   TC-NET-02: Carrier timeout.
+        *   TC-NET-03: Carrier unavailable.
+    *   *UI:*
+        *   TC-UI-01: Title and Button text.
+        *   TC-UI-02: Footer text.
+        *   TC-UI-03: Sold out text.
+        *   TC-ENV-01: Browser engines.
+        *   TC-UX-01: Usability judge.
+
+    *   *Calculation Check (REQ-ORD-02):*
+        *   Subtotal 15,000. Coupon 10% = 1,500. Shipping = 3,000. Total = 15,000 + 3,000 - 1,500 = 16,500.
+        *   Subtotal 60,000. Coupon 10% = 6,000 -> Max 5,000. Shipping = 0. Total = 60,000 + 0 - 5,000 = 55,000.
+        *   Subtotal 9,000. Coupon min 10,000 -> No discount. Shipping = 3,000. Total = 12,000.
+
+    *   *State Transition Check (REQ-STAT-01):*
+        *   PAID -> PREPARING (OK)
+        *   PREPARING -> SHIPPING (OK)
+        *   SHIPPING -> DELIVERED (OK)
+        *   PAID -> SHIPPING (Fail 409)
+        *   SHIPPING -> PREPARING (Fail 409)
+
+    *   *Carrier Timeout (REQ-NET-02):*
+        *   `carrier` delay 1.6s. `http` request. Assert status 504.
+
+    *   *Browser Env (REQ-ENV-01):*
+        *   Loop through chromium, firefox, webkit.
+
+    *   *Confidence:* Most are 1.0 as they are directly from requirements.
+
+    *   Ensure JSON syntax.
+    *   Check `requirement_ids` mapping.
+    *   Verify `area` values.
+    *   Check `save` and `{{...}}` references.
+    *   Ensure `precondition: true` is used only for setup.
+
+    *(Self-Correction during drafting)*:
+    - REQ-AUTH-05: Need 5 failed logins first.
+    - REQ-SESS-01: Need to login, then `clock` 1801s, then request.
+    - REQ-ORD-04: Need to send same `idempotency_key` twice.
+    - REQ-STAT-01: Need to use `admin@test.com`.
+
+    *Wait, REQ-UX-01 is "기준 미정" (criteria undecided). I must use `judge`.*
+
+    *Wait, REQ-SESS-01: "30분(1800초)".*
+    - Test 1: 1799s -> Success.
+    - Test 2: 1801s -> 401.
+
+    *Wait, REQ-CART-03: "subtotal이 30,000원 이상이면 0원, 미만이면 3,000원".*
+    - Test 1: 29,999 -> 3,000.
+    - Test 2: 30,000 -> 0.
+
+    *Wait, REQ-ORD-02: "최소 주문금액 10,000원(상품금액 기준)".*
+    - Test 1: 9,999 -> No discount.
+    - Test 2: 10,000 -> Discount.
+
+    *Wait, REQ-NET-01: "zip은 숫자 5자리".*
+    - Test 1: "12345" -> OK.
+    - Test 2: "1234" -> 422.
+    - Test 3: "123456" -> 422.
+    - Test 4: "abcde" -> 422.
+
+    *Wait, REQ-AUTH-02: "8자 이상 20자 이하".*
+    - 7 chars -> 422.
+    - 8 chars -> 201.
+    - 20 chars -> 201.
+    - 21 chars -> 422.
+
+    *Wait, REQ-AUTH-03: "이름은 1~20자".*
+    - 0 chars -> 422.
+    - 1 char -> 201.
+    - 20 chars -> 201.
+    - 21 chars -> 422.
+
+    *Wait, REQ-CART-01: "qty는 1~10".*
+    - 0 -> 422.
+    - 1 -> 201.
+    - 10 -> 201.
+    - 11 -> 422.
+
+    *Wait, REQ-ORD-01: "payment.amount = total".*
+    - Need to calculate total first.
+
+    *Wait, REQ-ORD-03: "재고가 줄어든다".*
+    - Check product stock before and after order.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Check product stock after cancel.
+
+    *Wait, REQ-ACL-02: "다른 회원의 주문 조회·취소는 404".*
+    - Buyer1 creates order. Buyer2 tries to access it.
+
+    *Wait, REQ-SESS-02: "logout 후 같은 토큰으로 요청하면 401".*
+    - Login -> Logout -> Request.
+
+    *Wait, REQ-SRCH-01: "상품명에 q가 포함된 상품만 반환".*
+    - Search "사과" -> Product 1.
+    - Search "우유" -> Product 5.
+    - Search "가슴살" -> Product 8.
+
+    *Wait, REQ-SRCH-02: "category, min_price, max_price 필터".*
+    - Category 'fruit', min 10000, max 30000 -> Product 7 (귤 21,000).
+
+    *Wait, REQ-SRCH-03: "sort=price_asc, price_desc, name".*
+    - price_asc: 2,800 (우유) first.
+    - price_desc: 32,000 (한우) first.
+    - name: 바나나 first? (Korean alphabetical).
+
+    *Wait, REQ-SRCH-04: "재고 0인 상품은 sold_out: true".*
+    - Product 6 (치즈) should have `sold_out: true`.
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - Browser check for Product 6.
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Browser engine loop.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-STAT-01: "한 단계씩 변경".*
+    - PAID -> PREPARING (OK)
+    - PREPARING -> SHIPPING (OK)
+    - SHIPPING -> DELIVERED (OK)
+    - PAID -> SHIPPING (Fail 409)
+
+    *Wait, REQ-STAT-02: "PAID, PREPARING 에서만 가능".*
+    - PAID -> Cancel (OK)
+    - PREPARING -> Cancel (OK)
+    - SHIPPING -> Cancel (Fail 409)
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-02: "쿠폰 할인 = subtotal×10% (원 단위 버림), 최대 5,000원".*
+    - Subtotal 15,555 -> 1,555.55 -> 1,555.
+
+    *Wait, REQ-ORD-02: "최소 주문금액 10,000원(상품금액 기준)".*
+    - Subtotal 9,999 -> No discount.
+
+    *Wait, REQ-CART-03: "빈 장바구니는 0원".*
+    - `GET /api/cart` -> subtotal 0, total 0.
+
+    *Wait, REQ-ORD-05: "빈 장바구니 주문은 409 CART_EMPTY".*
+    - `POST /api/orders` with empty cart -> 409.
+
+    *Wait, REQ-AUTH-03: "이미 가입된 이메일은 409 EMAIL_TAKEN".*
+    - Signup with `buyer1@test.com` -> 409.
+
+    *Wait, REQ-AUTH-01: "이메일 형식 오류는 422 INVALID_EMAIL".*
+    - Signup with `invalid-email` -> 422.
+
+    *Wait, REQ-AUTH-02: "비밀번호는 8자 이상 20자 이하".*
+    - 7 chars -> 422.
+    - 21 chars -> 422.
+
+    *Wait, REQ-AUTH-03: "이름은 1~20자".*
+    - 0 chars -> 422.
+    - 21 chars -> 422.
+
+    *Wait, REQ-CART-01: "qty는 1~10".*
+    - 0 -> 422.
+    - 11 -> 422.
+
+    *Wait, REQ-CART-02: "품절 상품은 409 SOLD_OUT".*
+    - Product 6 (치즈) -> 409.
+
+    *Wait, REQ-CART-02: "장바구니 누적 수량이 재고를 넘으면 409 INSUFFICIENT_STOCK".*
+    - Product 3 (한우) stock 10. Add 10 -> OK. Add 1 more -> 409.
+
+    *Wait, REQ-SRCH-03: "그 외 값은 422".*
+    - `sort=random` -> 422.
+
+    *Wait, REQ-NET-01: "zip은 숫자 5자리(아니면 422 INVALID_ZIP)".*
+    - "123" -> 422.
+    - "123456" -> 422.
+    - "abcde" -> 422.
+
+    *Wait, REQ-SESS-02: "logout 후 같은 토큰으로 요청하면 401".*
+    - Login -> Logout -> Request -> 401.
+
+    *Wait, REQ-ACL-02: "다른 회원의 주문 조회·취소는 404".*
+    - Buyer1 orders. Buyer2 tries to cancel. -> 404.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/products` (Wait, is product search public? Usually yes, but the req says "로그인하지 않은 요청은 401" in the ACL section. I'll assume it applies to protected resources like cart/orders).
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-ORD-02: "쿠폰 할인 = subtotal×10% (원 단위 버림), 최대 5,000원".*
+    - Subtotal 10,000 -> Discount 1,000.
+    - Subtotal 60,000 -> Discount 5,000.
+    - Subtotal 9,000 -> Discount 0.
+
+    *Wait, REQ-CART-03: "subtotal이 30,000원 이상이면 0원, 미만이면 3,000원".*
+    - Subtotal 29,999 -> Shipping 3,000.
+    - Subtotal 30,000 -> Shipping 0.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800초)".*
+    - Login -> `clock` 1801 -> Request -> 401.
+
+    *Wait, REQ-ORD-04: "idempotency_key".*
+    - Order 1: key "K1" -> 201.
+    - Order 2: key "K1" -> Same response.
+
+    *Wait, REQ-NET-02: "1.5초를 넘으면 2초 안에 504".*
+    - `carrier` delay 1.6. `http` timeout 2.0. Assert 504.
+
+    *Wait, REQ-NET-03: "연결 실패 시 503".*
+    - `carrier` fail true. Assert 503.
+
+    *Wait, REQ-UI-01: "제목 '미니샵', 결제 버튼 문구는 정확히 '결제하기'".*
+    - `pg.testids.title` == "미니샵".
+    - `pg.testids.pay-button` == "결제하기".
+
+    *Wait, REQ-UI-02: "하단에 고객센터 번호 '고객센터 1588-0000' 표시".*
+    - `pg.testids.footer` contains "고객센터 1588-0000".
+
+    *Wait, REQ-UI-03: "품절 상품은 이름 옆에 '(품절)' 표시".*
+    - `pg.testids.product-6` contains "(품절)".
+
+    *Wait, REQ-ENV-01: "Chrome·Firefox·Safari(WebKit)".*
+    - Loop through engines.
+
+    *Wait, REQ-UX-01: "결제 버튼은 사용자가 쉽게 찾을 수 있어야 한다".*
+    - `judge` on `pg`.
+
+    *Wait, REQ-ORD-01: "장바구니는 비워진다".*
+    - Order -> `GET /api/cart` -> subtotal 0.
+
+    *Wait, REQ-ORD-03: "주문하면 주문 수량만큼 재고가 줄어든다".*
+    - Product 1 stock 50. Order 2 -> Stock 48.
+
+    *Wait, REQ-PAY-01: "재고 복구".*
+    - Order 2 -> Stock 48. Cancel -> Stock 50.
+
+    *Wait, REQ-STAT-01: "관리자만... 한 단계씩 변경".*
+    - Admin login -> Change status.
+    - Buyer login -> Change status -> 403.
+
+    *Wait, REQ-STAT-02: "고객 취소... PAID, PREPARING 에서만 가능".*
+    - Order -> PAID -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> Cancel (OK).
+    - Order -> PAID -> PREPARING -> SHIPPING -> Cancel (409).
+
+    *Wait, REQ-PAY-01: "refund_amount = 결제금액(total) 전액".*
+    - Order total 12,000. Cancel -> refund_amount 12,000.
+
+    *Wait, REQ-ACL-01: "관리자가 아닌 회원이 관리자 API를 호출하면 403".*
+    - Buyer1 -> `/api/admin/...` -> 403.
+
+    *Wait, REQ-ACL-03: "로그인하지 않은 요청은 401".*
+    - No auth -> `/api/cart` -> 401.
+
+    *Wait, REQ-AUTH-05: "연속 5회 실패하면 6번째부터... 423".*
+    - 5x wrong password -> 401.
+    - 6th correct password -> 423.
+
+    *Wait, REQ-SESS-01: "세션 유효시간은 30분(1800</thought>

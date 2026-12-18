@@ -88,7 +88,10 @@ class GeminiProvider(LLMProvider):
 
         body = {"model": self.model, "temperature": 0,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-        resp = httpx.post(self.URL, json=body, timeout=300,
+        body.update(getattr(self, "body_overrides", {}))
+        for k in [k for k, v in body.items() if v is None]:
+            body.pop(k)
+        resp = httpx.post(self.URL, json=body, timeout=getattr(self, "timeout_s", 300),
                           headers={"Authorization": f"Bearer {self.api_key}"})
         resp.raise_for_status()
         data = resp.json()
@@ -112,6 +115,9 @@ class GemmaProvider(GeminiProvider):
     def __init__(self, model: str | None = None, **kw):
         super().__init__(model or os.getenv("GEMMA_MODEL", "gemma-4-31b-it"), **kw)
         self.name = "gemma"
+        # 생각 켠 온도 0 은 3회 모두 같은 출력으로 생각 루프 → 출력 상한(32,768)에서 잘려 JSON 없음(2026-12-18, MODEL2_PREREG §9)
+        self.body_overrides = {"reasoning_effort": "none", "temperature": None}
+        self.timeout_s = 2700  # 무료 등급 31B 는 출력이 느림(약 35토큰/초, 300·900초 타임아웃, 2026-12-18)
 
     def _call(self, system: str, user: str) -> LLMResponse:
         r = super()._call(system, user)
