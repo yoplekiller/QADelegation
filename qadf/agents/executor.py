@@ -96,6 +96,10 @@ class Executor:
         asserts: list[dict] = []
         judges: list[dict] = []
         status, reason = None, ""
+        saves = [s.get("save", "session" if s["action"] == "login" else "page" if s["action"] == "browser" else None)
+                 for s in test["steps"]]
+        saves = [x for x in saves if x]
+        reuse = len(saves) != len(set(saves))
         try:
             if test.get("reset", True):
                 self._http(client, {"method": "POST", "path": "/api/test/reset"}, ctx, log, required=True)
@@ -132,6 +136,8 @@ class Executor:
                     asserts.append({"step": i, "kind": step["kind"], "target": step["target"], "op": step.get("op"),
                                     "expected": expected, "actual": dsl.json_safe(actual), "passed": ok,
                                     "note": step.get("note", "")})
+                    if reuse:  # 같은 save 이름을 다시 쓰는 테스트: 검증기가 이 시점 값으로 재계산하도록 스냅샷
+                        asserts[-1]["ctx"] = copy.deepcopy(ctx)
                 elif a == "judge":
                     judges.append(self._judge(step, ctx))
         except Blocked as e:

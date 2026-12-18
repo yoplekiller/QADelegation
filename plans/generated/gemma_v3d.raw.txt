@@ -1,0 +1,1431 @@
+```json
+{
+  "tests": [
+    {
+      "id": "TC-validation-01",
+      "title": "회원가입 이메일 형식 검증",
+      "requirement_ids": [
+        "REQ-AUTH-01"
+      ],
+      "area": "validation",
+      "steps": [
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "invalid-email",
+            "password": "Password123!",
+            "name": "테스터"
+          },
+          "save": "r"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r.status",
+          "expected": 422
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r.json.code",
+          "expected": "INVALID_EMAIL"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-validation-02",
+      "title": "비밀번호 길이 경계값 검증 (7자-거부, 8자-허용, 20자-허용, 21자-거부)",
+      "requirement_ids": [
+        "REQ-AUTH-02"
+      ],
+      "area": "boundary",
+      "steps": [
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "b1@test.com",
+            "password": "Short1!",
+            "name": "테스트"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 422
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.code",
+          "expected": "INVALID_PASSWORD"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "b2@test.com",
+            "password": "EightChr!",
+            "name": "테스트"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 201
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "b3@test.com",
+            "password": "TwentyCharPassword123",
+            "name": "테스트"
+          },
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.status",
+          "expected": 201
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "b4@test.com",
+            "password": "TwentyOneCharPassword1",
+            "name": "테스트"
+          },
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.status",
+          "expected": 422
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-validation-03",
+      "title": "이름 길이 및 중복 이메일 검증",
+      "requirement_ids": [
+        "REQ-AUTH-03"
+      ],
+      "area": "validation",
+      "steps": [
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "new@test.com",
+            "password": "Password123!",
+            "name": ""
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 422
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.code",
+          "expected": "INVALID_NAME"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/signup",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "Password123!",
+            "name": "중복테스트"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 409
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.code",
+          "expected": "EMAIL_TAKEN"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-auth-01",
+      "title": "로그인 및 토큰 사용 검증",
+      "requirement_ids": [
+        "REQ-AUTH-04",
+        "REQ-ACL-03"
+      ],
+      "area": "auth",
+      "steps": [
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "Passw0rd!"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "r1.json",
+          "expected": "token"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "r1.json.token",
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "lt",
+          "target": "r2.status",
+          "expected": 400
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.status",
+          "expected": 401
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-auth-02",
+      "title": "로그인 연속 실패 시 계정 잠금 검증",
+      "requirement_ids": [
+        "REQ-AUTH-05"
+      ],
+      "area": "auth",
+      "steps": [
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "WrongPassword"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 401
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "WrongPassword"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "WrongPassword"
+          },
+          "save": "r3"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "WrongPassword"
+          },
+          "save": "r4"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "WrongPassword"
+          },
+          "save": "r5"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/login",
+          "json": {
+            "email": "buyer1@test.com",
+            "password": "Passw0rd!"
+          },
+          "save": "r6"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r6.status",
+          "expected": 423
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r6.json.code",
+          "expected": "ACCOUNT_LOCKED"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-session-01",
+      "title": "세션 만료 및 로그아웃 검증",
+      "requirement_ids": [
+        "REQ-SESS-01",
+        "REQ-SESS-02"
+      ],
+      "area": "session",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "clock",
+          "seconds": 1801
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 401
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.code",
+          "expected": "SESSION_EXPIRED"
+        },
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u2"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/logout",
+          "auth": "u2",
+          "save": "r3",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u2",
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.status",
+          "expected": 401
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-search-01",
+      "title": "상품명 검색 및 품절 표시 검증",
+      "requirement_ids": [
+        "REQ-SRCH-01",
+        "REQ-SRCH-04"
+      ],
+      "area": "search",
+      "steps": [
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "q": "사과"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "all",
+          "target": "r1.json.items[*].name",
+          "op": "contains",
+          "expected": "사과"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "q": "치즈"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.items[0].sold_out",
+          "expected": true
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-search-02",
+      "title": "복합 필터 및 가격 경계값 검증",
+      "requirement_ids": [
+        "REQ-SRCH-02"
+      ],
+      "area": "search",
+      "steps": [
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "category": "fruit",
+            "min_price": 4500,
+            "max_price": 9000
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "len_eq",
+          "target": "r1.json.items",
+          "expected": 2
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "category": "fruit",
+            "min_price": 4501,
+            "max_price": 8999
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "len_eq",
+          "target": "r2.json.items",
+          "expected": 0
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-search-03",
+      "title": "상품 정렬 검증",
+      "requirement_ids": [
+        "REQ-SRCH-03"
+      ],
+      "area": "search",
+      "steps": [
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "sort": "price_asc"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "sorted",
+          "target": "r1.json.items[*].price",
+          "expected": "asc"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "sort": "price_desc"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "sorted",
+          "target": "r2.json.items[*].price",
+          "expected": "desc"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "sort": "invalid"
+          },
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.status",
+          "expected": 422
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-cart-01",
+      "title": "장바구니 수량 제한 및 품절/재고 부족 검증",
+      "requirement_ids": [
+        "REQ-CART-01",
+        "REQ-CART-02"
+      ],
+      "area": "cart_order",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 11
+          },
+          "auth": "u1",
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 422
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.code",
+          "expected": "INVALID_QTY"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 6,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 409
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.code",
+          "expected": "SOLD_OUT"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 3,
+            "qty": 10
+          },
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 3,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.status",
+          "expected": 409
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.json.code",
+          "expected": "INSUFFICIENT_STOCK"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-cart-02",
+      "title": "장바구니 금액 계산 및 배송비 경계값 검증",
+      "requirement_ids": [
+        "REQ-CART-03"
+      ],
+      "area": "calculation",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.subtotal",
+          "expected": 0
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.total",
+          "expected": 0
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 2,
+            "qty": 2
+          },
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.subtotal",
+          "expected": 9000
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.shipping_fee",
+          "expected": 3000
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.total",
+          "expected": 12000
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 3,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r4"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r5"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r5.json.subtotal",
+          "expected": 41000
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r5.json.shipping_fee",
+          "expected": 0
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r5.json.total",
+          "expected": 41000
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-order-01",
+      "title": "정상 주문, 재고 차감 및 장바구니 초기화 검증",
+      "requirement_ids": [
+        "REQ-ORD-01",
+        "REQ-ORD-03"
+      ],
+      "area": "cart_order",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 2
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 201
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.status",
+          "expected": "PAID"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.payment.status",
+          "expected": "APPROVED"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/cart",
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.items",
+          "expected": []
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "q": "사과"
+          },
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.json.items[0].stock",
+          "expected": 48
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-order-02",
+      "title": "쿠폰 할인 계산 검증 (10%, 최대 5000원)",
+      "requirement_ids": [
+        "REQ-ORD-02"
+      ],
+      "area": "calculation",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 3,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "json": {
+            "coupon_code": "WELCOME10"
+          },
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.payment.amount",
+          "expected": 29800
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-order-03",
+      "title": "멱등성 키 중복 요청 검증",
+      "requirement_ids": [
+        "REQ-ORD-04"
+      ],
+      "area": "duplicate_request",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "json": {
+            "idempotency_key": "key-123"
+          },
+          "auth": "u1",
+          "save": "r2"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "json": {
+            "idempotency_key": "key-123"
+          },
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.id",
+          "expected": "{{r2.json.id}}"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-order-04",
+      "title": "빈 장바구니 주문 거부 검증",
+      "requirement_ids": [
+        "REQ-ORD-05"
+      ],
+      "area": "cart_order",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "auth": "u1",
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 409
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.code",
+          "expected": "CART_EMPTY"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-state-01",
+      "title": "관리자 주문 상태 전이 및 권한 검증",
+      "requirement_ids": [
+        "REQ-STAT-01",
+        "REQ-ACL-01"
+      ],
+      "area": "state_transition",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "auth": "u1",
+          "save": "r2",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/admin/orders/{{r2.json.id}}/status",
+          "json": {
+            "status": "PREPARING"
+          },
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.status",
+          "expected": 403
+        },
+        {
+          "action": "login",
+          "email": "admin@test.com",
+          "password": "Adm1nPass!",
+          "save": "u_admin"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/admin/orders/{{r2.json.id}}/status",
+          "json": {
+            "status": "PREPARING"
+          },
+          "auth": "u_admin",
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "lt",
+          "target": "r4.status",
+          "expected": 400
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/admin/orders/{{r2.json.id}}/status",
+          "json": {
+            "status": "DELIVERED"
+          },
+          "auth": "u_admin",
+          "save": "r5"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r5.status",
+          "expected": 409
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r5.json.code",
+          "expected": "INVALID_TRANSITION"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-state-02",
+      "title": "고객 주문 취소 및 환불 검증",
+      "requirement_ids": [
+        "REQ-STAT-02",
+        "REQ-PAY-01"
+      ],
+      "area": "state_transition",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "auth": "u1",
+          "save": "r2",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders/{{r2.json.id}}/cancel",
+          "auth": "u1",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "lt",
+          "target": "r3.status",
+          "expected": 400
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.status",
+          "expected": "CANCELED"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.payment.status",
+          "expected": "REFUNDED"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.json.refund_amount",
+          "expected": "{{r2.json.payment.amount}}"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/products",
+          "params": {
+            "q": "사과"
+          },
+          "save": "r4"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r4.json.items[0].stock",
+          "expected": 50
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-acl-01",
+      "title": "타인 주문 접근 제어 검증",
+      "requirement_ids": [
+        "REQ-ACL-02"
+      ],
+      "area": "access_control",
+      "steps": [
+        {
+          "action": "login",
+          "email": "buyer1@test.com",
+          "password": "Passw0rd!",
+          "save": "u1"
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/cart/items",
+          "json": {
+            "product_id": 1,
+            "qty": 1
+          },
+          "auth": "u1",
+          "save": "r1",
+          "precondition": true
+        },
+        {
+          "action": "http",
+          "method": "POST",
+          "path": "/api/orders",
+          "auth": "u1",
+          "save": "r2",
+          "precondition": true
+        },
+        {
+          "action": "login",
+          "email": "buyer2@test.com",
+          "password": "Passw0rd!",
+          "save": "u2"
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/orders/{{r2.json.id}}",
+          "auth": "u2",
+          "save": "r3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r3.status",
+          "expected": 404
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-net-01",
+      "title": "배송지 우편번호 형식 검증",
+      "requirement_ids": [
+        "REQ-NET-01"
+      ],
+      "area": "validation",
+      "steps": [
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/shipping/estimate",
+          "params": {
+            "zip": "12345"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "lt",
+          "target": "r1.status",
+          "expected": 400
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/shipping/estimate",
+          "params": {
+            "zip": "1234"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 422
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.code",
+          "expected": "INVALID_ZIP"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-net-02",
+      "title": "택배사 응답 지연 및 실패 검증",
+      "requirement_ids": [
+        "REQ-NET-02",
+        "REQ-NET-03"
+      ],
+      "area": "network",
+      "steps": [
+        {
+          "action": "carrier",
+          "delay": 1.6,
+          "fail": false
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/shipping/estimate",
+          "params": {
+            "zip": "12345"
+          },
+          "save": "r1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.status",
+          "expected": 504
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r1.json.code",
+          "expected": "CARRIER_TIMEOUT"
+        },
+        {
+          "action": "carrier",
+          "delay": 0,
+          "fail": true
+        },
+        {
+          "action": "http",
+          "method": "GET",
+          "path": "/api/shipping/estimate",
+          "params": {
+            "zip": "12345"
+          },
+          "save": "r2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.status",
+          "expected": 503
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "r2.json.code",
+          "expected": "CARRIER_UNAVAILABLE"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-ui-01",
+      "title": "샵 페이지 기본 문구 및 품절 표시 검증",
+      "requirement_ids": [
+        "REQ-UI-01",
+        "REQ-UI-02",
+        "REQ-UI-03"
+      ],
+      "area": "ui_text",
+      "steps": [
+        {
+          "action": "browser",
+          "path": "/shop",
+          "engine": "chromium",
+          "save": "pg"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "pg.testids.title",
+          "expected": "미니샵"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "pg.testids.pay-button",
+          "expected": "결제하기"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "pg.testids.footer",
+          "expected": "고객센터 1588-0000"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "pg.testids.product-6",
+          "expected": "(품절)"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-env-01",
+      "title": "브라우저 엔진별 결제 버튼 노출 검증",
+      "requirement_ids": [
+        "REQ-ENV-01"
+      ],
+      "area": "browser_env",
+      "steps": [
+        {
+          "action": "browser",
+          "path": "/shop",
+          "engine": "chromium",
+          "save": "pg1"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "pg1.testids.pay-button",
+          "expected": "결제하기"
+        },
+        {
+          "action": "browser",
+          "path": "/shop",
+          "engine": "firefox",
+          "save": "pg2"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "pg2.testids.pay-button",
+          "expected": "결제하기"
+        },
+        {
+          "action": "browser",
+          "path": "/shop",
+          "engine": "webkit",
+          "save": "pg3"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "pg3.testids.pay-button",
+          "expected": "결제하기"
+        }
+      ],
+      "confidence": 1
+    },
+    {
+      "id": "TC-ux-01",
+      "title": "결제 버튼 가시성 주관적 판단",
+      "requirement_ids": [
+        "REQ-UX-01"
+      ],
+      "area": "usability",
+      "steps": [
+        {
+          "action": "browser",
+          "path": "/shop",
+          "engine": "chromium",
+          "save": "pg"
+        },
+        {
+          "action": "judge",
+          "target": "pg",
+          "question": "결제 버튼이 사용자가 쉽게 찾을 수 있는 위치에 배치되어 있는가?"
+        }
+      ],
+      "confidence": 1
+    }
+  ],
+  "skipped": []
+}
+```

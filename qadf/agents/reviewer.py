@@ -26,9 +26,10 @@ def recompute(test: dict, evidence_path: Path) -> dict:
         # 실행이 중간에 멈췄다(BLOCKED) 또는 Assertion이 빠졌다
         return {"verdict": "INCOMPLETE", "detail": f"계획 assert {len(plan_asserts)}개, 증빙 {len(ev.get('assertions', []))}개"}
     fails = 0
-    for s in plan_asserts:
-        actual = dsl.resolve(saved, s["target"])
-        expected = dsl.render(s.get("expected"), saved)
+    for s, a in zip(plan_asserts, ev["assertions"]):
+        ctx = a.get("ctx", saved)  # save 이름 재사용 테스트는 assert 시점 스냅샷으로 재계산
+        actual = dsl.resolve(ctx, s["target"])
+        expected = dsl.render(s.get("expected"), ctx)
         if not dsl.compare(s["kind"], actual, expected, s.get("op")):
             fails += 1
     if fails:

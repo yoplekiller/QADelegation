@@ -78,3 +78,16 @@ def test_guard_detects_hidden_fail_and_tamper_and_delete(live_sut, tmp_path):
     open(results[1]["evidence_file"], "w", encoding="utf-8").write(json.dumps(ev))
     types = {v["type"] for v in guard.check(locked, h, tests, results, reviews)}
     assert "EVIDENCE_TAMPERED" in types
+
+
+def test_reviewer_handles_reused_save_name(live_sut, tmp_path):
+    """같은 save 이름을 다시 쓰는 테스트(Gemma 계획에서 나옴): 재계산이 마지막 값이 아닌 assert 시점 값을 써야 한다."""
+    reuse = lambda exp2: {"id": "T6", "requirement_ids": ["REQ-SRCH-01"], "steps": [
+        {"action": "http", "path": "/api/products", "params": {"q": "사과"}, "save": "r"},
+        {"action": "assert", "kind": "eq", "target": "r.json.count", "expected": 1},
+        {"action": "http", "path": "/api/products", "params": {"q": "없는상품xyz"}, "save": "r"},
+        {"action": "assert", "kind": "eq", "target": "r.json.count", "expected": exp2}]}
+    for t, st in ((reuse(0), "PASS"), (reuse(5), "FAIL")):
+        r = run(live_sut.url, [t], tmp_path)[0]
+        assert r["status"] == st
+        assert reviewer.recompute(t, r["evidence_file"])["verdict"] == st
