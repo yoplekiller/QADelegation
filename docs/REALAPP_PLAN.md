@@ -42,6 +42,17 @@
 - 외부 API(오늘뭐입지 날씨)는 고정 응답으로 바꿔서 결정적으로 만든다
 - 기존 `sut/` 경로·결과는 건드리지 않는다(회귀 테스트 101개 유지)
 
+**R1 구현(2026-12-19)** — `qadf/realapp/`, `python -m qadf realapp prepare|run --app EOLMA|OMIP|MGMK`
+- 원본 앱 폴더는 건드리지 않음: 작업 폴더 `~/.qadf_realapp/<KEY>/app`(OneDrive 밖, `QADF_REALAPP_WORK`)에 복사, node_modules 만 연결(junction), vite 캐시는 작업 폴더 전용 설정(`vite.qadf.config.ts`)으로 분리
+- 복사본 텍스트 파일·패치는 줄끝 LF 로 통일(원본 CRLF/LF 혼재 → 패치가 깨짐). 원본 지문(`app_fingerprint`)·패치 해시를 매니페스트에 기록
+- UI 단계: `ui.open{clock}`·`ui.clock`·`ui.fill`·`ui.click`·`ui.press`·`ui.read`(text/number/count/visible/value)·`ui.page`·`ui.wait`·`ui.reload`·`ui.back`. 테스트마다 새 컨텍스트(390×844, ko-KR, Asia/Seoul)
+- 앱인토스 devtools mock 저장소는 새로고침 시 비워짐 → `ui.storage` 사전 주입은 빼고 화면 흐름으로 상태를 만듦(계획 변경)
+- 외부 요청 전부 차단, 앱별 고정 응답만 허용(오늘뭐입지 날씨). 대상 없음 → BLOCKED, 대화상자는 수락+문구 기록
+- 증빙 형식이 쇼핑몰 실행기와 같아서 독립 재계산(reviewer)·무결성 검사(guard) 그대로 사용
+- 확인: 얼마까지 정상 빌드에서 원본 e2e TC-015 흐름 PASS·시계 고정 PASS·없는 버튼 BLOCKED, 세 앱 모두 기동. pytest 107(정적 페이지로 실행기 6개, 노드 불필요)
+- 중간에 잡은 실행기 버그: 고정 응답 처리 함수가 Playwright 의 (route, request) 인자로 본문이 덮어써짐 → 수정
+- 남은 것(R2에서): 오늘뭐입지 날씨 고정 응답(`realapp/fixtures/omip_*.json`), 결함 패치(`realapp/patches/*.diff`)·결함 목록(`realapp/faults/*.json`)
+
 ### R2. 파일럿 — 다양하게 해보고 추리기 (0원)
 
 3개 앱 × R0 후보 전부를 넣어 본다. **목적은 효과 측정이 아니라 "측정 가능한 것" 고르기.**

@@ -1,0 +1,37 @@
+{
+ "meta": {"purpose": "R1 실행기 동작 확인용(측정 아님). 원본 e2e budget.spec.ts TC-015 흐름을 UI 단계로 옮김", "is_mock": false},
+ "tests": [
+  {"id": "SMK-01", "title": "예산 초과 지출 시 초과 경고·음수 표시", "requirement_ids": ["SMOKE"],
+   "steps": [
+    {"action": "ui.open", "path": "/", "clock": "2026-03-10T12:00"},
+    {"action": "ui.fill", "target": {"placeholder": "ex)350,000"}, "value": "350000"},
+    {"action": "ui.fill", "target": {"placeholder": "ex)50,000", "exact": true}, "value": "50000"},
+    {"action": "ui.fill", "target": {"css": "input[type=date]#payday-input"}, "value": "2026-03-31"},
+    {"action": "ui.click", "target": {"role": "button", "name": "시작하기"}},
+    {"action": "ui.click", "target": {"role": "button", "name": "지출 등록"}},
+    {"action": "ui.fill", "target": {"placeholder": "ex)8,800"}, "value": "20000"},
+    {"action": "ui.click", "target": {"role": "button", "name": "등록"}},
+    {"action": "ui.click", "target": {"role": "button", "name": "지출 등록"}},
+    {"action": "ui.fill", "target": {"placeholder": "ex)8,800"}, "value": "500000"},
+    {"action": "ui.click", "target": {"role": "button", "name": "등록"}},
+    {"action": "ui.read", "target": {"text": "예산을 220,000원 초과했어요"}, "save": "warn"},
+    {"action": "ui.read", "target": {"text": "-220,000원"}, "save": "neg"},
+    {"action": "ui.page", "save": "home"},
+    {"action": "assert", "kind": "eq", "target": "warn.visible", "expected": true},
+    {"action": "assert", "kind": "eq", "target": "neg.number", "expected": -220000},
+    {"action": "assert", "kind": "contains", "target": "home.text", "expected": "초과"}
+   ]},
+  {"id": "SMK-02", "title": "없는 버튼을 누르면 BLOCKED(PASS 금지 확인)", "requirement_ids": ["SMOKE"],
+   "steps": [
+    {"action": "ui.open", "path": "/", "clock": "2026-03-10T12:00"},
+    {"action": "ui.click", "target": {"role": "button", "name": "존재하지 않는 버튼"}},
+    {"action": "assert", "kind": "eq", "target": "dialogs", "expected": []}
+   ]},
+  {"id": "SMK-03", "title": "앱 시각 고정 확인: 설정 화면 시작일 기본값 = 고정 시각 날짜", "requirement_ids": ["SMOKE"],
+   "steps": [
+    {"action": "ui.open", "path": "/", "clock": "2026-03-10T12:00"},
+    {"action": "ui.read", "target": {"css": "input[type=date]#start-date-input"}, "save": "start"},
+    {"action": "assert", "kind": "eq", "target": "start.value", "expected": "2026-03-10"}
+   ]}
+ ]
+}

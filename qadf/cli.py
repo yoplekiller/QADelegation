@@ -546,6 +546,22 @@ def cmd_compare(a, cfg):
     print(compare(ra, rb))
 
 
+def cmd_realapp(a, cfg):
+    """페이즈 R: 실제 앱 작업 폴더 준비(prepare) / 계획 실행(run)."""
+    from .realapp.apps import get_app
+    from .realapp.runner import run_realapp
+    from .realapp.workspace import prepare
+    app = get_app(a.app)
+    if a.action == "prepare":
+        print(json.dumps(prepare(app, force=a.force), ensure_ascii=False, indent=1))
+        return
+    plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
+    run_id = a.run_id or f"realapp_{app.key.lower()}_{time.strftime('%Y%m%d_%H%M%S')}"
+    m = run_realapp(plan, app.key, ROOT / "runs" / run_id,
+                    variants=a.variants.split(",") if a.variants else None, repeats=a.repeats)
+    print(f"완료 {run_id}: {m['elapsed_s']}초, 무결성 위반 {len(m['violations'])}건")
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -631,6 +647,14 @@ def main(argv=None):
     s.add_argument("--plan", nargs="+", required=True)
     s.add_argument("--out")
     s.add_argument("--verbose", action="store_true", help="참고(info) 항목도 출력")
+    s = sub.add_parser("realapp", help="페이즈 R: 실제 앱 작업 폴더 준비(prepare) / UI 계획 실행(run)")
+    s.add_argument("action", choices=["prepare", "run"])
+    s.add_argument("--app", required=True, help="EOLMA | OMIP | MGMK")
+    s.add_argument("--plan")
+    s.add_argument("--variants", help="쉼표 구분(기본: clean + 등록된 결함 전부)")
+    s.add_argument("--repeats", type=int, default=1)
+    s.add_argument("--run-id")
+    s.add_argument("--force", action="store_true", help="prepare: 지문이 같아도 다시 만들기")
     s = sub.add_parser("compare", help="두 report.json 비교(모델 변경)")
     s.add_argument("a")
     s.add_argument("b")
@@ -640,7 +664,7 @@ def main(argv=None):
     cfg = load_cfg(a.config)
     {"plan": cmd_plan, "run": cmd_run, "report": cmd_report, "human-sheet": cmd_human_sheet, "mutants": cmd_mutants,
      "compare": cmd_compare, "registry": cmd_registry, "lint": cmd_lint, "boundary": cmd_boundary, "combine": cmd_combine,
-     "releases": cmd_releases, "repeats": cmd_repeats,
+     "releases": cmd_releases, "repeats": cmd_repeats, "realapp": cmd_realapp,
      "timing-sheet": cmd_timing, "timing-serve": cmd_timing, "timing-report": cmd_timing}[a.cmd](a, cfg)
 
 

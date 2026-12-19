@@ -15,6 +15,10 @@ from typing import Any
 ACTIONS = {"login", "http", "clock", "carrier", "browser", "assert", "judge"}
 ASSERT_KINDS = {"eq", "ne", "gt", "gte", "lt", "lte", "contains", "not_contains", "len_eq", "sorted", "all", "in"}
 ENGINES = {"chromium", "firefox", "webkit"}
+# 실제 앱(페이즈 R) 전용 단계. 쇼핑몰 계획에서는 허용하지 않는다(쇼핑몰 실행기가 모르는 단계).
+UI_ACTIONS = {"ui.open", "ui.clock", "ui.fill", "ui.click", "ui.press", "ui.read", "ui.page", "ui.wait",
+              "ui.reload", "ui.back", "assert", "judge"}
+UI_TARGET_KEYS = {"role", "placeholder", "label", "text", "css"}
 TEMPLATE_RE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
 _MISSING = object()
 
@@ -32,8 +36,10 @@ def assertion_signature(test: dict) -> list:
     return [copy.deepcopy(s) for s in test.get("steps", []) if s.get("action") in ("assert", "judge")]
 
 
-def validate_plan(plan: dict) -> tuple[list[dict], list[str]]:
-    """유효한 테스트만 돌려주고, 버린 이유를 기록한다(조용히 삭제하지 않음)."""
+def validate_plan(plan: dict, ui: bool = False) -> tuple[list[dict], list[str]]:
+    """유효한 테스트만 돌려주고, 버린 이유를 기록한다(조용히 삭제하지 않음).
+    ui=True: 실제 앱 계획(ui.* 단계만 허용)."""
+    actions = UI_ACTIONS if ui else ACTIONS
     valid, problems, seen = [], [], set()
     for i, t in enumerate(plan.get("tests", [])):
         tid = t.get("id") or f"#{i}"
@@ -49,8 +55,13 @@ def validate_plan(plan: dict) -> tuple[list[dict], list[str]]:
             errs.append("steps 없음")
         for j, s in enumerate(steps):
             a = s.get("action")
-            if a not in ACTIONS:
+            if a not in actions:
                 errs.append(f"step{j} 알 수 없는 action {a!r}")
+            elif a in ("ui.fill", "ui.click", "ui.read") and not (
+                    isinstance(s.get("target"), dict) and UI_TARGET_KEYS & set(s["target"])):
+                errs.append(f"step{j} target 오류")
+            elif a == "ui.read" and not s.get("save"):
+                errs.append(f"step{j} save 없음")
             elif a == "assert" and s.get("kind") not in ASSERT_KINDS:
                 errs.append(f"step{j} 알 수 없는 assert kind {s.get('kind')!r}")
             elif a == "http" and not str(s.get("path", "")).startswith("/"):

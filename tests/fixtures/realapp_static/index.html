@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>정적 테스트 앱</title></head>
+<body>
+<input placeholder="금액" id="amt">
+<button onclick="go()">계산</button>
+<button onclick="if(confirm('삭제할까요?')) document.getElementById('out').textContent='삭제됨'">삭제</button>
+<p id="out"></p>
+<p id="today"></p>
+<p id="ext"></p>
+<script>
+  var FAULT = "__FAULT__";
+  function go() {
+    var v = Number(document.getElementById('amt').value);
+    var day = FAULT === "on" ? v / 3 : Math.floor(v / 3);
+    document.getElementById('out').textContent = '하루 ' + day.toLocaleString('ko-KR') + '원';
+  }
+  var d = new Date();
+  document.getElementById('today').textContent = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  fetch('https://api.example.com/fixed').then(r => r.json()).then(j => { document.getElementById('ext').textContent = 'ext:' + j.v; })
+    .catch(() => { document.getElementById('ext').textContent = 'ext:fail'; });
+  fetch('https://blocked.example.org/x').catch(() => {});
+</script>
+</body></html>

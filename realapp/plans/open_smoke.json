@@ -1,0 +1,6 @@
+{"meta": {"purpose": "R1 앱 기동 확인용(측정 아님)"},
+ "tests": [{"id": "OPEN-01", "title": "첫 화면 열림", "requirement_ids": ["SMOKE"], "steps": [
+   {"action": "ui.open", "path": "/", "clock": "2026-03-10T08:00"},
+   {"action": "ui.wait", "ms": 1500},
+   {"action": "ui.page", "save": "page"},
+   {"action": "assert", "kind": "ne", "target": "page.text", "expected": ""}]}]}
