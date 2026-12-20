@@ -39,7 +39,7 @@ def npx(args, cwd, env, timeout=900):
 
 
 def vitest(cwd, env):
-    r = npx(["vitest", "run", "--reporter=json"], cwd, env)
+    r = npx(["vitest", "run", "src", "--reporter=json"], cwd, env)
     try:
         d = json.loads(r.stdout[r.stdout.index("{"):])
     except ValueError:

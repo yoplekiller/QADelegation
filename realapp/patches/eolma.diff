@@ -20,7 +20,7 @@ index 08116e9..5dd0c7c 100644
        referenceDay: startingNewPeriod ? resolveReferenceDay(period) : period.referenceDay,
      });
 diff --git a/src/domain/budget.ts b/src/domain/budget.ts
-index 4038dfb..69db5f1 100644
+index 4038dfb..de4d77a 100644
 --- a/src/domain/budget.ts
 +++ b/src/domain/budget.ts
 @@ -1,5 +1,6 @@
@@ -30,14 +30,225 @@ index 4038dfb..69db5f1 100644
  
  export type BudgetPeriod = {
    id: string;
-@@ -49,6 +50,7 @@ export function dailyBudget(
-   if (remaining <= 0) return 0;
- 
-   // 스펙 6번: 나눗셈 결과에 소수점이 발생하면 소수점 이하를 버린다(원 단위만 사용).
-+  if (qadfFault("E03")) return remaining / days;
-   return Math.floor(remaining / days);
+@@ -21,11 +22,11 @@ export function resolveReferenceDay(period: BudgetPeriod): number {
  }
  
+ export function usableBudget(period: Pick<BudgetPeriod, "startingBudget" | "reservedExpense">): number {
+-  return period.startingBudget - period.reservedExpense;
++  return (qadfFault("D01") ? (period.startingBudget + period.reservedExpense) : (period.startingBudget - period.reservedExpense));
+ }
+ 
+ export function remainingBudget(period: BudgetPeriod, totalExpenses: number): number {
+-  return usableBudget(period) - totalExpenses;
++  return (qadfFault("D02") ? (usableBudget(period) + totalExpenses) : (usableBudget(period) - totalExpenses));
+ }
+ 
+ // payday 당일부터는 다음 기간이므로, 이번 기간의 남은 날은 payday 전날까지다.
+@@ -34,7 +35,7 @@ export function remainingDays(period: BudgetPeriod, today: Date): number {
+ }
+ 
+ export function isPeriodEnded(period: BudgetPeriod, today: Date): boolean {
+-  return remainingDays(period, today) <= 0;
++  return (qadfFault("D03") ? (remainingDays(period, today) < (qadfFault("D04") ? (1) : (0))) : (remainingDays(period, today) <= (qadfFault("D04") ? (1) : (0))));
+ }
+ 
+ export function dailyBudget(
+@@ -43,13 +44,14 @@ export function dailyBudget(
+   today: Date,
+ ): number {
+   const days = remainingDays(period, today);
+-  if (days <= 0) return 0;
++  if ((qadfFault("D05") ? (days < (qadfFault("D06") ? (1) : (0))) : (days <= (qadfFault("D06") ? (1) : (0))))) return 0;
+ 
+   const remaining = remainingBudget(period, totalExpenses);
+-  if (remaining <= 0) return 0;
++  if ((qadfFault("D07") ? (remaining < (qadfFault("D08") ? (1) : (0))) : (remaining <= (qadfFault("D08") ? (1) : (0))))) return 0;
+ 
+   // 스펙 6번: 나눗셈 결과에 소수점이 발생하면 소수점 이하를 버린다(원 단위만 사용).
+-  return Math.floor(remaining / days);
++  if (qadfFault("E03")) return remaining / days;
++  return Math.floor((qadfFault("D09") ? (remaining * days) : (remaining / days)));
+ }
+ 
+ // 당일에는 그날 처음 계산된 하루 배정액을 유지하고, 당일 누적 지출만 차감해서 보여준다.
+@@ -64,13 +66,13 @@ export function todayAvailableBudget(
+   today: Date,
+ ): number {
+   const allocation = dailyBudget(period, totalExpensesExcludingToday, today);
+-  const available = allocation - todayExpenses;
+-  return available > 0 ? available : 0;
++  const available = (qadfFault("D10") ? (allocation + todayExpenses) : (allocation - todayExpenses));
++  return (qadfFault("D11") ? (available >= (qadfFault("D12") ? (1) : (0))) : (available > (qadfFault("D12") ? (1) : (0)))) ? available : 0;
+ }
+ 
+ export function overBudgetAmount(period: BudgetPeriod, totalExpenses: number): number {
+   const remaining = remainingBudget(period, totalExpenses);
+-  return remaining < 0 ? -remaining : 0;
++  return (qadfFault("D13") ? (remaining <= (qadfFault("D14") ? (1) : (0))) : (remaining < (qadfFault("D14") ? (1) : (0)))) ? -remaining : 0;
+ }
+ 
+ // referenceDay(매달 며칠에 급여일이 돌아오는지, 1~31)를 기준으로 다음 payday를 계산한다.
+@@ -79,10 +81,10 @@ export function overBudgetAmount(period: BudgetPeriod, totalExpenses: number): n
+ // 다음 달에도 계속 그 당겨진 날짜로 밀리지 않는다(예: 1/31 → 2/28 → 3/31, 2/28 → 3/28이 아님).
+ export function nextPaydayFrom(payday: string, referenceDay: number): string {
+   const current = parseYMD(payday);
+-  const targetMonthIndex = current.getMonth() + 1;
+-  const year = current.getFullYear() + Math.floor(targetMonthIndex / 12);
+-  const month = ((targetMonthIndex % 12) + 12) % 12;
+-  const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
++  const targetMonthIndex = (qadfFault("D15") ? (current.getMonth() - 1) : (current.getMonth() + 1));
++  const year = (qadfFault("D16") ? (current.getFullYear() - Math.floor((qadfFault("D17") ? (targetMonthIndex * 12) : (targetMonthIndex / 12)))) : (current.getFullYear() + Math.floor((qadfFault("D17") ? (targetMonthIndex * 12) : (targetMonthIndex / 12)))));
++  const month = ((qadfFault("D18") ? ((targetMonthIndex % 12) - 12) : ((targetMonthIndex % 12) + 12))) % 12;
++  const lastDayOfMonth = new Date(year, (qadfFault("D19") ? (month - 1) : (month + 1)), 0).getDate();
+   const day = Math.min(referenceDay, lastDayOfMonth);
+   return formatYMD(new Date(year, month, day));
+ }
+@@ -96,12 +98,12 @@ export function currentPeriodWindow(period: BudgetPeriod, today: Date, reference
+   let startDate = period.startDate;
+   let payday = period.payday;
+ 
+-  while (parseYMD(payday).getTime() <= todayTime) {
++  while ((qadfFault("D20") ? (parseYMD(payday).getTime() < todayTime) : (parseYMD(payday).getTime() <= todayTime))) {
+     startDate = payday;
+     payday = nextPaydayFrom(payday, referenceDay);
+   }
+ 
+-  if (startDate === period.startDate && payday === period.payday) {
++  if ((qadfFault("D21") ? ((qadfFault("D22") ? (startDate !== period.startDate) : (startDate === period.startDate)) || (qadfFault("D23") ? (payday !== period.payday) : (payday === period.payday))) : ((qadfFault("D22") ? (startDate !== period.startDate) : (startDate === period.startDate)) && (qadfFault("D23") ? (payday !== period.payday) : (payday === period.payday))))) {
+     return period;
+   }
+ 
+@@ -111,5 +113,5 @@ export function currentPeriodWindow(period: BudgetPeriod, today: Date, reference
+ // 현재 기간(startDate ~ payday 전날)에 속하는 지출만 걸러낸다.
+ // 과거 기간 지출은 여기서 제외되지만, 기록 자체는 지우지 않고 사용 내역에는 그대로 남는다.
+ export function expensesInPeriod(period: BudgetPeriod, expenses: Expense[]): Expense[] {
+-  return expenses.filter((expense) => expense.date >= period.startDate && expense.date < period.payday);
++  return expenses.filter((expense) => (qadfFault("D24") ? ((qadfFault("D25") ? (expense.date > period.startDate) : (expense.date >= period.startDate)) || (qadfFault("D26") ? (expense.date <= period.payday) : (expense.date < period.payday))) : ((qadfFault("D25") ? (expense.date > period.startDate) : (expense.date >= period.startDate)) && (qadfFault("D26") ? (expense.date <= period.payday) : (expense.date < period.payday)))));
+ }
+diff --git a/src/domain/date.ts b/src/domain/date.ts
+index a72ae7c..36f3e97 100644
+--- a/src/domain/date.ts
++++ b/src/domain/date.ts
+@@ -1,15 +1,16 @@
+-const MS_PER_DAY = 24 * 60 * 60 * 1000;
++import { qadfFault } from "../qadfFaults";
++const MS_PER_DAY = (qadfFault("D27") ? ((qadfFault("D28") ? ((qadfFault("D29") ? (24 / 60) : (24 * 60)) / 60) : ((qadfFault("D29") ? (24 / 60) : (24 * 60)) * 60)) / 1000) : ((qadfFault("D28") ? ((qadfFault("D29") ? (24 / 60) : (24 * 60)) / 60) : ((qadfFault("D29") ? (24 / 60) : (24 * 60)) * 60)) * 1000));
+ 
+ // new Date("YYYY-MM-DD")는 UTC로 파싱되어 KST 등 UTC+지역에서 하루 밀리는 문제가 있어,
+ // 연/월/일을 직접 분해해 로컬 자정 기준으로 생성한다.
+ export function parseYMD(dateStr: string): Date {
+   const [year, month, day] = dateStr.split("-").map(Number);
+-  return new Date(year, month - 1, day);
++  return new Date(year, (qadfFault("D30") ? (month + 1) : (month - 1)), day);
+ }
+ 
+ export function formatYMD(date: Date): string {
+   const year = date.getFullYear();
+-  const month = String(date.getMonth() + 1).padStart(2, "0");
++  const month = String((qadfFault("D31") ? (date.getMonth() - 1) : (date.getMonth() + 1))).padStart(2, "0");
+   const day = String(date.getDate()).padStart(2, "0");
+   return `${year}-${month}-${day}`;
+ }
+@@ -21,7 +22,7 @@ export function startOfDay(date: Date): Date {
+ // 두 로컬 자정 시각의 차이를 "일" 단위로 반환한다. Math.round는 DST 전환 등으로
+ // 정확히 24시간의 배수가 아닌 경우를 방어한다.
+ export function diffDays(from: Date, to: Date): number {
+-  return Math.round((to.getTime() - from.getTime()) / MS_PER_DAY);
++  return Math.round((qadfFault("D32") ? (((qadfFault("D33") ? (to.getTime() + from.getTime()) : (to.getTime() - from.getTime()))) * MS_PER_DAY) : (((qadfFault("D33") ? (to.getTime() + from.getTime()) : (to.getTime() - from.getTime()))) / MS_PER_DAY)));
+ }
+ 
+ function pad2(n: number): string {
+@@ -38,7 +39,7 @@ export type DateRange = {
+ // payday는 다음 기간의 시작일이라, 기간의 실제 마지막 날(포함)은 payday 하루 전이다.
+ export function periodEndDate(payday: string): string {
+   const paydayDate = parseYMD(payday);
+-  const end = new Date(paydayDate.getFullYear(), paydayDate.getMonth(), paydayDate.getDate() - 1);
++  const end = new Date(paydayDate.getFullYear(), paydayDate.getMonth(), (qadfFault("D34") ? (paydayDate.getDate() + 1) : (paydayDate.getDate() - 1)));
+   return formatYMD(end);
+ }
+ 
+@@ -47,11 +48,11 @@ export function formatDateRangeLabel(startDate: string, endDate: string): string
+   const start = parseYMD(startDate);
+   const end = parseYMD(endDate);
+ 
+-  const startStr = `${start.getFullYear()}.${pad2(start.getMonth() + 1)}.${pad2(start.getDate())}`;
++  const startStr = `${start.getFullYear()}.${pad2((qadfFault("D35") ? (start.getMonth() - 1) : (start.getMonth() + 1)))}.${pad2(start.getDate())}`;
+   const endStr =
+-    end.getFullYear() === start.getFullYear()
+-      ? `${pad2(end.getMonth() + 1)}.${pad2(end.getDate())}`
+-      : `${end.getFullYear()}.${pad2(end.getMonth() + 1)}.${pad2(end.getDate())}`;
++    (qadfFault("D36") ? (end.getFullYear() !== start.getFullYear()) : (end.getFullYear() === start.getFullYear()))
++      ? `${pad2((qadfFault("D37") ? (end.getMonth() - 1) : (end.getMonth() + 1)))}.${pad2(end.getDate())}`
++      : `${end.getFullYear()}.${pad2((qadfFault("D38") ? (end.getMonth() - 1) : (end.getMonth() + 1)))}.${pad2(end.getDate())}`;
+ 
+   return `${startStr} ~ ${endStr}`;
+ }
+diff --git a/src/domain/expense.ts b/src/domain/expense.ts
+index 5671b2c..3b9adab 100644
+--- a/src/domain/expense.ts
++++ b/src/domain/expense.ts
+@@ -1,3 +1,4 @@
++import { qadfFault } from "../qadfFaults";
+ export const CATEGORIES = ["식비", "교통", "쇼핑", "취미", "구독", "고정비", "기타"] as const;
+ 
+ export type Category = (typeof CATEGORIES)[number];
+@@ -12,11 +13,11 @@ export type Expense = {
+ };
+ 
+ export function isValidAmount(amount: number): boolean {
+-  return Number.isFinite(amount) && amount > 0;
++  return (qadfFault("D39") ? (Number.isFinite(amount) || (qadfFault("D40") ? (amount >= (qadfFault("D41") ? (1) : (0))) : (amount > (qadfFault("D41") ? (1) : (0))))) : (Number.isFinite(amount) && (qadfFault("D40") ? (amount >= (qadfFault("D41") ? (1) : (0))) : (amount > (qadfFault("D41") ? (1) : (0))))));
+ }
+ 
+ export function totalExpenses(expenses: Expense[]): number {
+-  return expenses.reduce((sum, e) => sum + e.amount, 0);
++  return expenses.reduce((sum, e) => (qadfFault("D42") ? (sum - e.amount) : (sum + e.amount)), 0);
+ }
+ 
+ export function categoryTotals(expenses: Expense[]): Record<Category, number> {
+@@ -28,21 +29,21 @@ export function categoryTotals(expenses: Expense[]): Record<Category, number> {
+ }
+ 
+ export function filterByCategory(expenses: Expense[], category: Category | null): Expense[] {
+-  if (!category) return expenses;
+-  return expenses.filter((e) => e.category === category);
++  if ((qadfFault("D43") ? (Boolean(category)) : (!category))) return expenses;
++  return expenses.filter((e) => (qadfFault("D44") ? (e.category !== category) : (e.category === category)));
+ }
+ 
+ // startDate ~ endDate(둘 다 포함)에 속하는 지출만 남긴다. BudgetPeriod의 expensesInPeriod와 달리
+ // payday 개념이 없는 임의 조회 기간(과거 BudgetPeriod 또는 사용자 직접 지정 기간)에 사용한다.
+ export function filterByDateRange(expenses: Expense[], range: { startDate: string; endDate: string }): Expense[] {
+-  return expenses.filter((e) => e.date >= range.startDate && e.date <= range.endDate);
++  return expenses.filter((e) => (qadfFault("D45") ? ((qadfFault("D46") ? (e.date > range.startDate) : (e.date >= range.startDate)) || (qadfFault("D47") ? (e.date < range.endDate) : (e.date <= range.endDate))) : ((qadfFault("D46") ? (e.date > range.startDate) : (e.date >= range.startDate)) && (qadfFault("D47") ? (e.date < range.endDate) : (e.date <= range.endDate)))));
+ }
+ 
+ // 최신순 정렬(날짜 내림차순, 같은 날짜면 등록 시각 내림차순). History 목록과 홈 화면 "최근 지출 내역"
+ // 미리보기가 항상 같은 순서 규칙을 쓰도록 도메인 레이어에 둔다(원본 배열은 변경하지 않는다).
+ export function sortByDateDesc(expenses: Expense[]): Expense[] {
+   return [...expenses].sort((a, b) => {
+-    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+-    return a.createdAt < b.createdAt ? 1 : -1;
++    if ((qadfFault("D48") ? (a.date === b.date) : (a.date !== b.date))) return (qadfFault("D49") ? (a.date <= b.date) : (a.date < b.date)) ? 1 : -1;
++    return (qadfFault("D50") ? (a.createdAt <= b.createdAt) : (a.createdAt < b.createdAt)) ? 1 : -1;
+   });
+ }
+diff --git a/src/domain/fixedExpense.ts b/src/domain/fixedExpense.ts
+index 3766b75..475a98d 100644
+--- a/src/domain/fixedExpense.ts
++++ b/src/domain/fixedExpense.ts
+@@ -1,3 +1,4 @@
++import { qadfFault } from "../qadfFaults";
+ export type FixedExpenseItem = {
+   id: string;
+   name: string;
+@@ -5,5 +6,5 @@ export type FixedExpenseItem = {
+ };
+ 
+ export function sumFixedExpenses(items: FixedExpenseItem[]): number {
+-  return items.reduce((sum, item) => sum + item.amount, 0);
++  return items.reduce((sum, item) => (qadfFault("D51") ? (sum - item.amount) : (sum + item.amount)), 0);
+ }
 diff --git a/src/qadfFaults.ts b/src/qadfFaults.ts
 new file mode 100644
 index 0000000..72210ea

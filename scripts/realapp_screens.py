@@ -50,7 +50,9 @@ def build(app: str, run_id: str) -> str:
            "정상 빌드를 한 번 순회하며 기록한 화면별 글자와 조작 요소다. 숫자는 #으로 가렸다.",
            "조작 대상 지정 예: 버튼 {\"role\":\"button\",\"name\":\"<이름>\"}, 입력칸 {\"placeholder\":\"<안내 문구>\"} 또는 "
            "{\"css\":\"input#<id>\"}, 글자 {\"text\":\"<글자>\"}.",
+           "버튼 이름에 #(가린 숫자)이 있으면 # 앞부분만 쓰고 \"exact\":false 로 지정한다(예: \"외출 시간\").",
            ""]
+    notes = plan.get("screen_notes", {})
     seen = set()
     for t in plan["tests"]:
         d = json.loads((ev / f"{t['id']}.json").read_text(encoding="utf-8"))
@@ -62,6 +64,8 @@ def build(app: str, run_id: str) -> str:
             ctrls = [c for c in (control_line(c) for c in entry["controls"]) if c]
             out += [f"## {entry['save']}", "", "화면 글자:", "", "```", *lines, "```", "", "조작 요소:", "",
                     *dict.fromkeys(ctrls), ""]
+            if entry["save"] in notes:
+                out += [f"조작 메모: {notes[entry['save']]}", ""]
     return "\n".join(out)
 
 
