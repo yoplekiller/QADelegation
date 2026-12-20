@@ -1,0 +1,1036 @@
+{
+ "sheet_key": "1yc1jhmqTZgOb1PNpLtnu6TmUdLKQywIzVZAoONLR5Io",
+ "saved": "2026-12-20",
+ "provenance": {
+  "risk/impact/recovery": "사용자 입력 — 114줄 모두 같은 값(low/medium/쉬움), 사용자 표현 '일단 임의로 채워놨음'",
+  "clarity/observable": "Claude가 원문 문구 규칙으로 채움(사용자 선택): 불명확=/확인 필요|처리 확인/, 실기기만=/자판/ + EOLMA-01-S4-07(앱인토스 익명 키), 나머지 명확·가능"
+ },
+ "ratings": [
+  {
+   "id": "EOLMA-01-S2-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S2-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S2-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S2-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S2-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S3-08",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S4-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "실기기만",
+   "memo": "[Claude 규칙] 익명 키 발급 성공·저장은 앱인토스 안에서만 확인 가능(웹에선 항상 실패)"
+  },
+  {
+   "id": "EOLMA-01-S5-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-08",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-09",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-10",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-11",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-12",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-01-S5-13",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S2-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S2-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S2-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S2-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S2-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S3-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S3-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S3-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S3-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S3-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "실기기만",
+   "memo": "[Claude 규칙] 단말 자판 동작 — 데스크톱 브라우저엔 없음"
+  },
+  {
+   "id": "EOLMA-02-S4-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S4-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S4-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S4-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-08",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-09",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-10",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-11",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-02-S5-12",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S2-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S3-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S3-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "실기기만",
+   "memo": "[Claude 규칙] 단말 자판 동작 — 데스크톱 브라우저엔 없음"
+  },
+  {
+   "id": "EOLMA-03-S4-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S4-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S4-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S4-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-08",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-09",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-10",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-11",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-12",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-03-S5-13",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S2-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S3-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S3-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S4-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-01",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-02",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-03",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-04",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-05",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-06",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-07",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "불명확",
+   "observable": "가능",
+   "memo": "[Claude 규칙] 원문이 정답을 정하지 않음('확인 필요/처리 확인')"
+  },
+  {
+   "id": "EOLMA-04-S5-08",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-09",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-10",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-11",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "불명확",
+   "observable": "가능",
+   "memo": "[Claude 규칙] 원문이 정답을 정하지 않음('확인 필요/처리 확인')"
+  },
+  {
+   "id": "EOLMA-04-S5-12",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-13",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  },
+  {
+   "id": "EOLMA-04-S5-14",
+   "risk": "low",
+   "impact": "medium",
+   "recovery": "쉬움",
+   "clarity": "명확",
+   "observable": "가능",
+   "memo": ""
+  }
+ ]
+}
