@@ -2,34 +2,104 @@
  "app": "EOLMA",
  "note": "실제 버그 복원(R0 후보 7개). 출처 = 앱 작업 기록(2026-08, git 이력 없음)과 R0 후보표. 스위치 = VITE_QADF_FAULTS. 패치 = realapp/patches/eolma.diff. symptom_record 는 기록에 남은 증상 문구, restore 는 되살린 방법. leak = 기획서가 수정 내용을 거의 그대로 적고 있음(따로 집계, 12-19 결정).",
  "faults": [
-  {"id": "E01", "title": "지출이 예산 기간으로 걸러지지 않고 전체 합산됨", "leak": false,
-   "spec_ref": "EOLMA-02 §44·#12", "source": "R0 후보표",
+  {
+   "id": "E01",
+   "title": "지출이 예산 기간으로 걸러지지 않고 전체 합산됨",
+   "leak": false,
+   "spec_ref": "EOLMA-02 §44·#12",
+   "source": "R0 후보표",
    "symptom_record": "지출이 예산 기간으로 걸러지지 않고 전체 합산됨",
-   "restore": "홈 화면 지출 목록에서 기간 필터(expensesInPeriod) 제거", "files": ["src/screens/HomeScreen.tsx"]},
-  {"id": "E02", "title": "기간 종료 후에도 홈이 옛 기간 값·지출 등록 버튼을 보여줌", "leak": false,
-   "spec_ref": "EOLMA-04 §2-1", "source": "worklog 2026-08-10 §3",
+   "restore": "홈 화면 지출 목록에서 기간 필터(expensesInPeriod) 제거",
+   "files": [
+    "src/screens/HomeScreen.tsx"
+   ],
+   "set": "real"
+  },
+  {
+   "id": "E02",
+   "title": "기간 종료 후에도 홈이 옛 기간 값·지출 등록 버튼을 보여줌",
+   "leak": false,
+   "spec_ref": "EOLMA-04 §2-1",
+   "source": "worklog 2026-08-10 §3",
    "symptom_record": "isPeriodEnded가 true여도 홈 화면이 남은생활비/카테고리/지출 등록 버튼을 예전 기간 값 그대로 보여줌. 그 상태에서 등록한 지출은 어디에도 집계 안 됨",
-   "restore": "홈 화면의 기간 종료 분기 제거", "files": ["src/screens/HomeScreen.tsx"]},
-  {"id": "E03", "title": "하루 예산 소수점 미버림", "leak": true,
-   "spec_ref": "EOLMA-01 §45·#10", "source": "worklog 2026-08-11 §4",
+   "restore": "홈 화면의 기간 종료 분기 제거",
+   "files": [
+    "src/screens/HomeScreen.tsx"
+   ],
+   "set": "real"
+  },
+  {
+   "id": "E03",
+   "title": "하루 예산 소수점 미버림",
+   "leak": true,
+   "spec_ref": "EOLMA-01 §45·#10",
+   "source": "worklog 2026-08-11 §4",
    "symptom_record": "dailyBudget()이 remaining / days 로 float 반환. UI formatWon()이 표시 시점에 Math.floor 를 걸어 화면상으로만 안 보였음",
-   "restore": "dailyBudget 의 Math.floor 제거", "files": ["src/domain/budget.ts"],
-   "observability": "기록상 화면에서는 가려져 있던 버그 — 화면 Oracle로 관측 안 될 수 있음"},
-  {"id": "E09", "title": "\"오늘 사용 가능\"이 당일 지출마다 다시 나뉨(회귀)", "leak": false,
-   "spec_ref": "EOLMA-01 §44–45 (해석 필요)", "source": "R0 후보표",
+   "restore": "dailyBudget 의 Math.floor 제거",
+   "files": [
+    "src/domain/budget.ts"
+   ],
+   "observability": "기록상 화면에서는 가려져 있던 버그 — 화면 Oracle로 관측 안 될 수 있음",
+   "set": "excluded"
+  },
+  {
+   "id": "E09",
+   "title": "\"오늘 사용 가능\"이 당일 지출마다 다시 나뉨(회귀)",
+   "leak": false,
+   "spec_ref": "EOLMA-01 §44–45 (해석 필요)",
+   "source": "R0 후보표",
    "symptom_record": "\"오늘 사용 가능\"이 당일 지출마다 다시 나뉨",
-   "restore": "당일 지출 제외 계산 제거 → 오늘 지출 포함 남은 생활비를 남은 날로 다시 나눈 값을 표시", "files": ["src/screens/HomeScreen.tsx"]},
-  {"id": "E10", "title": "진행 중 기간 수정 화면에서 시작일 편집 불가(기능 누락)", "leak": false,
-   "spec_ref": "EOLMA-01 §19", "source": "R0 후보표",
+   "restore": "당일 지출 제외 계산 제거 → 오늘 지출 포함 남은 생활비를 남은 날로 다시 나눈 값을 표시",
+   "files": [
+    "src/screens/HomeScreen.tsx"
+   ],
+   "set": "real"
+  },
+  {
+   "id": "E10",
+   "title": "진행 중 기간 수정 화면에서 시작일 편집 불가(기능 누락)",
+   "leak": false,
+   "spec_ref": "EOLMA-01 §19",
+   "source": "R0 후보표",
    "symptom_record": "시작일 편집 불가 (기능 누락)",
-   "restore": "수정 모드 설정 화면에서 기간 시작일 필드 제거(최초 설정 화면에는 남김)", "files": ["src/screens/SetupScreen.tsx"]},
-  {"id": "E11", "title": "기간 갱신 시 id 재사용 → 내역보기가 옛 기간을 보여줌", "leak": true,
-   "spec_ref": "EOLMA-04 §45·#9·#10", "source": "e2e period-startdate.spec.ts 회귀 주석(2026-08-27 실기기 발견)",
+   "restore": "수정 모드 설정 화면에서 기간 시작일 필드 제거(최초 설정 화면에는 남김)",
+   "files": [
+    "src/screens/SetupScreen.tsx"
+   ],
+   "set": "real"
+  },
+  {
+   "id": "E11",
+   "title": "기간 갱신 시 id 재사용 → 내역보기가 옛 기간을 보여줌",
+   "leak": true,
+   "spec_ref": "EOLMA-04 §45·#9·#10",
+   "source": "e2e period-startdate.spec.ts 회귀 주석(2026-08-27 실기기 발견)",
    "symptom_record": "갱신이 새 기간에 옛 기간과 같은 id를 재사용 → History에 이미 끝난 기간의 날짜가 계속 뜸 (R0 표기: 내역보기가 하루짜리)",
-   "restore": "갱신 시 새 id 대신 기존 id 재사용", "files": ["src/App.tsx"]},
-  {"id": "E12", "title": "고정비용 적용 후 저장 없이 뒤로가기 → 경고 없이 유실", "leak": true,
-   "spec_ref": "EOLMA-03 §38·#11", "source": "R0 후보표",
+   "restore": "갱신 시 새 id 대신 기존 id 재사용",
+   "files": [
+    "src/App.tsx"
+   ],
+   "set": "leak"
+  },
+  {
+   "id": "E12",
+   "title": "고정비용 적용 후 저장 없이 뒤로가기 → 경고 없이 유실",
+   "leak": true,
+   "spec_ref": "EOLMA-03 §38·#11",
+   "source": "R0 후보표",
    "symptom_record": "고정비용 적용 후 저장 없이 뒤로가기 → 경고 없이 유실",
-   "restore": "설정 화면 뒤로가기의 '저장하지 않은 변경사항' 확인 다이얼로그 제거", "files": ["src/screens/SetupScreen.tsx"]}
- ]
+   "restore": "설정 화면 뒤로가기의 '저장하지 않은 변경사항' 확인 다이얼로그 제거",
+   "files": [
+    "src/screens/SetupScreen.tsx"
+   ],
+   "set": "leak"
+  }
+ ],
+ "set_legend": {
+  "real": "실제 버그·비누설(holdout A)",
+  "leak": "실제 버그·기획서 누설(따로 집계)",
+  "interp": "실제 버그·근거 해석 필요(따로 집계)",
+  "excluded": "채택 제외(관측 불가·근거 없음)",
+  "dev": "연산자 변형(도구 점검용)"
+ }
 }

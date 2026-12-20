@@ -10,6 +10,7 @@
   ui.click  {target}                       클릭
   ui.press  {key, target?}                 키 입력(Enter 등)
   ui.read   {target, save, timeout_ms?}    요소 읽기 → {text, number, count, visible, value}. 없으면 count 0
+                                           text 대상에 숫자가 없으면 같은 묶음(부모)에서 라벨 뒤 숫자를 number 로
   ui.page   {save="page"}                  화면 전체 글자 + 스크린샷
   ui.wait   {ms}
   ui.reload / ui.back
@@ -36,6 +37,23 @@ from ..agents.executor import BODY_LIMIT, Blocked
 from .apps import REALAPP_DIR, AppSpec
 
 MOBILE = {"width": 390, "height": 844}
+# ui.page 가 함께 남기는 화면 조작 요소 목록(버튼 이름·입력칸 안내 문구·id·type). 계획 생성 입력(화면 사전)용
+CONTROLS_JS = """() => {
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  const out = [];
+  for (const e of document.querySelectorAll('button,[role=button],a[href],input,textarea,select')) {
+    if (!vis(e)) continue;
+    const tag = e.tagName.toLowerCase();
+    const item = {tag, role: e.getAttribute('role') || (tag === 'button' ? 'button' : null),
+      name: (e.getAttribute('aria-label') || e.innerText || '').trim().slice(0, 40)};
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      Object.assign(item, {type: e.getAttribute('type'), placeholder: e.getAttribute('placeholder'),
+        id: e.id || null, value: e.value === undefined ? null : String(e.value).slice(0, 30)});
+    }
+    out.push(item);
+  }
+  return out;
+}"""
 ACTION_TIMEOUT_MS = 3000
 READ_TIMEOUT_MS = 2000
 NUM_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
@@ -203,9 +221,11 @@ class UIExecutor:
                     shot = self.evidence_dir / "shots" / f"{test['id']}_{i}.png"
                     shot.parent.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(shot), full_page=True)
-                    cap = {"text": page.inner_text("body"), "title": page.title(), "screenshot": str(shot)}
+                    cap = {"text": page.inner_text("body"), "title": page.title(), "screenshot": str(shot),
+                           "controls": page.evaluate(CONTROLS_JS)}
                     ctx[step.get("save", "page")] = cap
-                    log.append({"step": i, "action": a, "text": cap["text"][:BODY_LIMIT], "screenshot": str(shot)})
+                    log.append({"step": i, "action": a, "text": cap["text"][:BODY_LIMIT], "screenshot": str(shot),
+                                "controls": cap["controls"], "save": step.get("save", "page")})
                 elif a == "ui.wait":
                     page.wait_for_timeout(int(step.get("ms", 300)))
                     log.append({"step": i, "action": a, "ms": step.get("ms", 300)})
@@ -313,8 +333,20 @@ class UIExecutor:
             value = el.input_value()
         except Exception:
             value = None
-        return {"text": text, "number": first_number(value if value not in (None, "") else text),
-                "count": loc.count(), "visible": el.is_visible(), "value": value}
+        number = first_number(value if value not in (None, "") else text)
+        near = None
+        if number is None and "text" in step["target"]:
+            # 화면 글자(라벨)로 찾았는데 숫자가 없으면, 같은 묶음(부모 요소, 최대 3단계 위)에서 라벨 뒤 첫 숫자를 읽는다.
+            # 예: <p>오늘 사용 가능</p><p>14,285원</p> → number 14285. 계획은 화면 글자만 보므로 요소 구조를 알 수 없다(2026-12-20).
+            near = el.evaluate("""(e) => { const label = (e.innerText || '').trim(); let p = e.parentElement;
+                for (let i = 0; i < 3 && p; i++, p = p.parentElement) {
+                  const t = (p.innerText || ''); const k = t.indexOf(label);
+                  const rest = k >= 0 ? t.slice(k + label.length) : t;
+                  if (/\\d/.test(rest)) return rest.trim().slice(0, 80); }
+                return null; }""")
+            number = first_number(near) if near else None
+        return {"text": text, "number": number, "count": loc.count(), "visible": el.is_visible(), "value": value,
+                **({"number_from_near": near} if near else {})}
 
     def _judge(self, step: dict, ctx: dict) -> dict:
         if self.judge is None:

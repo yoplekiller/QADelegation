@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "purpose": "화면 사전(AI 계획 입력)용 화면 순회. 이동만 하고 기대값·확인은 없음. 정상 빌드에서 1회 실행",
+  "author": "claude",
+  "is_mock": false
+ },
+ "tests": [
+  {
+   "id": "W1",
+   "title": "참여자·메뉴·결과",
+   "requirement_ids": [
+    "WALK"
+   ],
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.page",
+     "save": "참여자 등록 화면"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "가"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "나"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "참여자 2명 등록 후 화면"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "메뉴 입력 화면"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "메뉴 추가 화면"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "삼겹살"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "48000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "가",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "나",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "메뉴 1개 등록 후 메뉴 입력 화면"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "정산 결과 보기",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "정산 결과 화면"
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "title": "참여자 관리",
+   "requirement_ids": [
+    "WALK"
+   ],
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.page",
+     "save": "참여자 등록 화면"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "가"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "나"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "참여자 2명 등록 후 화면"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "메뉴 입력 화면"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "참여자 2명",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "참여자 관리 화면"
+    }
+   ]
+  }
+ ]
+}

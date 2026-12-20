@@ -21,8 +21,13 @@ from .workspace import AppServer, prepare
 
 
 def load_faults(app_key: str) -> list[dict]:
-    p = REALAPP_DIR / "faults" / f"{app_key.lower()}.json"
-    return json.loads(p.read_text(encoding="utf-8"))["faults"] if p.exists() else []
+    """실제 버그(<key>.json) + 연산자 변형 dev 세트(<key>_dev.json, 있으면). 각 결함의 set 으로 구분."""
+    out = []
+    for name in (f"{app_key.lower()}.json", f"{app_key.lower()}_dev.json"):
+        p = REALAPP_DIR / "faults" / name
+        if p.exists():
+            out += json.loads(p.read_text(encoding="utf-8"))["faults"]
+    return out
 
 
 def run_realapp(plan: dict, app_key: str, run_dir: Path, variants: list[str] | None = None,
@@ -36,6 +41,9 @@ def run_realapp(plan: dict, app_key: str, run_dir: Path, variants: list[str] | N
         if unknown:
             raise SystemExit(f"등록 안 된 변형: {unknown}")
         variant_ids = [v for v in variant_ids if v in variants]
+    else:   # 기본: 정상 + 실제 버그. 채택 제외·dev 변형은 이름을 적어야 실행
+        skip = {f["id"] for f in faults if f.get("set") in ("excluded", "dev")}
+        variant_ids = [v for v in variant_ids if v not in skip]
     ws = prepare(app)
     locked = copy.deepcopy(tests)
     locked_hash = dsl.plan_hash({"tests": locked})

@@ -6,15 +6,20 @@ AI 역할(Planner/Executor/Reviewer)에게 넘기는 모든 파일은 이 모듈
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
 from . import ROOT
 
-AI_ALLOWED_DIRS = [ROOT / "datasets" / "requirements", ROOT / "qadf" / "prompts"]
-FORBIDDEN_DIRS = [ROOT / "datasets" / "ground_truth"]
-# 결함 ID 형식(F01, H10, 변형 M001)이 AI 입력에 섞이면 차단
-FAULT_ID_RE = re.compile(r"\b(?:[FH]\d{2}|M\d{3})\b")
+# 실제 앱(페이즈 R): 기획서는 AutoTC 레포에 있다(QADF_SPEC_DIR). 요구사항 표·화면 사전은 realapp 아래.
+SPEC_DIR = Path(os.environ.get("QADF_SPEC_DIR", ROOT.parent / "AutoTC" / "specs" / "demo"))
+AI_ALLOWED_DIRS = [ROOT / "datasets" / "requirements", ROOT / "qadf" / "prompts",
+                   ROOT / "realapp" / "requirements", ROOT / "realapp" / "ai_inputs", SPEC_DIR]
+FORBIDDEN_DIRS = [ROOT / "datasets" / "ground_truth", ROOT / "realapp" / "faults", ROOT / "realapp" / "patches",
+                  ROOT / "realapp" / "oracles", ROOT / "realapp" / "fixtures"]
+# 결함 ID 형식(F01, H10, 변형 M001, 실제 앱 E01·O02·M05·변형 D07)이 AI 입력에 섞이면 차단
+FAULT_ID_RE = re.compile(r"\b(?:[FH]\d{2}|M\d{3}|[EOMD]\d{2})\b")
 
 
 class IsolationError(Exception):
