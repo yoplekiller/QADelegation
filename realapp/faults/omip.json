@@ -13,20 +13,21 @@
    "files": [
     "src/domain/weatherAnalysis.ts"
    ],
-   "excluded": "채택 제외 — 기준 4(기획서 근거) 불충족, 그리고 지금 API는 1시간 간격이라 정각 단위 입력으로는 구간이 비지 않아 관측 불가. 스위치만 남김"
+   "excluded": "채택 제외 — 기준 4(기획서 근거) 불충족, 그리고 지금 API는 1시간 간격이라 정각 단위 입력으로는 구간이 비지 않아 관측 불가. 스위치만 남김",
+   "adoption": "제외"
   },
   {
    "id": "O02",
    "title": "화면엔 '비'인데 우산 추천이 없음 (판정 필드가 서로 다름)",
    "leak": false,
-   "spec_ref": "충돌 — SPEC-OMIP-02 §2(대표 상태 '비' 표시) vs §4-4·SPEC-OMIP-03 §4-1('비 예보 = 강수확률 40% 이상'만 정의)",
+   "spec_ref": "해석 필요 — SPEC-OMIP-02 §2(대표 상태 '비' 표시) vs §4-4·SPEC-OMIP-03 §4-1('비 예보 = 강수확률 40% 이상'만 정의)",
    "source": "앱 작업 기록",
    "symptom_record": "화면에 '비'로 표시되는 기준(weather_code)과 우산 여부 기준(강수확률 40%)이 서로 다른 필드라, 코드는 비·확률은 40% 미만이면 비가 뜨는데 우산이 안 뜸",
    "restore": "우산 판단에서 weather_code(대표 상태) 조건 제거 → 강수확률만",
    "files": [
     "src/domain/weatherAnalysis.ts"
    ],
-   "basis_note": "기획서를 글자 그대로 읽으면 버그 동작이 기획서와 맞음. 채택 여부 사용자 확인 필요"
+   "adoption": "채택(근거 '해석 필요'로 따로 집계, 사용자 결정 2026-12-20)"
   },
   {
    "id": "O03",
@@ -38,7 +39,8 @@
    "restore": "등급 분류와 양산 판단을 반올림 전 원본값으로",
    "files": [
     "src/domain/recommendation.ts"
-   ]
+   ],
+   "adoption": "채택(누설)"
   }
  ]
 }

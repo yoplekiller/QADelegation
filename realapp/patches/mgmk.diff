@@ -1,0 +1,56 @@
+diff --git a/src/qadfFaults.ts b/src/qadfFaults.ts
+new file mode 100644
+index 0000000..c00711b
+--- /dev/null
++++ b/src/qadfFaults.ts
+@@ -0,0 +1,8 @@
++// QADF 결함 스위치(측정용, 원본 앱에는 없음). VITE_QADF_FAULTS="M05" 처럼 켠 것만 동작한다.
++// 스위치가 비어 있으면 모든 분기가 원래 코드 그대로 실행된다.
++const raw = String(import.meta.env.VITE_QADF_FAULTS ?? "");
++const enabled = new Set(raw.split(",").map((s) => s.trim()).filter(Boolean));
++
++export function qadfFault(id: string): boolean {
++  return enabled.has(id);
++}
+diff --git a/src/screens/ResultScreen.tsx b/src/screens/ResultScreen.tsx
+index 16c2b59..8a3d332 100644
+--- a/src/screens/ResultScreen.tsx
++++ b/src/screens/ResultScreen.tsx
+@@ -11,6 +11,7 @@ import { formatWon } from "../utils/format";
+ import { imageSaveAdapter } from "../platform/imageSave";
+ import { generateResultImageDataUrl } from "../result-image/generateResultImage";
+ import { buildResultImageData, buildResultImageFileName } from "../result-image/resultImageTypes";
++import { qadfFault } from "../qadfFaults";
+ 
+ type ResultScreenProps = {
+   settlement: Settlement;
+@@ -156,16 +157,19 @@ export function ResultScreen({ settlement, onBack, onStartNew }: ResultScreenPro
+           메뉴 목록으로
+         </Button>
+ 
+-        <Button
+-          variant="weak"
+-          color="danger"
+-          display="full"
+-          size="xlarge"
+-          style={{ borderRadius: 16 }}
+-          onClick={() => setConfirmingStartNew(true)}
+-        >
+-          새 정산 시작하기
+-        </Button>
++        {/* QADF M05: 새 정산 시작 기능 누락(버튼 제거) */}
++        {!qadfFault("M05") && (
++          <Button
++            variant="weak"
++            color="danger"
++            display="full"
++            size="xlarge"
++            style={{ borderRadius: 16 }}
++            onClick={() => setConfirmingStartNew(true)}
++          >
++            새 정산 시작하기
++          </Button>
++        )}
+       </div>
+ 
+       <ConfirmDialog

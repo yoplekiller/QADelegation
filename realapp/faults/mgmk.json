@@ -1,0 +1,20 @@
+{
+ "app": "MGMK",
+ "note": "실제 버그 복원(R0 후보 1개). 출처 = R0 후보표(Q-014). 스위치 = VITE_QADF_FAULTS. 패치 = realapp/patches/mgmk.diff. 외부 요청 없음.",
+ "faults": [
+  {
+   "id": "M05",
+   "title": "'새 정산 시작' 기능 없음 (기능 누락형)",
+   "leak": false,
+   "spec_ref": "SPEC-MGMK-03 §2-4(22행)·§4(41~42행)·예시 #9~#11",
+   "source": "R0 후보표 (Q-014 갭)",
+   "symptom_record": "정산을 초기화하고 새로 시작하는 UI 기능이 없음",
+   "restore": "결과 화면의 '새 정산 시작하기' 버튼 제거(확인 다이얼로그는 도달 불가로 남음)",
+   "files": [
+    "src/screens/ResultScreen.tsx"
+   ],
+   "leak_note": "기획서는 앱 완성 뒤 작성돼 이 기능을 정상 기능으로 서술함. 수정 방법을 적은 누설이 아니라 기능 명세라서 E10과 같이 비누설로 분류",
+   "adoption": "채택 후보"
+  }
+ ]
+}

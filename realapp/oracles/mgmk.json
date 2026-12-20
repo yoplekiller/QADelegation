@@ -1,0 +1,144 @@
+{
+ "meta": {
+  "purpose": "A4 Oracle(정답 테스트) — 결함 1개당 1개. Claude 작성(측정 대상 AI 아님). 채택 기준: clean 통과 + 해당 결함 3회 연속 같은 이유로 실패. 누락형이라 '진입점 존재'를 마지막 확인으로 둠(없는 버튼을 누르면 FAIL이 아니라 BLOCKED가 되기 때문)",
+  "is_mock": false,
+  "author": "claude",
+  "date": "2026-12-20"
+ },
+ "tests": [
+  {
+   "id": "OR-M05",
+   "fault": "M05",
+   "title": "정산 결과 화면에 '새 정산 시작하기' 진입점이 있다",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "재민"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "민수"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "삼겹살"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "48000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "재민",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "민수",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "정산 결과 보기",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "정산 완료"
+     },
+     "save": "done",
+     "timeout_ms": 10000
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "done.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "role": "button",
+      "name": "새 정산 시작하기"
+     },
+     "save": "btn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "btn.count",
+     "expected": 1
+    }
+   ],
+   "requirement_ids": [
+    "ORACLE-M05"
+   ]
+  }
+ ]
+}
