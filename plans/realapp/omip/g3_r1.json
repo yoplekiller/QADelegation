@@ -1,0 +1,286 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "OMIP",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "8328897f90dd",
+  "is_mock": false,
+  "round": 1,
+  "input_tokens": 14050,
+  "output_tokens": 2299,
+  "cost_usd": 0.0,
+  "latency_s": 66.916
+ },
+ "tests": [
+  {
+   "id": "TC-navigation-01",
+   "title": "기본 설정으로 추천 결과 화면 진입 확인",
+   "requirement_ids": [
+    "OMIP-01-S2-03",
+    "OMIP-02-S2-01"
+   ],
+   "area": "navigation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "단순 버튼 클릭 후 화면 전환 및 요소 존재 여부 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "오늘의 추천 옷차림",
+      "exact": true
+     },
+     "save": "title"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "title.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-calculation-01",
+   "title": "보통 체질 기준 옷차림 추천 및 기온 요약 검증",
+   "requirement_ids": [
+    "OMIP-02-S2-02",
+    "OMIP-02-S5-03"
+   ],
+   "area": "calculation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "고정 데이터 기반 평균 기온 계산 및 복장 매칭 검증",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "보통"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "평균",
+      "exact": false
+     },
+     "save": "avg_temp"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "avg_temp.number",
+     "expected": 23
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "상의",
+      "exact": true
+     },
+     "save": "top"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "top.text",
+     "expected": "반팔"
+    }
+   ]
+  },
+  {
+   "id": "TC-state_transition-01",
+   "title": "체질 변경(추위 많이 탐)에 따른 추천 복장 보정 확인",
+   "requirement_ids": [
+    "OMIP-02-S2-03",
+    "OMIP-02-S5-08"
+   ],
+   "area": "state_transition",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "체질 설정 변경 후 추천 결과의 단계 변화 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추위 많이 탐"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "상의",
+      "exact": true
+     },
+     "save": "top"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "top.text",
+     "expected": "니트 또는 맨투맨"
+    }
+   ]
+  },
+  {
+   "id": "TC-data_integrity-01",
+   "title": "외출 환경 카드 자외선 지수 반올림 및 등급 표시 검증",
+   "requirement_ids": [
+    "OMIP-03-S2-02",
+    "OMIP-03-S3-01",
+    "OMIP-03-S4-04"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "최대 자외선 5.6의 반올림 값 6과 등급 '높음' 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "자외선 최대",
+      "exact": false
+     },
+     "save": "uv_info"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "uv_info.text",
+     "expected": "6"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "uv_info.text",
+     "expected": "높음"
+    }
+   ]
+  },
+  {
+   "id": "TC-ui_text-01",
+   "title": "추천 결과 화면 출처 표기 확인",
+   "requirement_ids": [
+    "OMIP-01-S4-05",
+    "OMIP-01-S5-14"
+   ],
+   "area": "ui_text",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "기획서에 명시된 필수 출처 문구 존재 여부 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "Weather data by Open-Meteo.com",
+      "exact": true
+     },
+     "save": "attribution"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "attribution.visible",
+     "expected": true
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "skipped": [
+  {
+   "requirement_id": "OMIP-01-S2-01",
+   "reason": "UNSUPPORTED_BY_DSL: 지역 검색 및 현재 위치 API 결과는 테스트 환경에서 제공되지 않음"
+  },
+  {
+   "requirement_id": "OMIP-01-S2-02",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 휠 선택기 조작 불가 (기본값만 사용 가능)"
+  },
+  {
+   "requirement_id": "OMIP-01-S3-01",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 휠 조작 불가로 인해 동일 시각 설정 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S3-02",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 휠 조작 불가로 인해 익일 귀가 설정 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-06",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 위치 권한 거부 시 구체적인 처리 방식(에러 문구 등)이 기획서에 없음"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-10",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 지역 검색 결과 0건 시의 처리 방식이 기획서에 없음"
+  },
+  {
+   "requirement_id": "OMIP-03-S5-16",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 미세먼지 데이터 조회 실패 시 처리 방식이 기획서에 없음"
+  }
+ ],
+ "parse_error": null
+}

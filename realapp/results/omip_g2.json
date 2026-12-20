@@ -1,0 +1,408 @@
+{
+ "app": "OMIP",
+ "plan_tag": "g2",
+ "model": "gemma-4-31b-it",
+ "rating_source": "기본값(S2 미작성)",
+ "sample": {
+  "테스트 수": 9,
+  "요구사항 수": 82,
+  "정상 빌드 반복": 13,
+  "결함 빌드": {
+   "O02": 3,
+   "O03": 3
+  },
+  "실행 행": 171
+ },
+ "execution_status": {
+  "정상 빌드": {
+   "PASS": 91,
+   "FAIL": 26
+  },
+  "결함 빌드": {
+   "PASS": 39,
+   "FAIL": 15
+  }
+ },
+ "detection": {
+  "leak": {
+   "결함 단위(과반 탐지)": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.207,
+     1
+    ]
+   },
+   "시행 단위(결함×반복)": {
+    "k": 3,
+    "n": 3,
+    "rate": 1.0,
+    "ci95": [
+     0.438,
+     1
+    ]
+   }
+  },
+  "interp": {
+   "결함 단위(과반 탐지)": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.793
+    ]
+   },
+   "시행 단위(결함×반복)": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ]
+   }
+  }
+ },
+ "per_fault": {
+  "O02": {
+   "set": "interp",
+   "spec": "OMIP-02",
+   "repeats": 3,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "O03": {
+   "set": "leak",
+   "spec": "OMIP-03",
+   "repeats": 3,
+   "detected_repeats": 3,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-data_integrity-01": 3
+   }
+  }
+ },
+ "false_positive": {
+  "실행 단위": {
+   "k": 26,
+   "n": 117,
+   "rate": 0.2222,
+   "ci95": [
+    0.156,
+    0.306
+   ]
+  },
+  "테스트 단위(한 번이라도 FAIL)": {
+   "k": 2,
+   "n": 9,
+   "rate": 0.2222,
+   "ci95": [
+    0.063,
+    0.547
+   ]
+  },
+  "정상 빌드 FAIL 테스트": [
+   "TC-calculation-01",
+   "TC-state_transition-01"
+  ]
+ },
+ "consistency": {
+  "k": 36,
+  "n": 36,
+  "rate": 1.0,
+  "ci95": [
+   0.904,
+   1
+  ],
+  "갈린 칸": []
+ },
+ "coverage": {
+  "계획": {
+   "k": 16,
+   "n": 82,
+   "rate": 0.1951,
+   "ci95": [
+    0.124,
+    0.294
+   ]
+  },
+  "정상 빌드에서 판정까지 실행": {
+   "k": 16,
+   "n": 82,
+   "rate": 0.1951,
+   "ci95": [
+    0.124,
+    0.294
+   ]
+  },
+  "AI가 건너뜀(사람 몫)": 25,
+  "건너뜀 사유": {
+   "UNSUPPORTED_BY_DSL": 33,
+   "REQUIREMENT_CLARIFICATION_REQUIRED": 5
+  },
+  "계획에 없는 id": []
+ },
+ "delegation": {
+  "잠정(§5.1)": {
+   "AI Only 후보": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "ci95": [
+     0.701,
+     1
+    ]
+   }
+  },
+  "재분류(§5.2)": {
+   "근거 부족": {
+    "k": 7,
+    "n": 9,
+    "rate": 0.7778,
+    "ci95": [
+     0.453,
+     0.937
+    ]
+   },
+   "사람 필수": {
+    "k": 2,
+    "n": 9,
+    "rate": 0.2222,
+    "ci95": [
+     0.063,
+     0.547
+    ]
+   }
+  },
+  "잠정→재분류": {
+   "AI Only 후보 → 근거 부족": 7,
+   "AI Only 후보 → 사람 필수": 2
+  },
+  "AI 힌트와 잠정 분류 일치": {
+   "k": 9,
+   "n": 9,
+   "rate": 1.0,
+   "ci95": [
+    0.701,
+    1
+   ]
+  },
+  "tests": [
+   {
+    "test_id": "TC-navigation-01",
+    "title": "기본 설정으로 추천 결과 화면 진입 및 출처 표시 확인",
+    "requirement_ids": [
+     "OMIP-01-S2-03",
+     "OMIP-01-S4-05",
+     "OMIP-02-S2-01",
+     "OMIP-01-S5-14"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-calculation-01",
+    "title": "평균 기온 기반 옷차림 추천 검증 (MILD 구간)",
+    "requirement_ids": [
+     "OMIP-02-S5-04"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-01",
+    "title": "체질 보정 적용 검증 (추위 많이 탐 -> 한 단계 춥게)",
+    "requirement_ids": [
+     "OMIP-02-S5-08"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-data_integrity-01",
+    "title": "외출 환경 카드 자외선 지수 및 등급 표시 검증",
+    "requirement_ids": [
+     "OMIP-03-S2-02",
+     "OMIP-03-S3-01",
+     "OMIP-03-S5-05"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-data_integrity-02",
+    "title": "외출 환경 카드 미세먼지 등급 검증",
+    "requirement_ids": [
+     "OMIP-03-S2-02",
+     "OMIP-03-S3-02",
+     "OMIP-03-S4-05"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-02",
+    "title": "마지막 선택 지역 및 시간 저장 확인",
+    "requirement_ids": [
+     "OMIP-01-S2-04"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-ui_text-01",
+    "title": "추천 결과 화면 구성 요소 및 출처 표기 확인",
+    "requirement_ids": [
+     "OMIP-02-S2-02",
+     "OMIP-01-S5-14"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-03",
+    "title": "체질 설정 변경에 따른 추천 결과 변화 확인",
+    "requirement_ids": [
+     "OMIP-02-S2-03",
+     "OMIP-02-S5-08",
+     "OMIP-02-S5-09"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-04",
+    "title": "결과 화면 피드백 입력 확인",
+    "requirement_ids": [
+     "OMIP-02-S2-04"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   }
+  ]
+ },
+ "human": {
+  "개입 횟수(운영)": {
+   "하이브리드 TC 확인": 0,
+   "사람 필수·근거 부족 TC": 9,
+   "정상 빌드 FAIL 판정(오탐인지 진짜 버그인지)": 2,
+   "AI가 건너뛴 요구사항": 25,
+   "출시 판단": 1
+  },
+  "합계": 37,
+  "사람 TC 수행 시간(추정)": "54분 = TC 9개 × 6분 (추정, 실측 아님)"
+ },
+ "ai_cost": {
+  "모델": "gemma-4-31b-it",
+  "토큰 in/out": [
+   29502,
+   5873
+  ],
+  "비용": "0원(Gemma 무료 등급)",
+  "계획 생성 LLM 시간(초)": 170.2,
+  "계획 생성 전체(초, STEP 2 포함)": 197.9,
+  "브라우저 실행 합계(초)": 481.3
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "EOLMA",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "8328897f90dd+c1dd5ae57efc",
+  "is_mock": false,
+  "round": 2,
+  "input_tokens": 13513,
+  "output_tokens": 2232,
+  "cost_usd": 0.0,
+  "latency_s": 64.643
+ },
+ "tests": [
+  {
+   "id": "TC-boundary-01",
+   "title": "지출 금액 최소 경계값 및 유효성 검증",
+   "requirement_ids": [
+    "EOLMA-02-S3-01",
+    "EOLMA-02-S5-02",
+    "EOLMA-02-S5-03"
+   ],
+   "area": "boundary",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "홈 화면에서 지출 등록 진입 후 금액 입력값에 따른 오류 문구 및 등록 여부를 확인 가능",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)350,000"
+     },
+     "value": "100000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "시작하기"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지출 등록"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)8,800"
+     },
+     "value": "0"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "금액은 1원 이상 입력해주세요."
+     },
+     "save": "error_msg"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "error_msg.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)8,800"
+     },
+     "value": "1"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "최근 지출 내역"
+     },
+     "save": "history"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "history.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-new-01",
+   "title": "최초 실행 흐름 및 기본값 확인",
+   "requirement_ids": [
+    "EOLMA-01-S2-01",
+    "EOLMA-01-S2-02",
+    "EOLMA-01-S3-08"
+   ],
+   "area": "navigation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "최초 진입 시 화면 문구와 날짜 기본값 표시 여부를 확인할 수 있음",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "생활비를 설정해주세요"
+     },
+     "save": "title"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "title.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "날짜를 선택해주세요"
+     },
+     "save": "date_placeholder"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "date_placeholder.visible",
+     "expected": true
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  "TC-state_transition-01: step1 target 오류"
+ ],
+ "skipped": [
+  {
+   "requirement_id": "EOLMA-01-S4-07",
+   "reason": "UNSUPPORTED_BY_DSL: 내부 익명 키 발급 로직은 UI 조작으로 검증 불가"
+  },
+  {
+   "requirement_id": "EOLMA-02-S3-05",
+   "reason": "UNSUPPORTED_BY_DSL: 단말 자판의 '완료' 키 입력 및 자판 닫힘 여부는 DSL로 제어 불가"
+  },
+  {
+   "requirement_id": "EOLMA-03-S3-02",
+   "reason": "UNSUPPORTED_BY_DSL: 자판 '다음' 키를 통한 포커스 이동은 DSL로 제어 불가"
+  }
+ ],
+ "parse_error": null,
+ "feedback": "- TC-validation-01 (EOLMA-01-S3-01, EOLMA-01-S3-02, EOLMA-01-S3-07, EOLMA-01-S5-01, EOLMA-01-S5-02): 실패\n- TC-validation-02 (EOLMA-01-S3-03, EOLMA-01-S3-04, EOLMA-01-S5-03, EOLMA-01-S5-04, EOLMA-01-S5-05, EOLMA-01-S5-06): 통과\n- TC-calculation-01 (EOLMA-01-S4-01, EOLMA-01-S4-02, EOLMA-01-S4-03, EOLMA-01-S5-10): 실패\n- TC-state_transition-01 (EOLMA-03-S2-03, EOLMA-03-S2-06, EOLMA-03-S2-07, EOLMA-03-S4-01, EOLMA-03-S5-06): 실행 안 됨(BLOCKED) — ui.fill 대상 없음/안 보임: {\"placeholder\": \"ex)월세\"}\n- TC-boundary-01 (EOLMA-02-S3-01, EOLMA-02-S5-02, EOLMA-02-S5-03): 실행 안 됨(BLOCKED) — ui.click 대상 없음/안 보임: {\"role\": \"button\", \"name\": \"지출 등록\"}\n- TC-navigation-01 (EOLMA-04-S2-01, EOLMA-04-S5-01): 통과\n\n다루지 않은 요구사항 id: EOLMA-01-S2-01, EOLMA-01-S2-02, EOLMA-01-S2-03, EOLMA-01-S2-04, EOLMA-01-S2-05, EOLMA-01-S3-05, EOLMA-01-S3-06, EOLMA-01-S3-08, EOLMA-01-S4-04, EOLMA-01-S4-05, EOLMA-01-S4-06, EOLMA-01-S4-07, EOLMA-01-S5-07, EOLMA-01-S5-08, EOLMA-01-S5-09, EOLMA-01-S5-11, EOLMA-01-S5-12, EOLMA-01-S5-13, EOLMA-02-S2-01, EOLMA-02-S2-02, EOLMA-02-S2-03, EOLMA-02-S2-04, EOLMA-02-S2-05, EOLMA-02-S3-02, EOLMA-02-S3-03, EOLMA-02-S3-04, EOLMA-02-S3-05, EOLMA-02-S4-01, EOLMA-02-S4-02, EOLMA-02-S4-03, EOLMA-02-S4-04, EOLMA-02-S5-01, EOLMA-02-S5-04, EOLMA-02-S5-05, EOLMA-02-S5-06, EOLMA-02-S5-07, EOLMA-02-S5-08, EOLMA-02-S5-09, EOLMA-02-S5-10, EOLMA-02-S5-11, EOLMA-02-S5-12, EOLMA-03-S2-01, EOLMA-03-S2-02, EOLMA-03-S2-04, EOLMA-03-S2-05, EOLMA-03-S3-01, EOLMA-03-S3-02, EOLMA-03-S4-02, EOLMA-03-S4-03, EOLMA-03-S4-04, EOLMA-03-S5-01, EOLMA-03-S5-02, EOLMA-03-S5-03, EOLMA-03-S5-04, EOLMA-03-S5-05, EOLMA-03-S5-07, EOLMA-03-S5-08, EOLMA-03-S5-09, EOLMA-03-S5-10, EOLMA-03-S5-11, EOLMA-03-S5-12, EOLMA-03-S5-13, EOLMA-04-S2-02, EOLMA-04-S2-03, EOLMA-04-S2-04, EOLMA-04-S2-05, EOLMA-04-S2-06, EOLMA-04-S2-07, EOLMA-04-S3-01, EOLMA-04-S3-02, EOLMA-04-S4-01, EOLMA-04-S4-02, EOLMA-04-S4-03, EOLMA-04-S4-04, EOLMA-04-S4-05, EOLMA-04-S4-06, EOLMA-04-S5-02, EOLMA-04-S5-03, EOLMA-04-S5-04, EOLMA-04-S5-05, EOLMA-04-S5-06, EOLMA-04-S5-07, EOLMA-04-S5-08, EOLMA-04-S5-09, EOLMA-04-S5-10, EOLMA-04-S5-11, EOLMA-04-S5-12, EOLMA-04-S5-13, EOLMA-04-S5-14"
+}

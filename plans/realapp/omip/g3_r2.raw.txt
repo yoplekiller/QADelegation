@@ -1,0 +1,162 @@
+```json
+{
+  "tests": [
+    {
+      "id": "TC-navigation-02",
+      "title": "피드백 입력 후 다시 입력하기 흐름 확인",
+      "requirement_ids": [
+        "OMIP-02-S2-04"
+      ],
+      "area": "navigation",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "피드백 버튼 클릭 후 다시 입력하기 버튼으로 홈으로 돌아가는 단순 흐름 검증",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/",
+          "clock": "2026-06-15T09:00"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추천받기"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "딱 좋았어요"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "다시 입력하기"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "어디로 나가나요?",
+            "exact": true
+          },
+          "save": "home_check"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "home_check.visible",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "TC-calculation-02",
+      "title": "평균 기온 기반 옷차림 추천 검증 (HOT 구간)",
+      "requirement_ids": [
+        "OMIP-02-S5-03"
+      ],
+      "area": "calculation",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "고정 데이터(평균 24도) 기반으로 HOT 구간 추천 항목이 맞는지 확인",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/",
+          "clock": "2026-06-15T09:00"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추천받기"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "상의",
+            "exact": true
+          },
+          "save": "top"
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "하의",
+            "exact": true
+          },
+          "save": "bottom"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "top.text",
+          "expected": "반팔"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "bottom.text",
+          "expected": "반바지 또는 얇은 긴바지"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "requirement_id": "OMIP-01-S2-01",
+      "reason": "UNSUPPORTED_BY_DSL: 지역 검색 결과 및 현재 위치 조회 API 호출 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S2-02",
+      "reason": "UNSUPPORTED_BY_DSL: 시/분 휠 선택기 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S3-01",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택기 조작 불가로 동일 시각 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S3-02",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택기 조작 불가로 익일 귀가 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-01",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택기 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-03",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택기 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-04",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택기 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-07",
+      "reason": "UNSUPPORTED_BY_DSL: 지역 검색 결과 노출 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-09",
+      "reason": "UNSUPPORTED_BY_DSL: 네트워크 요청 취소 및 연속 입력 시나리오 검증 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-11",
+      "reason": "UNSUPPORTED_BY_DSL: 현재 위치 조회 API 호출 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-12",
+      "reason": "UNSUPPORTED_BY_DSL: 과거 피드백 데이터 생성 및 유지 조건(평균기온 ±2도)을 위한 동적 데이터 제어 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-16",
+      "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 미세먼지 데이터 조회 실패 시의 구체적인 에러 문구 또는 처리 방식이 기획서에 없음"
+    }
+  ]
+}
+```

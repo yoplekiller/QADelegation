@@ -1,0 +1,366 @@
+```json
+{
+  "tests": [
+    {
+      "id": "TC-ui_text-01",
+      "title": "추천 결과 화면 하단 출처 표기 확인",
+      "requirement_ids": [
+        "OMIP-01-S4-05",
+        "OMIP-01-S5-14"
+      ],
+      "area": "ui_text",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "화면 사전에 명시된 텍스트 존재 여부만 확인하면 됨",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/",
+          "clock": "2026-06-15T00:00"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추천받기"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "Weather data by Open-Meteo.com",
+            "exact": true
+          },
+          "save": "attribution"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "attribution.visible",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "TC-navigation-02",
+      "title": "결과 화면에서 다시 입력하기 버튼 작동 확인",
+      "requirement_ids": [
+        "OMIP-02-S2-04"
+      ],
+      "area": "navigation",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "버튼 클릭 후 메인 화면으로 돌아오는지 확인",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/",
+          "clock": "2026-06-15T00:00"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추천받기"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "다시 입력하기"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "어디로 나가나요?",
+            "exact": true
+          },
+          "save": "main_text"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "main_text.visible",
+          "expected": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "requirement_id": "OMIP-01-S2-01",
+      "reason": "UNSUPPORTED_BY_DSL: 지역 검색 API 및 현재 위치 조회가 테스트 환경에서 지원되지 않음"
+    },
+    {
+      "requirement_id": "OMIP-01-S2-02",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작이 불가능하여 기본값 외 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S2-04",
+      "reason": "UNSUPPORTED_BY_DSL: 브라우저 세션이 매 테스트마다 초기화되어 저장 상태 확인 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S3-01",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가로 동일 시각 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S3-02",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가로 익일 귀가 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S3-03",
+      "reason": "UNSUPPORTED_BY_DSL: 저장된 지역 데이터 손상 상태를 인위적으로 만들 수 없음"
+    },
+    {
+      "requirement_id": "OMIP-01-S4-01",
+      "reason": "UNSUPPORTED_BY_DSL: 네트워크 프록시 및 API 키 노출 여부는 UI 테스트 범위 밖임"
+    },
+    {
+      "requirement_id": "OMIP-01-S4-02",
+      "reason": "UNSUPPORTED_BY_DSL: 캐시 및 중복 요청 제거는 네트워크 레벨 확인 사항으로 UI DSL로 검증 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S4-03",
+      "reason": "UNSUPPORTED_BY_DSL: GPS 좌표 저장 여부는 로컬 스토리지/DB 확인 사항으로 UI DSL로 검증 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S4-04",
+      "reason": "UNSUPPORTED_BY_DSL: OS/브라우저 API 호출 및 권한 팝업 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S4-06",
+      "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 예보 API 실패 상황을 유도할 방법이 없음"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-01",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-02",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-03",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-04",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-05",
+      "reason": "UNSUPPORTED_BY_DSL: 위치 권한 허용 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-06",
+      "reason": "UNSUPPORTED_BY_DSL: 위치 권한 거부 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-07",
+      "reason": "UNSUPPORTED_BY_DSL: 지역 검색 결과 노출 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-08",
+      "reason": "UNSUPPORTED_BY_DSL: 캐시 결과 표시 여부는 네트워크 탭 확인 사항"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-09",
+      "reason": "UNSUPPORTED_BY_DSL: 요청 취소 및 최신 결과 반영은 비동기 네트워크 제어 필요"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-10",
+      "reason": "UNSUPPORTED_BY_DSL: 지역 검색 결과 0건 상황 유도 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-11",
+      "reason": "UNSUPPORTED_BY_DSL: 위치 새로 조회 여부는 API 호출 로그 확인 사항"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-12",
+      "reason": "UNSUPPORTED_BY_DSL: 저장 데이터 손상 상태 유도 불가"
+    },
+    {
+      "requirement_id": "OMIP-01-S5-13",
+      "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 네트워크 끊김 상황 유도 방법 없음"
+    },
+    {
+      "requirement_id": "OMIP-02-S2-02",
+      "reason": "UNSUPPORTED_BY_DSL: 고정 데이터 범위 내에서 '한때 비' 등 다양한 날씨 상태 구성 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S3-01",
+      "reason": "UNSUPPORTED_BY_DSL: 외출 구간 예보 0건 상황 유도 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-01",
+      "reason": "UNSUPPORTED_BY_DSL: 보정 결과의 상하한 경계 테스트를 위한 기온 데이터 부족"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-02",
+      "reason": "UNSUPPORTED_BY_DSL: 기온차 8도 이상의 데이터 구간 설정 불가 (휠 조작 불가)"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-03",
+      "reason": "UNSUPPORTED_BY_DSL: 비 예보 데이터 구간 설정 불가 (휠 조작 불가)"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-04",
+      "reason": "UNSUPPORTED_BY_DSL: 풍속 8m/s 이상의 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-05",
+      "reason": "UNSUPPORTED_BY_DSL: 강수확률 40% 이상의 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S4-06",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 휠 조작 불가로 비 예보 비중 조절 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-01",
+      "reason": "UNSUPPORTED_BY_DSL: 평균 28도 이상의 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-02",
+      "reason": "UNSUPPORTED_BY_DSL: 평균 27.9도 등 정밀 기온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-05",
+      "reason": "UNSUPPORTED_BY_DSL: 평균 12도 등 저온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-06",
+      "reason": "UNSUPPORTED_BY_DSL: 평균 5도 등 저온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-07",
+      "reason": "UNSUPPORTED_BY_DSL: 평균 4.9도 등 저온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-09",
+      "reason": "UNSUPPORTED_BY_DSL: 더위 많이 탐 보정 테스트를 위한 고온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-10",
+      "reason": "UNSUPPORTED_BY_DSL: 하한선 테스트를 위한 초저온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-11",
+      "reason": "UNSUPPORTED_BY_DSL: 상한선 테스트를 위한 초고온 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-12",
+      "reason": "UNSUPPORTED_BY_DSL: 과거 피드백 데이터 주입 방법 없음"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-13",
+      "reason": "UNSUPPORTED_BY_DSL: 과거 피드백 데이터 주입 방법 없음"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-14",
+      "reason": "UNSUPPORTED_BY_DSL: 과거 피드백 데이터 주입 방법 없음"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-15",
+      "reason": "UNSUPPORTED_BY_DSL: 기온차 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-16",
+      "reason": "UNSUPPORTED_BY_DSL: 풍속 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-17",
+      "reason": "UNSUPPORTED_BY_DSL: 강수확률 데이터 구간 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-18",
+      "reason": "UNSUPPORTED_BY_DSL: 시간 휠 조작 불가"
+    },
+    {
+      "requirement_id": "OMIP-02-S5-19",
+      "reason": "UNSUPPORTED_BY_DSL: 예보 0건 상황 유도 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S2-01",
+      "reason": "UNSUPPORTED_BY_DSL: 챙길 것 아이템(우산, 양산 등)을 노출시키기 위한 특정 날씨 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S4-01",
+      "reason": "UNSUPPORTED_BY_DSL: 배타적 조건(비+자외선) 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S4-02",
+      "reason": "UNSUPPORTED_BY_DSL: 독립적 조건(미세먼지+체감온도 등) 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S4-03",
+      "reason": "UNSUPPORTED_BY_DSL: 자외선 카드 표시 여부 확인을 위한 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-01",
+      "reason": "UNSUPPORTED_BY_DSL: 복합 날씨 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-02",
+      "reason": "UNSUPPORTED_BY_DSL: 정밀 UV 값 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-03",
+      "reason": "UNSUPPORTED_BY_DSL: 정밀 UV 값 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-04",
+      "reason": "UNSUPPORTED_BY_DSL: UV 6 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-05",
+      "reason": "UNSUPPORTED_BY_DSL: 다양한 UV 지수 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-06",
+      "reason": "UNSUPPORTED_BY_DSL: 미세먼지 수치 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-07",
+      "reason": "UNSUPPORTED_BY_DSL: 미세먼지 수치 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-08",
+      "reason": "UNSUPPORTED_BY_DSL: 미세먼지 수치 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-09",
+      "reason": "UNSUPPORTED_BY_DSL: 미세먼지 수치 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-10",
+      "reason": "UNSUPPORTED_BY_DSL: 최저 체감온도 0도 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-11",
+      "reason": "UNSUPPORTED_BY_DSL: 최저 체감온도 -5도 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-12",
+      "reason": "UNSUPPORTED_BY_DSL: 최저 체감온도 -4.9도 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-13",
+      "reason": "UNSUPPORTED_BY_DSL: 복합 최악 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-14",
+      "reason": "UNSUPPORTED_BY_DSL: 챙길 것 없음 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-15",
+      "reason": "UNSUPPORTED_BY_DSL: 비 예보 조건 설정 불가"
+    },
+    {
+      "requirement_id": "OMIP-03-S5-16",
+      "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 미세먼지 데이터 조회 실패 상황 유도 방법 없음"
+    }
+  ]
+}
+```

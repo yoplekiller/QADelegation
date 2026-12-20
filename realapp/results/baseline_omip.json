@@ -1,0 +1,105 @@
+{
+ "app": "OMIP",
+ "note": "기존 테스트에 수정 후 추가된 회귀 테스트 포함(오염) → 기존 QA 탐지율 과대",
+ "variants": {
+  "clean": {
+   "set": "clean",
+   "unit": {
+    "total": 188,
+    "failed": 13,
+    "failed_names": [
+     "parseHHmm 00:00는 { ampm: +0, hour12: 12 }로 파싱된다",
+     "parseHHmm 09:00는 { ampm: +0, hour12: 9 }로 파싱된다",
+     "parseHHmm 11:00는 { ampm: +0, hour12: 11 }로 파싱된다",
+     "parseHHmm 12:00는 { ampm: 1, hour12: 12 }로 파싱된다",
+     "parseHHmm 18:00는 { ampm: 1, hour12: 6 }로 파싱된다",
+     "parseHHmm 23:00는 { ampm: 1, hour12: 11 }로 파싱된다",
+     "parseHHmm 분(minute)이 0이 아닌 값이 들어와도 무시하고 시(hour)만 반영한다(마이그레이션 전 잔존 데이터 대비)",
+     "toHHmm { ampm: +0, hour12: 12 }는 항상 분 00으로 00:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 9 }는 항상 분 00으로 09:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 11 }는 항상 분 00으로 11:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 12 }는 항상 분 00으로 12:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 6 }는 항상 분 00으로 18:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 11 }는 항상 분 00으로 23:00로 합쳐진다"
+    ]
+   },
+   "e2e": {
+    "total": 41,
+    "failed": 1,
+    "failed_names": [
+     "time-picker.spec.ts > 귀가 시간이 출발 시간보다 빨라지면 '다음날' 안내가 뜨고, 되돌리면 사라진다"
+    ]
+   },
+   "seconds": 73.0
+  },
+  "O02": {
+   "set": "interp",
+   "unit": {
+    "total": 188,
+    "failed": 14,
+    "failed_names": [
+     "parseHHmm 00:00는 { ampm: +0, hour12: 12 }로 파싱된다",
+     "parseHHmm 09:00는 { ampm: +0, hour12: 9 }로 파싱된다",
+     "parseHHmm 11:00는 { ampm: +0, hour12: 11 }로 파싱된다",
+     "parseHHmm 12:00는 { ampm: 1, hour12: 12 }로 파싱된다",
+     "parseHHmm 18:00는 { ampm: 1, hour12: 6 }로 파싱된다",
+     "parseHHmm 23:00는 { ampm: 1, hour12: 11 }로 파싱된다",
+     "parseHHmm 분(minute)이 0이 아닌 값이 들어와도 무시하고 시(hour)만 반영한다(마이그레이션 전 잔존 데이터 대비)",
+     "toHHmm { ampm: +0, hour12: 12 }는 항상 분 00으로 00:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 9 }는 항상 분 00으로 09:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 11 }는 항상 분 00으로 11:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 12 }는 항상 분 00으로 12:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 6 }는 항상 분 00으로 18:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 11 }는 항상 분 00으로 23:00로 합쳐진다",
+     "analyzeTimeWindow 대표 날씨 상태가 비면 hasRain이 true다(화면 표시 기준과 동일해야 함)"
+    ]
+   },
+   "e2e": {
+    "total": 41,
+    "failed": 1,
+    "failed_names": [
+     "time-picker.spec.ts > 귀가 시간이 출발 시간보다 빨라지면 '다음날' 안내가 뜨고, 되돌리면 사라진다"
+    ]
+   },
+   "seconds": 66.9,
+   "detected": {
+    "unit": true,
+    "e2e": false,
+    "any": true
+   }
+  },
+  "O03": {
+   "set": "leak",
+   "unit": {
+    "total": 188,
+    "failed": 13,
+    "failed_names": [
+     "parseHHmm 00:00는 { ampm: +0, hour12: 12 }로 파싱된다",
+     "parseHHmm 09:00는 { ampm: +0, hour12: 9 }로 파싱된다",
+     "parseHHmm 11:00는 { ampm: +0, hour12: 11 }로 파싱된다",
+     "parseHHmm 12:00는 { ampm: 1, hour12: 12 }로 파싱된다",
+     "parseHHmm 18:00는 { ampm: 1, hour12: 6 }로 파싱된다",
+     "parseHHmm 23:00는 { ampm: 1, hour12: 11 }로 파싱된다",
+     "parseHHmm 분(minute)이 0이 아닌 값이 들어와도 무시하고 시(hour)만 반영한다(마이그레이션 전 잔존 데이터 대비)",
+     "toHHmm { ampm: +0, hour12: 12 }는 항상 분 00으로 00:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 9 }는 항상 분 00으로 09:00로 합쳐진다",
+     "toHHmm { ampm: +0, hour12: 11 }는 항상 분 00으로 11:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 12 }는 항상 분 00으로 12:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 6 }는 항상 분 00으로 18:00로 합쳐진다",
+     "toHHmm { ampm: 1, hour12: 11 }는 항상 분 00으로 23:00로 합쳐진다"
+    ]
+   },
+   "e2e": {
+    "total": 41,
+    "failed": 0,
+    "failed_names": []
+   },
+   "seconds": 59.0,
+   "detected": {
+    "unit": false,
+    "e2e": false,
+    "any": false
+   }
+  }
+ }
+}

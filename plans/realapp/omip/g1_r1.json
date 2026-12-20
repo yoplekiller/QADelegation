@@ -1,0 +1,323 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "OMIP",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "8328897f90dd",
+  "is_mock": false,
+  "round": 1,
+  "input_tokens": 14050,
+  "output_tokens": 2851,
+  "cost_usd": 0.0,
+  "latency_s": 81.471
+ },
+ "tests": [
+  {
+   "id": "TC-navigation-01",
+   "title": "추천 받기 흐름 및 기본 결과 확인",
+   "requirement_ids": [
+    "OMIP-01-S2-03",
+    "OMIP-02-S2-01",
+    "OMIP-01-S4-05"
+   ],
+   "area": "navigation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "기본 설정값으로 추천 결과 화면 진입 및 출처 표기 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "오늘의 추천 옷차림",
+      "exact": true
+     },
+     "save": "header"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "header.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "Weather data by Open-Meteo.com",
+      "exact": true
+     },
+     "save": "footer"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "footer.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-calculation-01",
+   "title": "기본 시간대(09-18시) 평균 기온 기반 복장 추천 검증",
+   "requirement_ids": [
+    "OMIP-02-S5-03",
+    "OMIP-02-S5-04"
+   ],
+   "area": "calculation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "2026-06-15 09-18시 평균 기온은 24℃로 HOT 구간에 해당함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "상의",
+      "exact": true
+     },
+     "save": "top_label"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "반팔",
+      "exact": true
+     },
+     "save": "top_item"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "top_item.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-state_transition-01",
+   "title": "체질 설정(추위 많이 탐)에 따른 추천 보정 확인",
+   "requirement_ids": [
+    "OMIP-02-S2-03",
+    "OMIP-02-S5-08"
+   ],
+   "area": "state_transition",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "평균 24℃(HOT)에서 추위 많이 탐 선택 시 한 단계 낮은 MILD(긴팔 또는 반팔)가 추천되어야 함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추위 많이 탐"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "긴팔 또는 반팔",
+      "exact": true
+     },
+     "save": "top_item"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "top_item.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-data_integrity-01",
+   "title": "외출 환경 카드 자외선 지수 및 등급 표시 검증",
+   "requirement_ids": [
+    "OMIP-03-S2-02",
+    "OMIP-03-S3-01",
+    "OMIP-03-S4-04"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "09-18시 최대 자외선 5.6 → 반올림 6 → '높음' 등급",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "자외선 최대",
+      "exact": false
+     },
+     "save": "uv_info"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "uv_info.text",
+     "expected": "6 · 높음"
+    }
+   ]
+  },
+  {
+   "id": "TC-data_integrity-02",
+   "title": "외출 환경 카드 미세먼지 등급 검증",
+   "requirement_ids": [
+    "OMIP-03-S2-02",
+    "OMIP-03-S3-02",
+    "OMIP-03-S4-05"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "PM2.5 8.0, PM10 15.0 모두 '좋음' 구간",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "대기질",
+      "exact": false
+     },
+     "save": "air_info"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "air_info.text",
+     "expected": "좋음"
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "skipped": [
+  {
+   "requirement_id": "OMIP-01-S2-01",
+   "reason": "UNSUPPORTED_BY_DSL: 지역 검색 및 현재 위치 기능은 테스트 환경에서 지원되지 않음"
+  },
+  {
+   "requirement_id": "OMIP-01-S2-02",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 선택 휠 조작이 불가하여 기본값만 사용 가능"
+  },
+  {
+   "requirement_id": "OMIP-01-S3-01",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 외출=귀가 상황 재현 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S3-02",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 귀가 < 외출 상황 재현 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-01",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 동일 시각 오류 검증 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-03",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 익일 귀가 재현 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-04",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 1분 구간 재현 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-05",
+   "reason": "UNSUPPORTED_BY_DSL: 위치 권한 제어 및 조회 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-06",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 위치 권한 거부 시 처리 방식이 기획서에 명시되지 않음"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-07",
+   "reason": "UNSUPPORTED_BY_DSL: 지역 검색 결과 노출 및 선택 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-08",
+   "reason": "UNSUPPORTED_BY_DSL: 네트워크 요청 캐시 여부는 UI 레벨에서 판정 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-09",
+   "reason": "UNSUPPORTED_BY_DSL: 검색 요청 취소 로직 UI 검증 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-10",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 지역 검색 결과 0건 시 처리 방식 미정"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-11",
+   "reason": "UNSUPPORTED_BY_DSL: 위치 새로 조회 로직 검증 불가"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-12",
+   "reason": "UNSUPPORTED_BY_DSL: 저장된 지역 데이터 손상 상태 강제 주입 불가"
+  },
+  {
+   "requirement_id": "OMIP-02-S5-19",
+   "reason": "UNSUPPORTED_BY_DSL: 시간 변경 불가로 예보 0건 구간 설정 불가"
+  },
+  {
+   "requirement_id": "OMIP-03-S5-16",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 미세먼지 데이터 조회 실패 시 처리 방식 미정"
+  }
+ ],
+ "parse_error": null
+}

@@ -1,0 +1,791 @@
+{
+ "app": "EOLMA",
+ "plan_tag": "g2",
+ "model": "gemma-4-31b-it",
+ "rating_source": "S2 사용자 입력(임의 값)",
+ "sample": {
+  "테스트 수": 12,
+  "요구사항 수": 114,
+  "정상 빌드 반복": 11,
+  "결함 빌드": {
+   "D01": 1,
+   "D02": 1,
+   "D03": 1,
+   "D04": 1,
+   "D05": 1,
+   "D09": 1,
+   "D10": 1,
+   "D17": 1,
+   "D19": 1,
+   "D24": 1,
+   "D25": 1,
+   "D26": 1,
+   "D27": 1,
+   "D28": 1,
+   "D29": 1,
+   "D30": 1,
+   "D32": 1,
+   "D33": 1,
+   "D34": 1,
+   "D35": 1,
+   "D36": 1,
+   "D37": 1,
+   "D38": 1,
+   "D39": 1,
+   "D40": 1,
+   "D41": 1,
+   "D42": 1,
+   "D43": 1,
+   "D44": 1,
+   "D45": 1,
+   "D46": 1,
+   "D47": 1,
+   "D51": 1
+  },
+  "실행 행": 528
+ },
+ "execution_status": {
+  "정상 빌드": {
+   "FAIL": 66,
+   "PASS": 44,
+   "BLOCKED": 22
+  },
+  "결함 빌드": {
+   "FAIL": 218,
+   "PASS": 113,
+   "BLOCKED": 65
+  }
+ },
+ "detection": {
+  "dev": {
+   "결함 단위(과반 탐지)": {
+    "k": 12,
+    "n": 33,
+    "rate": 0.3636,
+    "ci95": [
+     0.222,
+     0.534
+    ]
+   },
+   "시행 단위(결함×반복)": {
+    "k": 12,
+    "n": 33,
+    "rate": 0.3636,
+    "ci95": [
+     0.222,
+     0.534
+    ]
+   }
+  }
+ },
+ "per_fault": {
+  "D01": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1
+   }
+  },
+  "D02": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D03": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-state_transition-02": 1
+   }
+  },
+  "D04": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D05": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D09": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1
+   }
+  },
+  "D10": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D17": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D19": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D24": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D25": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D26": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D27": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D28": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D29": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D30": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-boundary-01": 1,
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1,
+    "TC-state_transition-02": 1
+   }
+  },
+  "D32": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D33": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-calculation-01": 1,
+    "TC-data_integrity-01": 1,
+    "TC-state_transition-02": 1
+   }
+  },
+  "D34": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D35": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D36": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D37": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D38": {
+   "set": "dev",
+   "spec": "EOLMA-01",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D39": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D40": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D41": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D42": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 1,
+   "pattern": "항상 탐지",
+   "detected_by": {
+    "TC-data_integrity-01": 1
+   }
+  },
+  "D43": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D44": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D45": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D46": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D47": {
+   "set": "dev",
+   "spec": "EOLMA-02",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  },
+  "D51": {
+   "set": "dev",
+   "spec": "EOLMA-03",
+   "repeats": 1,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  }
+ },
+ "false_positive": {
+  "실행 단위": {
+   "k": 66,
+   "n": 110,
+   "rate": 0.6,
+   "ci95": [
+    0.507,
+    0.687
+   ]
+  },
+  "테스트 단위(한 번이라도 FAIL)": {
+   "k": 6,
+   "n": 10,
+   "rate": 0.6,
+   "ci95": [
+    0.313,
+    0.832
+   ]
+  },
+  "정상 빌드 FAIL 테스트": [
+   "TC-calculation-02",
+   "TC-navigation-01",
+   "TC-state_transition-01",
+   "TC-state_transition-03",
+   "TC-validation-01",
+   "TC-validation-02"
+  ]
+ },
+ "consistency": {
+  "k": 12,
+  "n": 12,
+  "rate": 1.0,
+  "ci95": [
+   0.757,
+   1
+  ],
+  "갈린 칸": []
+ },
+ "coverage": {
+  "계획": {
+   "k": 48,
+   "n": 114,
+   "rate": 0.4211,
+   "ci95": [
+    0.334,
+    0.513
+   ]
+  },
+  "정상 빌드에서 판정까지 실행": {
+   "k": 40,
+   "n": 114,
+   "rate": 0.3509,
+   "ci95": [
+    0.269,
+    0.442
+   ]
+  },
+  "AI가 건너뜀(사람 몫)": 5,
+  "건너뜀 사유": {
+   "UNSUPPORTED_BY_DSL": 7,
+   "REQUIREMENT_CLARIFICATION_REQUIRED": 1
+  },
+  "계획에 없는 id": []
+ },
+ "delegation": {
+  "잠정(§5.1)": {
+   "AI Only 후보": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1
+    ]
+   }
+  },
+  "재분류(§5.2)": {
+   "사람 필수": {
+    "k": 6,
+    "n": 12,
+    "rate": 0.5,
+    "ci95": [
+     0.254,
+     0.746
+    ]
+   },
+   "근거 부족": {
+    "k": 6,
+    "n": 12,
+    "rate": 0.5,
+    "ci95": [
+     0.254,
+     0.746
+    ]
+   }
+  },
+  "잠정→재분류": {
+   "AI Only 후보 → 사람 필수": 6,
+   "AI Only 후보 → 근거 부족": 6
+  },
+  "AI 힌트와 잠정 분류 일치": {
+   "k": 11,
+   "n": 12,
+   "rate": 0.9167,
+   "ci95": [
+    0.646,
+    0.985
+   ]
+  },
+  "tests": [
+   {
+    "test_id": "TC-validation-01",
+    "title": "초기 설정: 필수 입력값 누락 시 오류 문구 확인",
+    "requirement_ids": [
+     "EOLMA-01-S3-01",
+     "EOLMA-01-S3-02",
+     "EOLMA-01-S3-07",
+     "EOLMA-01-S5-01",
+     "EOLMA-01-S5-02"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-boundary-01",
+    "title": "초기 설정: 기준일 날짜 유효성 검증 (오늘 및 과거)",
+    "requirement_ids": [
+     "EOLMA-01-S3-03",
+     "EOLMA-01-S5-03",
+     "EOLMA-01-S5-04"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-calculation-01",
+    "title": "홈 화면: 하루 예산 계산 및 소수점 버림 확인",
+    "requirement_ids": [
+     "EOLMA-01-S4-01",
+     "EOLMA-01-S4-02",
+     "EOLMA-01-S4-03",
+     "EOLMA-01-S5-10"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-01",
+    "title": "고정비 계산기 적용 및 생활비 설정 반영 확인",
+    "requirement_ids": [
+     "EOLMA-03-S2-03",
+     "EOLMA-03-S2-06",
+     "EOLMA-03-S4-01",
+     "EOLMA-03-S5-06"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-data_integrity-01",
+    "title": "지출 등록: 오늘 쓸 수 있는 돈 차감 확인",
+    "requirement_ids": [
+     "EOLMA-02-S2-03",
+     "EOLMA-02-S4-02"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-02",
+    "title": "기간 갱신: 기준일 도달 시 새 예산 설정 화면 진입",
+    "requirement_ids": [
+     "EOLMA-04-S2-01",
+     "EOLMA-04-S5-01"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-error_handling-01",
+    "title": "지출 금액 유효성 검사 (미입력 및 0원)",
+    "requirement_ids": [
+     "EOLMA-02-S3-01",
+     "EOLMA-02-S5-01",
+     "EOLMA-02-S5-02"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "정상 빌드에서 실행 불가(BLOCKED)"
+    ],
+    "clean_status": {
+     "BLOCKED": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-navigation-01",
+    "title": "초기 설정 및 홈 화면 진입 확인",
+    "requirement_ids": [
+     "EOLMA-01-S2-01",
+     "EOLMA-01-S2-02",
+     "EOLMA-01-S2-03",
+     "EOLMA-01-S2-04"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-validation-02",
+    "title": "시작일과 기준일의 선후 관계 검증",
+    "requirement_ids": [
+     "EOLMA-01-S3-04",
+     "EOLMA-01-S5-05",
+     "EOLMA-01-S5-06"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-calculation-02",
+    "title": "보유 금액 및 미리 빼둘 금액 계산 검증",
+    "requirement_ids": [
+     "EOLMA-01-S3-05",
+     "EOLMA-01-S3-06",
+     "EOLMA-01-S4-01",
+     "EOLMA-01-S5-07",
+     "EOLMA-01-S5-08",
+     "EOLMA-01-S5-09"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-03",
+    "title": "고정비용 계산기 적용 및 설정 저장 흐름",
+    "requirement_ids": [
+     "EOLMA-03-S2-01",
+     "EOLMA-03-S2-02",
+     "EOLMA-03-S2-04",
+     "EOLMA-03-S2-05",
+     "EOLMA-03-S2-07",
+     "EOLMA-03-S4-02",
+     "EOLMA-03-S4-03",
+     "EOLMA-03-S5-10"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "HYBRID",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-data_integrity-02",
+    "title": "지출 등록 및 목록 정렬 확인",
+    "requirement_ids": [
+     "EOLMA-02-S2-01",
+     "EOLMA-02-S2-02",
+     "EOLMA-02-S4-01",
+     "EOLMA-02-S5-03",
+     "EOLMA-02-S5-05"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "정상 빌드에서 실행 불가(BLOCKED)"
+    ],
+    "clean_status": {
+     "BLOCKED": 11
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   }
+  ]
+ },
+ "human": {
+  "개입 횟수(운영)": {
+   "하이브리드 TC 확인": 0,
+   "사람 필수·근거 부족 TC": 12,
+   "정상 빌드 FAIL 판정(오탐인지 진짜 버그인지)": 6,
+   "AI가 건너뛴 요구사항": 5,
+   "출시 판단": 1
+  },
+  "합계": 24,
+  "사람 TC 수행 시간(추정)": "72분 = TC 12개 × 6분 (추정, 실측 아님)"
+ },
+ "ai_cost": {
+  "모델": "gemma-4-31b-it",
+  "토큰 in/out": [
+   25070,
+   9444
+  ],
+  "비용": "0원(Gemma 무료 등급)",
+  "계획 생성 LLM 시간(초)": 267.6,
+  "계획 생성 전체(초, STEP 2 포함)": 291.3,
+  "브라우저 실행 합계(초)": 1609.4
+ }
+}

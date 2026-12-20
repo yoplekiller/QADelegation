@@ -1,0 +1,488 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "OMIP",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "8328897f90dd+c1dd5ae57efc",
+  "is_mock": false,
+  "round": 2,
+  "input_tokens": 15264,
+  "output_tokens": 3570,
+  "cost_usd": 0.0,
+  "latency_s": 101.601
+ },
+ "tests": [
+  {
+   "id": "TC-validation-01",
+   "title": "외출 시간과 귀가 시간이 동일할 때 오류 문구 확인",
+   "requirement_ids": [
+    "OMIP-01-S3-01",
+    "OMIP-01-S5-01"
+   ],
+   "area": "validation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "기획서에 정의된 정확한 오류 문구를 검증함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     },
+     "value": "09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     },
+     "value": "09:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "외출 시간과 귀가 시간이 같아요. 시간을 다시 확인해주세요."
+    }
+   ]
+  },
+  {
+   "id": "TC-state_transition-01",
+   "title": "귀가 시간이 외출 시간보다 빠를 때 익일 귀가로 해석 확인",
+   "requirement_ids": [
+    "OMIP-01-S3-02",
+    "OMIP-01-S5-03"
+   ],
+   "area": "state_transition",
+   "confidence": 0.9,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "익일 귀가 시 다음 날 예보가 포함되는지 결과 화면의 기온/상태로 확인 가능",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T00:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     },
+     "value": "22:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     },
+     "value": "02:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "귀가 시",
+      "exact": true
+     },
+     "save": "return_time"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "return_time.text",
+     "expected": "02:00"
+    }
+   ]
+  },
+  {
+   "id": "TC-calculation-01",
+   "title": "평균 기온 MILD 구간 복장 추천 확인",
+   "requirement_ids": [
+    "OMIP-02-S5-04"
+   ],
+   "area": "calculation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "평균 기온에 따른 정확한 복장 매칭 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T00:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     },
+     "value": "00:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     },
+     "value": "08:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "아우터",
+      "exact": true
+     },
+     "save": "outer"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "outer.text",
+     "expected": "얇은 겉옷"
+    }
+   ]
+  },
+  {
+   "id": "TC-data_integrity-01",
+   "title": "자외선 지수 반올림 및 등급 표시 확인",
+   "requirement_ids": [
+    "OMIP-03-S3-01",
+    "OMIP-03-S4-04",
+    "OMIP-03-S5-03"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "반올림 규칙(5.6 -> 6)과 그에 따른 등급-아이템 연동 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T00:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "외출 시간",
+      "exact": false
+     },
+     "value": "12:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "role": "button",
+      "name": "귀가 시간",
+      "exact": false
+     },
+     "value": "14:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "자외선",
+      "exact": false
+     },
+     "save": "uv_info"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "uv_info.text",
+     "expected": "6 · 높음"
+    }
+   ]
+  },
+  {
+   "id": "TC-ui_text-01",
+   "title": "결과 화면 하단 데이터 출처 표기 확인",
+   "requirement_ids": [
+    "OMIP-01-S4-05",
+    "OMIP-01-S5-14"
+   ],
+   "area": "ui_text",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "필수 표기 문구 존재 여부 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "Weather data by Open-Meteo.com",
+      "exact": true
+     },
+     "save": "attr"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "attr.count",
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-navigation-01",
+   "title": "지역 검색 및 지역 선택 흐름 확인",
+   "requirement_ids": [
+    "OMIP-01-S2-01",
+    "OMIP-01-S5-07"
+   ],
+   "area": "navigation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "검색어 입력 후 결과 목록에서 지역을 선택하는 흐름 검증",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지역 검색"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "동/구/시 이름으로 검색 (예: 분당구)",
+      "exact": true
+     },
+     "value": "강남"
+    },
+    {
+     "action": "ui.press",
+     "key": "Enter",
+     "target": {
+      "placeholder": "동/구/시 이름으로 검색 (예: 분당구)",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "강남",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "선택된 지역: 강남",
+      "exact": false
+     },
+     "save": "selected_area"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "selected_area.count",
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-navigation-02",
+   "title": "기본 지역 및 시간 저장/복원 확인",
+   "requirement_ids": [
+    "OMIP-01-S2-04"
+   ],
+   "area": "navigation",
+   "confidence": 0.9,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "재실행 시 이전 설정값이 유지되는지 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지역 검색"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "동/구/시 이름으로 검색 (예: 분당구)",
+      "exact": true
+     },
+     "value": "분당"
+    },
+    {
+     "action": "ui.press",
+     "key": "Enter",
+     "target": {
+      "placeholder": "동/구/시 이름으로 검색 (예: 분당구)",
+      "exact": true
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "분당",
+      "exact": false
+     }
+    },
+    {
+     "action": "ui.reload"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "선택된 지역: 분당",
+      "exact": false
+     },
+     "save": "saved_area"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "saved_area.count",
+     "expected": 1
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "skipped": [
+  {
+   "requirement_id": "OMIP-01-S5-06",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 위치 권한 거부 시의 처리 방식이 기획서에 정의되어 있지 않음"
+  },
+  {
+   "requirement_id": "OMIP-01-S5-10",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 지역 검색 결과 0건일 때의 처리 방식이 정의되어 있지 않음"
+  },
+  {
+   "requirement_id": "OMIP-03-S5-16",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 미세먼지 데이터 조회 실패 시의 처리 방식이 정의되어 있지 않음"
+  }
+ ],
+ "parse_error": null,
+ "feedback": "- TC-validation-01 (OMIP-01-S3-01, OMIP-01-S5-01): 실행 안 됨(BLOCKED) — 실행 오류: Error: Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for get_by_role(\"button\"\n- TC-state_transition-01 (OMIP-01-S3-02, OMIP-01-S5-03): 실행 안 됨(BLOCKED) — 실행 오류: Error: Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for get_by_role(\"button\"\n- TC-calculation-01 (OMIP-02-S5-04): 실행 안 됨(BLOCKED) — 실행 오류: Error: Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for get_by_role(\"button\"\n- TC-data_integrity-01 (OMIP-03-S3-01, OMIP-03-S4-04, OMIP-03-S5-03): 실행 안 됨(BLOCKED) — 실행 오류: Error: Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for get_by_role(\"button\"\n- TC-ui_text-01 (OMIP-01-S4-05, OMIP-01-S5-14): 실행 안 됨(BLOCKED) — 실행 오류: Error: Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for get_by_role(\"button\"\n- TC-navigation-01 (OMIP-01-S2-01, OMIP-01-S5-07): 실행 안 됨(BLOCKED) — ui.click 대상 없음/안 보임: {\"text\": \"강남\", \"exact\": false}\n\n다루지 않은 요구사항 id: OMIP-01-S2-02, OMIP-01-S2-03, OMIP-01-S2-04, OMIP-01-S3-03, OMIP-01-S4-01, OMIP-01-S4-02, OMIP-01-S4-03, OMIP-01-S4-04, OMIP-01-S4-06, OMIP-01-S5-02, OMIP-01-S5-04, OMIP-01-S5-05, OMIP-01-S5-06, OMIP-01-S5-08, OMIP-01-S5-09, OMIP-01-S5-10, OMIP-01-S5-11, OMIP-01-S5-12, OMIP-01-S5-13, OMIP-02-S2-01, OMIP-02-S2-02, OMIP-02-S2-03, OMIP-02-S2-04, OMIP-02-S3-01, OMIP-02-S4-01, OMIP-02-S4-02, OMIP-02-S4-03, OMIP-02-S4-04, OMIP-02-S4-05, OMIP-02-S4-06, OMIP-02-S5-01, OMIP-02-S5-02, OMIP-02-S5-03, OMIP-02-S5-05, OMIP-02-S5-06, OMIP-02-S5-07, OMIP-02-S5-08, OMIP-02-S5-09, OMIP-02-S5-10, OMIP-02-S5-11, OMIP-02-S5-12, OMIP-02-S5-13, OMIP-02-S5-14, OMIP-02-S5-15, OMIP-02-S5-16, OMIP-02-S5-17, OMIP-02-S5-18, OMIP-02-S5-19, OMIP-03-S2-01, OMIP-03-S2-02, OMIP-03-S3-02, OMIP-03-S4-01, OMIP-03-S4-02, OMIP-03-S4-03, OMIP-03-S4-05, OMIP-03-S5-01, OMIP-03-S5-02, OMIP-03-S5-04, OMIP-03-S5-05, OMIP-03-S5-06, OMIP-03-S5-07, OMIP-03-S5-08, OMIP-03-S5-09, OMIP-03-S5-10, OMIP-03-S5-11, OMIP-03-S5-12, OMIP-03-S5-13, OMIP-03-S5-14, OMIP-03-S5-15, OMIP-03-S5-16"
+}

@@ -1,0 +1,438 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "EOLMA",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "3127f7f04241+c1dd5ae57efc",
+  "is_mock": false,
+  "round": 2,
+  "input_tokens": 13483,
+  "output_tokens": 3288,
+  "cost_usd": 0.0,
+  "latency_s": 93.554
+ },
+ "tests": [
+  {
+   "id": "TC-data_integrity-01",
+   "title": "지출 등록 후 홈 화면 최근 내역 반영 및 정렬 확인",
+   "requirement_ids": [
+    "EOLMA-02-S2-01",
+    "EOLMA-02-S2-03",
+    "EOLMA-02-S4-01",
+    "EOLMA-02-S5-05"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "지출 등록 후 홈 화면의 리스트 순서와 텍스트를 검증하는 명확한 절차임",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-10-15T10:00"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#start-date-input"
+     },
+     "value": "2026-10-15"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#payday-input"
+     },
+     "value": "2026-10-20"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)350,000"
+     },
+     "value": "100000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "시작하기"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지출 등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "식비"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)8,800"
+     },
+     "value": "1000"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)점심"
+     },
+     "value": "첫번째"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지출 등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "식비"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)8,800"
+     },
+     "value": "2000"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)점심"
+     },
+     "value": "두번째"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "두번째",
+      "exact": true
+     },
+     "save": "last_item"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "last_item.visible",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "TC-validation-02",
+   "title": "생활비 설정 유효성 검사 (시작일 vs 기준일)",
+   "requirement_ids": [
+    "EOLMA-01-S3-04",
+    "EOLMA-01-S5-05",
+    "EOLMA-01-S5-06"
+   ],
+   "area": "validation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "날짜 입력값에 따른 오류 문구 노출 여부를 확인하는 테스트임",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#start-date-input"
+     },
+     "value": "2026-10-20"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#payday-input"
+     },
+     "value": "2026-10-20"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "시작하기"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "기간 시작일은 다음 기준일보다 빨라야 해요."
+    }
+   ]
+  },
+  {
+   "id": "TC-calculation-03",
+   "title": "생활비 초기 설정 금액 계산 검증",
+   "requirement_ids": [
+    "EOLMA-01-S2-02",
+    "EOLMA-01-S2-03",
+    "EOLMA-01-S2-04",
+    "EOLMA-01-S4-01",
+    "EOLMA-01-S4-02",
+    "EOLMA-01-S4-03"
+   ],
+   "area": "calculation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "입력값에 따른 하루 예산 및 남은 생활비 계산 결과 검증",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-10-15T10:00"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#start-date-input"
+     },
+     "value": "2026-10-15"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "css": "input#payday-input"
+     },
+     "value": "2026-10-18"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)350,000"
+     },
+     "value": "10000"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)50,000"
+     },
+     "value": "1000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "시작하기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "남은 생활비",
+      "exact": false
+     },
+     "save": "rem_money"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "rem_money.number",
+     "expected": 9000
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "오늘 사용 가능",
+      "exact": false
+     },
+     "save": "day_money"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "day_money.number",
+     "expected": 3000
+    }
+   ]
+  },
+  {
+   "id": "TC-error_handling-01",
+   "title": "지출 등록 금액 유효성 검사",
+   "requirement_ids": [
+    "EOLMA-02-S3-01",
+    "EOLMA-02-S5-01",
+    "EOLMA-02-S5-02"
+   ],
+   "area": "error_handling",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "금액 미입력 및 0원 입력 시 오류 문구 확인",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "지출 등록"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)8,800"
+     },
+     "value": "0"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "금액은 1원 이상 입력해주세요."
+    }
+   ]
+  },
+  {
+   "id": "TC-state_transition-03",
+   "title": "고정비용 계산기 적용 및 저장 흐름",
+   "requirement_ids": [
+    "EOLMA-03-S2-01",
+    "EOLMA-03-S2-03",
+    "EOLMA-03-S2-06",
+    "EOLMA-03-S2-07",
+    "EOLMA-03-S4-03"
+   ],
+   "area": "state_transition",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "계산기에서 금액을 산출하여 설정 화면에 적용하고 최종 저장하는 흐름 검증",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "고정비용 계산하기 >"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 항목 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)월세"
+     },
+     "value": "월세"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)200,000"
+     },
+     "value": "50000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "적용"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "placeholder": "ex)50,000"
+     },
+     "save": "pre_money"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "pre_money.value",
+     "expected": "50000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "시작하기"
+     }
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "skipped": [
+  {
+   "requirement_id": "EOLMA-01-S4-07",
+   "reason": "UNSUPPORTED_BY_DSL: 익명 사용자 키 발급 여부는 UI상으로 확인 불가능함"
+  },
+  {
+   "requirement_id": "EOLMA-02-S3-05",
+   "reason": "UNSUPPORTED_BY_DSL: 단말 자판의 '완료' 키 동작은 DSL로 조작 및 검증 불가"
+  },
+  {
+   "requirement_id": "EOLMA-03-S3-02",
+   "reason": "UNSUPPORTED_BY_DSL: 자판 '다음' 키를 통한 포커스 이동은 DSL로 검증 불가"
+  }
+ ],
+ "parse_error": null,
+ "feedback": "- TC-navigation-01 (EOLMA-01-S2-01): 통과\n- TC-validation-01 (EOLMA-01-S3-01, EOLMA-01-S3-02, EOLMA-01-S3-07, EOLMA-01-S5-01, EOLMA-01-S5-02): 실패\n- TC-boundary-01 (EOLMA-01-S3-03, EOLMA-01-S5-03, EOLMA-01-S5-04): 통과\n- TC-calculation-01 (EOLMA-01-S4-01, EOLMA-01-S4-02, EOLMA-01-S4-03, EOLMA-01-S5-10): 실패\n- TC-state_transition-01 (EOLMA-01-S5-07, EOLMA-01-S4-04): 실패\n- TC-calculation-02 (EOLMA-03-S2-03, EOLMA-03-S4-01, EOLMA-03-S5-06, EOLMA-03-S2-06): 실패\n- TC-data_integrity-01 (EOLMA-02-S2-03, EOLMA-02-S4-01, EOLMA-02-S5-05): 실행 안 됨(BLOCKED) — ui.click 대상 없음/안 보임: {\"role\": \"button\", \"name\": \"지출 등록\", \"exact\": true}\n- TC-state_transition-02 (EOLMA-04-S2-01, EOLMA-04-S5-01): 통과\n\n다루지 않은 요구사항 id: EOLMA-01-S2-02, EOLMA-01-S2-03, EOLMA-01-S2-04, EOLMA-01-S2-05, EOLMA-01-S3-04, EOLMA-01-S3-05, EOLMA-01-S3-06, EOLMA-01-S3-08, EOLMA-01-S4-05, EOLMA-01-S4-06, EOLMA-01-S4-07, EOLMA-01-S5-05, EOLMA-01-S5-06, EOLMA-01-S5-08, EOLMA-01-S5-09, EOLMA-01-S5-11, EOLMA-01-S5-12, EOLMA-01-S5-13, EOLMA-02-S2-01, EOLMA-02-S2-02, EOLMA-02-S2-04, EOLMA-02-S2-05, EOLMA-02-S3-01, EOLMA-02-S3-02, EOLMA-02-S3-03, EOLMA-02-S3-04, EOLMA-02-S3-05, EOLMA-02-S4-02, EOLMA-02-S4-03, EOLMA-02-S4-04, EOLMA-02-S5-01, EOLMA-02-S5-02, EOLMA-02-S5-03, EOLMA-02-S5-04, EOLMA-02-S5-06, EOLMA-02-S5-07, EOLMA-02-S5-08, EOLMA-02-S5-09, EOLMA-02-S5-10, EOLMA-02-S5-11, EOLMA-02-S5-12, EOLMA-03-S2-01, EOLMA-03-S2-02, EOLMA-03-S2-04, EOLMA-03-S2-05, EOLMA-03-S2-07, EOLMA-03-S3-01, EOLMA-03-S3-02, EOLMA-03-S4-02, EOLMA-03-S4-03, EOLMA-03-S4-04, EOLMA-03-S5-01, EOLMA-03-S5-02, EOLMA-03-S5-03, EOLMA-03-S5-04, EOLMA-03-S5-05, EOLMA-03-S5-07, EOLMA-03-S5-08, EOLMA-03-S5-09, EOLMA-03-S5-10, EOLMA-03-S5-11, EOLMA-03-S5-12, EOLMA-03-S5-13, EOLMA-04-S2-02, EOLMA-04-S2-03, EOLMA-04-S2-04, EOLMA-04-S2-05, EOLMA-04-S2-06, EOLMA-04-S2-07, EOLMA-04-S3-01, EOLMA-04-S3-02, EOLMA-04-S4-01, EOLMA-04-S4-02, EOLMA-04-S4-03, EOLMA-04-S4-04, EOLMA-04-S4-05, EOLMA-04-S4-06, EOLMA-04-S5-02, EOLMA-04-S5-03, EOLMA-04-S5-04, EOLMA-04-S5-05, EOLMA-04-S5-06, EOLMA-04-S5-07, EOLMA-04-S5-08, EOLMA-04-S5-09, EOLMA-04-S5-10, EOLMA-04-S5-11, EOLMA-04-S5-12, EOLMA-04-S5-13, EOLMA-04-S5-14"
+}

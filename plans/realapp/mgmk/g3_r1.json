@@ -1,0 +1,891 @@
+{
+ "meta": {
+  "planner": "llm",
+  "kind": "realapp_ui",
+  "app": "MGMK",
+  "provider": "gemma",
+  "model": "gemma-4-31b-it",
+  "prompt_version": "ui_v1",
+  "prompt_sha": "8328897f90dd",
+  "is_mock": false,
+  "round": 1,
+  "input_tokens": 8087,
+  "output_tokens": 6303,
+  "cost_usd": 0.0,
+  "latency_s": 178.55
+ },
+ "tests": [
+  {
+   "id": "TC-validation-01",
+   "title": "참여자 이름 빈값/공백 입력 시 오류 메시지 확인",
+   "requirement_ids": [
+    "MGMK-01-S3-01",
+    "MGMK-01-S5-01",
+    "MGMK-01-S5-02"
+   ],
+   "area": "validation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "정확한 오류 문구와 입력 조건이 기획서에 명시되어 있음",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": ""
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "이름을 입력해주세요."
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "   "
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "이름을 입력해주세요."
+    }
+   ]
+  },
+  {
+   "id": "TC-validation-02",
+   "title": "참여자 이름 중복 등록 제한 확인 (공백 포함)",
+   "requirement_ids": [
+    "MGMK-01-S3-02",
+    "MGMK-01-S4-02",
+    "MGMK-01-S5-04",
+    "MGMK-01-S5-05"
+   ],
+   "area": "validation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "중복 이름 판단 기준과 오류 문구가 명확함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "재민"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": " 재민 "
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "이미 등록된 이름이에요."
+    }
+   ]
+  },
+  {
+   "id": "TC-state_transition-01",
+   "title": "참여자 수에 따른 '메뉴 입력 시작' 버튼 활성화 상태 확인",
+   "requirement_ids": [
+    "MGMK-01-S2-03",
+    "MGMK-01-S4-01",
+    "MGMK-01-S5-06",
+    "MGMK-01-S5-07",
+    "MGMK-01-S5-08"
+   ],
+   "area": "state_transition",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "최소 인원 경계값(2명)에 따른 버튼 활성/비활성 정책이 명확함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     },
+     "save": "btn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "btn.visible",
+     "expected": false
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "A"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     },
+     "save": "btn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "btn.visible",
+     "expected": false
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "B"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     },
+     "save": "btn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "btn.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "삭제"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     },
+     "save": "btn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "btn.visible",
+     "expected": false
+    }
+   ]
+  },
+  {
+   "id": "TC-calculation-01",
+   "title": "메뉴 금액 분배 및 나머지 배정 확인 (등록순 마지막 인원)",
+   "requirement_ids": [
+    "MGMK-02-S4-01",
+    "MGMK-02-S4-02",
+    "MGMK-02-S5-07",
+    "MGMK-02-S5-09"
+   ],
+   "area": "calculation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "floor 함수와 등록 순서 기반 나머지 배정 규칙이 명확한 수식으로 제공됨",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "A"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "B"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "C"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "테스트메뉴"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "10000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "A"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "B"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "C"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "정산 결과 보기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "A"
+     },
+     "save": "valA"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "B"
+     },
+     "save": "valB"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "C"
+     },
+     "save": "valC"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "valA.number",
+     "expected": 3333
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "valB.number",
+     "expected": 3333
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "valC.number",
+     "expected": 3334
+    }
+   ]
+  },
+  {
+   "id": "TC-boundary-01",
+   "title": "메뉴 가격 경계값 검증 (1원, 10,000,000원)",
+   "requirement_ids": [
+    "MGMK-02-S3-02",
+    "MGMK-02-S5-03",
+    "MGMK-02-S5-04",
+    "MGMK-02-S5-05"
+   ],
+   "area": "boundary",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "가격의 최소/최대 경계값이 숫자로 명확히 정의되어 있음",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "A"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "B"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "최소가격"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "1"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "A"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "최대가격"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "10000000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "A"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "초과가격"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "10000001"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "A"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "가격을 올바르게 입력해주세요."
+    }
+   ]
+  },
+  {
+   "id": "TC-data_integrity-01",
+   "title": "참여자 관리 화면에서 참여자 삭제 시 메뉴 반영 및 미완성 메뉴 처리 확인",
+   "requirement_ids": [
+    "MGMK-01-S4-04",
+    "MGMK-01-S5-10",
+    "MGMK-01-S5-11",
+    "MGMK-02-S4-06",
+    "MGMK-02-S5-15"
+   ],
+   "area": "data_integrity",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "삭제 후 메뉴 상태 변화와 정산 진입 불가 조건이 명확함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "가"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "나"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "삼겹살"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "10000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "참여자 #명"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "삭제"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "삭제할까요?"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "완료"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "먹은 사람을 선택해주세요"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "정산 결과 보기"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg_res"
+    },
+    {
+     "action": "assert",
+     "kind": "not_contains",
+     "target": "pg_res.text",
+     "expected": "정산 완료"
+    }
+   ]
+  },
+  {
+   "id": "TC-navigation-01",
+   "title": "새 정산 시작 시 데이터 초기화 및 화면 이동 확인",
+   "requirement_ids": [
+    "MGMK-03-S2-04",
+    "MGMK-03-S4-06",
+    "MGMK-03-S5-10"
+   ],
+   "area": "navigation",
+   "confidence": 1,
+   "delegation_hint": "AI_ONLY",
+   "hint_reason": "초기화 후 이동해야 할 화면과 상태(참여자 0명)가 명확함",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "가"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)재민"
+     },
+     "value": "나"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "메뉴 입력 시작"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "+ 메뉴 추가"
+     }
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)삼겹살"
+     },
+     "value": "메뉴"
+    },
+    {
+     "action": "ui.fill",
+     "target": {
+      "placeholder": "ex)48,000"
+     },
+     "value": "1000"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "가"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "등록"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "정산 결과 보기"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "새 정산 시작하기"
+     }
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "text": "다시 시작해요"
+     }
+    },
+    {
+     "action": "ui.page",
+     "save": "pg"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "pg.text",
+     "expected": "오늘 누가 같이 먹었나요?"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "삭제"
+     },
+     "save": "delBtn"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "delBtn.count",
+     "expected": 0
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "skipped": [
+  {
+   "requirement_id": "MGMK-01-S4-05",
+   "reason": "UNSUPPORTED_BY_DSL: 앱 종료 후 재실행 상태 유지는 브라우저 새 세션 시작 환경에서 검증 불가"
+  },
+  {
+   "requirement_id": "MGMK-01-S5-12",
+   "reason": "UNSUPPORTED_BY_DSL: 앱 종료 후 재실행 상태 유지는 브라우저 새 세션 시작 환경에서 검증 불가"
+  },
+  {
+   "requirement_id": "MGMK-03-S4-05",
+   "reason": "UNSUPPORTED_BY_DSL: OS 사진첩 저장 및 토스 SDK 내부 동작 확인 불가"
+  },
+  {
+   "requirement_id": "MGMK-03-S5-06",
+   "reason": "UNSUPPORTED_BY_DSL: OS 사진첩 저장 확인 불가"
+  },
+  {
+   "requirement_id": "MGMK-03-S5-07",
+   "reason": "REQUIREMENT_CLARIFICATION_REQUIRED: 이미지 생성 실패를 강제할 수 있는 방법(Mock 설정 등)이 정의되지 않음"
+  },
+  {
+   "requirement_id": "MGMK-03-S5-11",
+   "reason": "UNSUPPORTED_BY_DSL: 앱 재실행 및 이전 데이터 복원 여부는 브라우저 세션 초기화 정책상 테스트 불가"
+  },
+  {
+   "requirement_id": "MGMK-03-S5-12",
+   "reason": "UNSUPPORTED_BY_DSL: 앱 종료 후 재실행 상태 유지는 브라우저 새 세션 시작 환경에서 검증 불가"
+  }
+ ],
+ "parse_error": null
+}

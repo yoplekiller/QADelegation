@@ -1,0 +1,492 @@
+{
+ "app": "MGMK",
+ "plan_tag": "g1",
+ "model": "gemma-4-31b-it",
+ "rating_source": "기본값(S2 미작성)",
+ "sample": {
+  "테스트 수": 12,
+  "요구사항 수": 80,
+  "정상 빌드 반복": 13,
+  "결함 빌드": {
+   "M05": 3
+  },
+  "실행 행": 192
+ },
+ "execution_status": {
+  "정상 빌드": {
+   "PASS": 91,
+   "FAIL": 52,
+   "BLOCKED": 13
+  },
+  "결함 빌드": {
+   "PASS": 21,
+   "FAIL": 9,
+   "BLOCKED": 6
+  }
+ },
+ "detection": {
+  "real": {
+   "결함 단위(과반 탐지)": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.793
+    ]
+   },
+   "시행 단위(결함×반복)": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.562
+    ]
+   }
+  }
+ },
+ "per_fault": {
+  "M05": {
+   "set": "real",
+   "spec": "MGMK-03",
+   "repeats": 3,
+   "detected_repeats": 0,
+   "pattern": "항상 미탐",
+   "detected_by": {}
+  }
+ },
+ "false_positive": {
+  "실행 단위": {
+   "k": 52,
+   "n": 143,
+   "rate": 0.3636,
+   "ci95": [
+    0.289,
+    0.445
+   ]
+  },
+  "테스트 단위(한 번이라도 FAIL)": {
+   "k": 4,
+   "n": 11,
+   "rate": 0.3636,
+   "ci95": [
+    0.152,
+    0.646
+   ]
+  },
+  "정상 빌드 FAIL 테스트": [
+   "TC-boundary-01",
+   "TC-data_integrity-01",
+   "TC-navigation-02",
+   "TC-result-01"
+  ]
+ },
+ "consistency": {
+  "k": 36,
+  "n": 36,
+  "rate": 1.0,
+  "ci95": [
+   0.904,
+   1
+  ],
+  "갈린 칸": []
+ },
+ "coverage": {
+  "계획": {
+   "k": 65,
+   "n": 80,
+   "rate": 0.8125,
+   "ci95": [
+    0.713,
+    0.883
+   ]
+  },
+  "정상 빌드에서 판정까지 실행": {
+   "k": 62,
+   "n": 80,
+   "rate": 0.775,
+   "ci95": [
+    0.672,
+    0.853
+   ]
+  },
+  "AI가 건너뜀(사람 몫)": 3,
+  "건너뜀 사유": {
+   "UNSUPPORTED_BY_DSL": 5,
+   "REQUIREMENT_CLARIFICATION_REQUIRED": 1
+  },
+  "계획에 없는 id": []
+ },
+ "delegation": {
+  "잠정(§5.1)": {
+   "AI Only 후보": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1
+    ]
+   }
+  },
+  "재분류(§5.2)": {
+   "근거 부족": {
+    "k": 8,
+    "n": 12,
+    "rate": 0.6667,
+    "ci95": [
+     0.391,
+     0.862
+    ]
+   },
+   "사람 필수": {
+    "k": 4,
+    "n": 12,
+    "rate": 0.3333,
+    "ci95": [
+     0.138,
+     0.609
+    ]
+   }
+  },
+  "잠정→재분류": {
+   "AI Only 후보 → 근거 부족": 8,
+   "AI Only 후보 → 사람 필수": 4
+  },
+  "AI 힌트와 잠정 분류 일치": {
+   "k": 11,
+   "n": 12,
+   "rate": 0.9167,
+   "ci95": [
+    0.646,
+    0.985
+   ]
+  },
+  "tests": [
+   {
+    "test_id": "TC-navigation-01",
+    "title": "최초 실행 시 참여자 등록 화면 진입 확인",
+    "requirement_ids": [
+     "MGMK-01-S2-01"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-validation-01",
+    "title": "참여자 이름 빈 값 및 공백 입력 유효성 검증",
+    "requirement_ids": [
+     "MGMK-01-S3-01",
+     "MGMK-01-S5-01",
+     "MGMK-01-S5-02"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-validation-02",
+    "title": "참여자 이름 중복 등록 방지 검증 (공백 포함)",
+    "requirement_ids": [
+     "MGMK-01-S3-02",
+     "MGMK-01-S4-02",
+     "MGMK-01-S5-04",
+     "MGMK-01-S5-05"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-boundary-01",
+    "title": "참여자 수에 따른 다음 버튼 활성화 경계값 검증",
+    "requirement_ids": [
+     "MGMK-01-S2-03",
+     "MGMK-01-S4-01",
+     "MGMK-01-S5-06",
+     "MGMK-01-S5-07"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-calculation-01",
+    "title": "메뉴 가격 분배 및 나머지 배정 규칙 검증 (등록순 마지막 대상자)",
+    "requirement_ids": [
+     "MGMK-02-S4-01",
+     "MGMK-02-S4-02",
+     "MGMK-02-S5-07",
+     "MGMK-02-S5-09"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-data_integrity-01",
+    "title": "새 정산 시작 후 데이터 초기화 및 앱 재실행 시 유지 확인",
+    "requirement_ids": [
+     "MGMK-03-S2-04",
+     "MGMK-03-S4-06",
+     "MGMK-03-S5-10",
+     "MGMK-03-S5-11"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [
+     "M05"
+    ],
+    "missed_related": [
+     "M05"
+    ],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-boundary-02",
+    "title": "메뉴 가격 입력 경계값 및 유효성 검증",
+    "requirement_ids": [
+     "MGMK-02-S3-02",
+     "MGMK-02-S3-04",
+     "MGMK-02-S5-02",
+     "MGMK-02-S5-03",
+     "MGMK-02-S5-04",
+     "MGMK-02-S5-05"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-state_transition-01",
+    "title": "참여자 삭제에 따른 메뉴 상태 전이 및 정산 진입 제한 검증",
+    "requirement_ids": [
+     "MGMK-01-S4-04",
+     "MGMK-02-S4-06",
+     "MGMK-02-S5-15"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "정상 빌드에서 실행 불가(BLOCKED)"
+    ],
+    "clean_status": {
+     "BLOCKED": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-ui-01",
+    "title": "참여자 등록 및 기본 흐름 검증",
+    "requirement_ids": [
+     "MGMK-01-S2-02",
+     "MGMK-01-S5-03",
+     "MGMK-01-S5-13"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-navigation-02",
+    "title": "메뉴 등록 및 수정/삭제 흐름 검증",
+    "requirement_ids": [
+     "MGMK-02-S2-01",
+     "MGMK-02-S2-02",
+     "MGMK-02-S2-03",
+     "MGMK-02-S2-04",
+     "MGMK-02-S2-05",
+     "MGMK-02-S3-01",
+     "MGMK-02-S3-03",
+     "MGMK-02-S5-01",
+     "MGMK-02-S5-06"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-calculation-02",
+    "title": "참여자별 총액 및 정합성 검증",
+    "requirement_ids": [
+     "MGMK-02-S4-03",
+     "MGMK-02-S4-04",
+     "MGMK-02-S4-05",
+     "MGMK-02-S5-08",
+     "MGMK-02-S5-10",
+     "MGMK-02-S5-11"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "AI_ONLY",
+    "final": "INSUFFICIENT_EVIDENCE",
+    "why": [
+     "관련 기획서에 측정된 실제 결함 0개(표본 0)"
+    ],
+    "clean_status": {
+     "PASS": 13
+    },
+    "related_real": [],
+    "missed_related": [],
+    "needed_faults": 29
+   },
+   {
+    "test_id": "TC-result-01",
+    "title": "정산 결과 화면 상세 및 이미지 저장 검증",
+    "requirement_ids": [
+     "MGMK-03-S2-01",
+     "MGMK-03-S2-02",
+     "MGMK-03-S2-03",
+     "MGMK-03-S2-05",
+     "MGMK-03-S3-01",
+     "MGMK-03-S4-01",
+     "MGMK-03-S4-02",
+     "MGMK-03-S4-03",
+     "MGMK-03-S4-04",
+     "MGMK-03-S4-05",
+     "MGMK-03-S5-01",
+     "MGMK-03-S5-02",
+     "MGMK-03-S5-03",
+     "MGMK-03-S5-04",
+     "MGMK-03-S5-05",
+     "MGMK-03-S5-06",
+     "MGMK-03-S5-07",
+     "MGMK-03-S5-08"
+    ],
+    "tier": "low",
+    "provisional": "AI_ONLY_CANDIDATE",
+    "ai_hint": "HYBRID",
+    "final": "HUMAN_REQUIRED",
+    "why": [
+     "정상 빌드에서 FAIL(오탐)"
+    ],
+    "clean_status": {
+     "FAIL": 13
+    },
+    "related_real": [
+     "M05"
+    ],
+    "missed_related": [
+     "M05"
+    ],
+    "needed_faults": 29
+   }
+  ]
+ },
+ "human": {
+  "개입 횟수(운영)": {
+   "하이브리드 TC 확인": 0,
+   "사람 필수·근거 부족 TC": 12,
+   "정상 빌드 FAIL 판정(오탐인지 진짜 버그인지)": 4,
+   "AI가 건너뛴 요구사항": 3,
+   "출시 판단": 1
+  },
+  "합계": 20,
+  "사람 TC 수행 시간(추정)": "72분 = TC 12개 × 6분 (추정, 실측 아님)"
+ },
+ "ai_cost": {
+  "모델": "gemma-4-31b-it",
+  "토큰 in/out": [
+   17651,
+   15331
+  ],
+  "비용": "0원(Gemma 무료 등급)",
+  "계획 생성 LLM 시간(초)": 430.9,
+  "계획 생성 전체(초, STEP 2 포함)": 460.5,
+  "브라우저 실행 합계(초)": 523.7
+ }
+}

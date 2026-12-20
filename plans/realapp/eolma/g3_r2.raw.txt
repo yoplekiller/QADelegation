@@ -1,0 +1,362 @@
+```json
+{
+  "tests": [
+    {
+      "id": "TC-state_transition-01",
+      "title": "고정비용 계산기 합계 적용 및 생활비 설정 반영",
+      "requirement_ids": [
+        "EOLMA-03-S2-06",
+        "EOLMA-03-S4-03",
+        "EOLMA-03-S5-06",
+        "EOLMA-03-S5-10"
+      ],
+      "area": "state_transition",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "정해진 입력값과 합계 금액의 일치 여부를 검증함",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "고정비용 계산하기 >",
+            "exact": false
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "+ 항목 추가"
+          }
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)월세"
+          },
+          "value": "월세"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)200,000"
+          },
+          "value": "500000"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추가"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "+ 항목 추가"
+          }
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)월세"
+          },
+          "value": "통신비"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)200,000"
+          },
+          "value": "55000"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추가"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "+ 항목 추가"
+          }
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)월세"
+          },
+          "value": "구독료"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)200,000"
+          },
+          "value": "13900"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "추가"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "고정비용 합계"
+          },
+          "save": "total"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "total.number",
+          "expected": 568900
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "적용"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "placeholder": "ex)50,000"
+          },
+          "save": "applied_val"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "applied_val.value",
+          "expected": "568900"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)350,000"
+          },
+          "value": "1000000"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "css": "input#payday-input"
+          },
+          "value": "2026-11-30"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "시작하기"
+          }
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "text": "남은 생활비"
+          },
+          "save": "home_balance"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "home_balance.number",
+          "expected": 431100
+        }
+      ]
+    },
+    {
+      "id": "TC-error_handling-01",
+      "title": "지출 금액 유효성 검사 (1원 미만)",
+      "requirement_ids": [
+        "EOLMA-02-S3-01",
+        "EOLMA-02-S5-01",
+        "EOLMA-02-S5-02"
+      ],
+      "area": "error_handling",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "오류 문구 노출 여부를 정확히 판정 가능함",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)350,000"
+          },
+          "value": "100000"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "css": "input#payday-input"
+          },
+          "value": "2026-11-30"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "시작하기"
+          }
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "지출 등록"
+          }
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "placeholder": "ex)8,800"
+          },
+          "value": "0"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "등록"
+          }
+        },
+        {
+          "action": "ui.page",
+          "save": "pg"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "pg.text",
+          "expected": "금액은 1원 이상 입력해주세요."
+        }
+      ]
+    },
+    {
+      "id": "TC-initial-01",
+      "title": "최초 실행 및 기본 설정 진입 확인",
+      "requirement_ids": [
+        "EOLMA-01-S2-01",
+        "EOLMA-01-S2-02",
+        "EOLMA-01-S3-08"
+      ],
+      "area": "navigation",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "초기 화면 진입 및 기본 텍스트 확인",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/"
+        },
+        {
+          "action": "ui.page",
+          "save": "pg"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "pg.text",
+          "expected": "생활비를 설정해주세요"
+        },
+        {
+          "action": "ui.read",
+          "target": {
+            "css": "input#payday-input"
+          },
+          "save": "payday_placeholder"
+        },
+        {
+          "action": "assert",
+          "kind": "eq",
+          "target": "payday_placeholder.value",
+          "expected": "날짜를 선택해주세요"
+        }
+      ]
+    },
+    {
+      "id": "TC-validation-02",
+      "title": "날짜 선후 관계 유효성 검사 (시작일 >= 기준일)",
+      "requirement_ids": [
+        "EOLMA-01-S3-04",
+        "EOLMA-01-S5-05",
+        "EOLMA-01-S5-06"
+      ],
+      "area": "validation",
+      "confidence": 1,
+      "delegation_hint": "AI_ONLY",
+      "hint_reason": "날짜 입력값에 따른 오류 문구 검증",
+      "steps": [
+        {
+          "action": "ui.open",
+          "path": "/"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "css": "input#start-date-input"
+          },
+          "value": "2026-11-10"
+        },
+        {
+          "action": "ui.fill",
+          "target": {
+            "css": "input#payday-input"
+          },
+          "value": "2026-11-10"
+        },
+        {
+          "action": "ui.click",
+          "target": {
+            "role": "button",
+            "name": "시작하기"
+          }
+        },
+        {
+          "action": "ui.page",
+          "save": "pg"
+        },
+        {
+          "action": "assert",
+          "kind": "contains",
+          "target": "pg.text",
+          "expected": "기간 시작일은 다음 기준일보다 빨라야 해요."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "requirement_id": "EOLMA-01-S4-07",
+      "reason": "UNSUPPORTED_BY_DSL: 내부 사용자 식별 키(getAnonymousKey) 발급 여부는 UI 레벨에서 확인 불가"
+    },
+    {
+      "requirement_id": "EOLMA-02-S3-05",
+      "reason": "UNSUPPORTED_BY_DSL: 단말 자판의 '완료' 키 조작 및 자판 닫힘 상태 확인 불가"
+    },
+    {
+      "requirement_id": "EOLMA-03-S3-02",
+      "reason": "UNSUPPORTED_BY_DSL: 자판 '다음' 키를 통한 포커스 이동 확인 불가"
+    }
+  ]
+}
+```

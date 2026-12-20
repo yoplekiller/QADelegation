@@ -1,0 +1,44 @@
+{
+ "app": "MGMK",
+ "note": "기존 테스트에 수정 후 추가된 회귀 테스트 포함(오염) → 기존 QA 탐지율 과대",
+ "variants": {
+  "clean": {
+   "set": "clean",
+   "unit": {
+    "total": 56,
+    "failed": 0,
+    "failed_names": []
+   },
+   "e2e": {
+    "total": 20,
+    "failed": 0,
+    "failed_names": []
+   },
+   "seconds": 33.3
+  },
+  "M05": {
+   "set": "real",
+   "unit": {
+    "total": 56,
+    "failed": 0,
+    "failed_names": []
+   },
+   "e2e": {
+    "total": 20,
+    "failed": 4,
+    "failed_names": [
+     "start-new-settlement.spec.ts > 정산 결과 화면에서 확인 없이 취소하면 기존 정산이 그대로 유지된다",
+     "start-new-settlement.spec.ts > 새 정산 시작하기를 확정하면 기존 참여자/메뉴가 사라지고 참여자 등록 화면부터 다시 시작한다",
+     "start-new-settlement.spec.ts > 새로 시작한 후 새로고침해도 이전 정산이 되살아나지 않는다",
+     "start-new-settlement.spec.ts > 새로 시작한 뒤에도 참여자 등록부터 정산 결과까지 정상적으로 다시 진행할 수 있다"
+    ]
+   },
+   "seconds": 89.7,
+   "detected": {
+    "unit": false,
+    "e2e": true,
+    "any": true
+   }
+  }
+ }
+}
