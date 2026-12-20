@@ -1,0 +1,44 @@
+{
+ "app": "OMIP",
+ "note": "실제 버그 복원(R0 후보 3개). 출처 = 앱 작업 기록(2026-08, git 이력 없음)과 R0 후보표. 스위치 = VITE_QADF_FAULTS. 패치 = realapp/patches/omip.diff. 날씨·대기질은 realapp/fixtures 고정 응답(합성). leak = 기획서가 수정 내용을 거의 그대로 적고 있음(따로 집계, 12-19 결정).",
+ "faults": [
+  {
+   "id": "O01",
+   "title": "좁은 외출 구간을 고르면 '날씨 데이터가 없어요'",
+   "leak": false,
+   "spec_ref": "없음 — SPEC-OMIP-02 §3 '구간 예보 0건이면 오류 처리'가 오히려 버그 동작을 정답으로 둠",
+   "source": "앱 작업 기록(OpenWeatherMap 3시간 간격 시절)",
+   "symptom_record": "3시간 간격 데이터라 사용자가 그보다 좁은 시간대를 고르면 구간 안 데이터가 0건 → '날씨 데이터가 없어요'",
+   "restore": "selectWindow 의 앞/뒤 데이터 대체 추정 제거",
+   "files": [
+    "src/domain/weatherAnalysis.ts"
+   ],
+   "excluded": "채택 제외 — 기준 4(기획서 근거) 불충족, 그리고 지금 API는 1시간 간격이라 정각 단위 입력으로는 구간이 비지 않아 관측 불가. 스위치만 남김"
+  },
+  {
+   "id": "O02",
+   "title": "화면엔 '비'인데 우산 추천이 없음 (판정 필드가 서로 다름)",
+   "leak": false,
+   "spec_ref": "충돌 — SPEC-OMIP-02 §2(대표 상태 '비' 표시) vs §4-4·SPEC-OMIP-03 §4-1('비 예보 = 강수확률 40% 이상'만 정의)",
+   "source": "앱 작업 기록",
+   "symptom_record": "화면에 '비'로 표시되는 기준(weather_code)과 우산 여부 기준(강수확률 40%)이 서로 다른 필드라, 코드는 비·확률은 40% 미만이면 비가 뜨는데 우산이 안 뜸",
+   "restore": "우산 판단에서 weather_code(대표 상태) 조건 제거 → 강수확률만",
+   "files": [
+    "src/domain/weatherAnalysis.ts"
+   ],
+   "basis_note": "기획서를 글자 그대로 읽으면 버그 동작이 기획서와 맞음. 채택 여부 사용자 확인 필요"
+  },
+  {
+   "id": "O03",
+   "title": "자외선 표시는 반올림값, 등급·양산 판단은 원본값",
+   "leak": true,
+   "spec_ref": "SPEC-OMIP-03 §4-2 ('모두 반올림한 값으로 판정, 예: 원본 5.6 → 6·높음 + 양산') · 예시 #3",
+   "source": "앱 작업 기록(Chrome 실데이터 검증 중 발견)",
+   "symptom_record": "UV 원본 5.x(반올림 6)인데 화면엔 '자외선 6'과 등급 '보통'이 함께 뜨고, 양산도 추천 안 됨",
+   "restore": "등급 분류와 양산 판단을 반올림 전 원본값으로",
+   "files": [
+    "src/domain/recommendation.ts"
+   ]
+  }
+ ]
+}

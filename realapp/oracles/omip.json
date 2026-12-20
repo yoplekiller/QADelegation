@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "purpose": "A4 Oracle(정답 테스트) — 결함 1개당 1개. Claude 작성(측정 대상 AI 아님). 채택 기준: clean 통과 + 해당 결함 3회 연속 같은 이유로 실패. O01은 관측 불가·근거 없음으로 Oracle 없음",
+  "is_mock": false,
+  "author": "claude",
+  "date": "2026-12-20",
+  "fixtures": [
+   "realapp/fixtures/omip_forecast.json",
+   "realapp/fixtures/omip_air.json"
+  ]
+ },
+ "tests": [
+  {
+   "id": "OR-O02",
+   "fault": "O02",
+   "title": "대표 날씨가 '한때 비'로 표시되면 챙길 것에 우산이 나온다 (강수확률 30%여도)",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-16T07:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "오늘의 추천 옷차림"
+     },
+     "save": "result",
+     "timeout_ms": 10000
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "result.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "한때 비",
+      "exact": false
+     },
+     "save": "cond"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "cond.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "우산",
+      "exact": true
+     },
+     "save": "umbrella"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "umbrella.count",
+     "expected": 1
+    }
+   ],
+   "requirement_ids": [
+    "ORACLE-O02"
+   ]
+  },
+  {
+   "id": "OR-O03",
+   "fault": "O03",
+   "title": "자외선 원본 최대 5.6이면 '6 · 높음'으로 표시되고 양산이 추천된다",
+   "steps": [
+    {
+     "action": "ui.open",
+     "path": "/",
+     "clock": "2026-06-15T07:00"
+    },
+    {
+     "action": "ui.click",
+     "target": {
+      "role": "button",
+      "name": "추천받기"
+     }
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "오늘의 추천 옷차림"
+     },
+     "save": "result",
+     "timeout_ms": 10000
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "result.visible",
+     "expected": true
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "자외선 최대"
+     },
+     "save": "uv"
+    },
+    {
+     "action": "assert",
+     "kind": "contains",
+     "target": "uv.text",
+     "expected": "6 · 높음"
+    },
+    {
+     "action": "ui.read",
+     "target": {
+      "text": "양산",
+      "exact": true
+     },
+     "save": "parasol"
+    },
+    {
+     "action": "assert",
+     "kind": "eq",
+     "target": "parasol.count",
+     "expected": 1
+    }
+   ],
+   "requirement_ids": [
+    "ORACLE-O03"
+   ]
+  }
+ ]
+}
