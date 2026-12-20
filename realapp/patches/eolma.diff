@@ -1,0 +1,128 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 08116e9..5dd0c7c 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -22,6 +22,7 @@ import { fetchAnonymousUserKey } from "./services/userIdentity";
+ import { isInAppsInToss } from "./storage";
+ import { loadData, saveData } from "./storage/persist";
+ import { generateId } from "./utils/id";
++import { qadfFault } from "./qadfFaults";
+ 
+ type View = "home" | "history" | "form" | "settings" | "fixedExpenses";
+ 
+@@ -180,7 +181,7 @@ function App() {
+     setPeriod({
+       ...period,
+       ...input,
+-      id: startingNewPeriod ? generateId() : period.id,
++      id: startingNewPeriod && !qadfFault("E11") ? generateId() : period.id,
+       startDate: window ? window.startDate : input.startDate,
+       referenceDay: startingNewPeriod ? resolveReferenceDay(period) : period.referenceDay,
+     });
+diff --git a/src/domain/budget.ts b/src/domain/budget.ts
+index 4038dfb..69db5f1 100644
+--- a/src/domain/budget.ts
++++ b/src/domain/budget.ts
+@@ -1,5 +1,6 @@
+ import { diffDays, formatYMD, parseYMD, startOfDay } from "./date";
+ import type { Expense } from "./expense";
++import { qadfFault } from "../qadfFaults";
+ 
+ export type BudgetPeriod = {
+   id: string;
+@@ -49,6 +50,7 @@ export function dailyBudget(
+   if (remaining <= 0) return 0;
+ 
+   // 스펙 6번: 나눗셈 결과에 소수점이 발생하면 소수점 이하를 버린다(원 단위만 사용).
++  if (qadfFault("E03")) return remaining / days;
+   return Math.floor(remaining / days);
+ }
+ 
+diff --git a/src/qadfFaults.ts b/src/qadfFaults.ts
+new file mode 100644
+index 0000000..72210ea
+--- /dev/null
++++ b/src/qadfFaults.ts
+@@ -0,0 +1,8 @@
++// QADF 결함 스위치(측정용, 원본 앱에는 없음). VITE_QADF_FAULTS="E01,E02" 처럼 켠 것만 동작한다.
++// 스위치가 비어 있으면 모든 분기가 원래 코드 그대로 실행된다.
++const raw = String(import.meta.env.VITE_QADF_FAULTS ?? "");
++const enabled = new Set(raw.split(",").map((s) => s.trim()).filter(Boolean));
++
++export function qadfFault(id: string): boolean {
++  return enabled.has(id);
++}
+diff --git a/src/screens/HomeScreen.tsx b/src/screens/HomeScreen.tsx
+index 9b132e6..8acd665 100644
+--- a/src/screens/HomeScreen.tsx
++++ b/src/screens/HomeScreen.tsx
+@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
+ 
+ import type { BudgetPeriod } from "../domain/budget";
+ import {
++  dailyBudget,
+   expensesInPeriod,
+   isPeriodEnded,
+   overBudgetAmount,
+@@ -14,6 +15,7 @@ import { formatPeriodLabel, formatYMD, startOfDay } from "../domain/date";
+ import type { Category, Expense } from "../domain/expense";
+ import { CATEGORIES, categoryTotals, sortByDateDesc, totalExpenses } from "../domain/expense";
+ import { CATEGORY_STYLES } from "./categoryStyle";
++import { qadfFault } from "../qadfFaults";
+ 
+ type HomeScreenProps = {
+   period: BudgetPeriod;
+@@ -51,10 +53,10 @@ export function HomeScreen({
+ }: HomeScreenProps) {
+   const today = startOfDay(new Date());
+   const todayStr = formatYMD(today);
+-  const periodExpenses = expensesInPeriod(period, expenses);
++  const periodExpenses = qadfFault("E01") ? expenses : expensesInPeriod(period, expenses);
+   const spent = totalExpenses(periodExpenses);
+   const remaining = remainingBudget(period, spent);
+-  const ended = isPeriodEnded(period, today);
++  const ended = !qadfFault("E02") && isPeriodEnded(period, today);
+   const overBudget = overBudgetAmount(period, spent);
+   const totals = categoryTotals(periodExpenses);
+   const usable = usableBudget(period);
+@@ -63,7 +65,9 @@ export function HomeScreen({
+   // 오늘 지출은 "오늘 최초 배정액" 계산에서 제외해야, 오늘 지출이 늘거나 줄어도 그 배정액 자체는
+   // 하루 동안 유지된다(재분배는 날짜가 바뀔 때만 자연스럽게 일어난다).
+   const todayExpensesAmount = totalExpenses(periodExpenses.filter((e) => e.date === todayStr));
+-  const todayAvailable = todayAvailableBudget(period, spent - todayExpensesAmount, todayExpensesAmount, today);
++  const todayAvailable = qadfFault("E09")
++    ? dailyBudget(period, spent, today)
++    : todayAvailableBudget(period, spent - todayExpensesAmount, todayExpensesAmount, today);
+ 
+   return (
+     <>
+diff --git a/src/screens/SetupScreen.tsx b/src/screens/SetupScreen.tsx
+index d776a62..886685f 100644
+--- a/src/screens/SetupScreen.tsx
++++ b/src/screens/SetupScreen.tsx
+@@ -6,6 +6,7 @@ import type { BudgetPeriod } from "../domain/budget";
+ import { usableBudget } from "../domain/budget";
+ import { formatYMD, parseYMD, startOfDay } from "../domain/date";
+ import { ChevronDownIcon, WalletIcon } from "./icons";
++import { qadfFault } from "../qadfFaults";
+ 
+ type SetupInput = {
+   startingBudget: number;
+@@ -249,7 +250,7 @@ export function SetupScreen({
+       />
+ 
+       <div style={{ display: "flex", flexDirection: "column", gap: "20px", padding: "0 24px 24px" }}>
+-        {!isRenewal ? (
++        {!isRenewal && !(qadfFault("E10") && isEdit) ? (
+           <>
+             <div style={{ margin: "0 20px", paddingTop: 16, paddingBottom: 16 }}>
+               <label
+@@ -435,7 +436,7 @@ export function SetupScreen({
+                 display="full"
+                 size="xlarge"
+                 style={{ borderRadius: 16 }}
+-                onClick={() => (isUnchanged ? onCancel?.() : setShowUnsavedConfirm(true))}
++                onClick={() => (isUnchanged || qadfFault("E12") ? onCancel?.() : setShowUnsavedConfirm(true))}
+               >
+                 뒤로가기
+               </Button>
